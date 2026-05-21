@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+    @keyframes ne-ambient-leaf {
+      0%   { transform: translate(0,0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.72; }
+      100% { transform: translate(var(--neal-x, 25px), 90px) rotate(var(--neal-r, 220deg)); opacity: 0; }
+    }
+
+@keyframes ne-mist  { 0%,100%{opacity:.28;transform:scaleX(1) translateX(0)} 50%{opacity:.42;transform:scaleX(1.04) translateX(5px)} }
+@keyframes ne-maple { 0%,100%{transform:rotate(0) scaleX(1)} 50%{transform:rotate(.8deg) scaleX(1.01)} }
+@keyframes ne-leaf  { 0%{transform:translate(0,-5px) rotate(0deg);opacity:0} 8%{opacity:.85} 100%{transform:translate(var(--ne-lx,20px),70px) rotate(var(--ne-lr,160deg));opacity:0} }
+@keyframes ne-smoke { 0%,100%{opacity:.22;transform:scaleX(1) translateY(0)} 50%{opacity:.12;transform:scaleX(1.06) translateY(-4px)} }
+
+    @keyframes ne-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--ne-mop, 0.45); }
+      50%  { transform: translate(var(--ne-mx, 8px), var(--ne-my, -35px)) scale(1.1); opacity: var(--ne-mop, 0.35); }
+      88%  { opacity: var(--ne-mop, 0.2); }
+      100% { transform: translate(var(--ne-mx2, -4px), var(--ne-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes ne-breathe {
+      0%,100% { opacity: var(--ne-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--ne-bb, 0.48); transform: scale(1.02); }
+    }
+    .ne-mote {
+      animation: ne-mote-drift var(--ne-md, 12s) ease-in-out var(--ne-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-ne-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="33"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="48"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <linearGradient id="ne-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(195,212,228,0.78)"/>
+    <stop offset="40%"  stop-color="rgba(210,218,225,0.65)"/>
+    <stop offset="80%"  stop-color="rgba(225,215,205,0.58)"/>
+    <stop offset="100%" stop-color="rgba(218,205,192,0.62)"/>
+  </linearGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Misty morning sky -->
+  <rect width="400" height="200" fill="rgba(208,218,225,0.72)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#ne-sky)" filter="url(#wcl)"/>
+
+  <!-- Morning mist horizon -->
+  <rect x="0" y="108" width="400" height="20" fill="rgba(232,235,232,0.38)" filter="url(#blur5)" style="animation:ne-mist 26.0s ease-in-out infinite"/>
+  <rect x="0" y="118" width="400" height="15" fill="rgba(228,232,228,0.28)" filter="url(#blur5)" style="animation:ne-mist 32.0s ease-in-out 9s infinite"/>
+
+  <!-- Far rolling hills -->
+  <path d="M0 110 Q80 96 160 105 Q240 114 320 100 Q368 94 400 105 L400 125 L0 125Z" fill="rgba(148,158,138,0.38)" filter="url(#wc)"/>
+  <path d="M0 116 Q100 108 200 115 Q300 122 400 112 L400 130 L0 130Z" fill="rgba(138,150,128,0.32)" filter="url(#wcl)"/>
+
+  <!-- Stone wall — low across scene -->
+  <path d="M0 148 Q100 145 200 147 Q300 149 400 146 L400 155 Q300 157 200 155 Q100 153 0 155Z" fill="rgba(158,148,132,0.62)" filter="url(#wc)"/>
+  <!-- Stone texture -->
+  <path d="M20 148 L28 152 M55 147 L65 152 M90 148 L100 153 M130 148 L138 152 M168 147 L176 152 M205 148 L215 153 M248 148 L256 152 M288 147 L296 152 M325 148 L333 152 M362 147 L370 152" stroke="rgba(128,118,105,0.35)" stroke-width="1.2" fill="none"/>
+
+  <!-- Left maple tree — brilliant red-orange -->
+  <g style="animation:ne-maple 22.0s ease-in-out infinite; transform-origin:38px 140px; transform-box:fill-box">
+    <rect x="36" y="120" width="4" height="35" fill="rgba(128,98,72,0.65)" filter="url(#wcl)"/>
+    <!-- Canopy layers — deep crimson/orange -->
+    <ellipse cx="38" cy="108" rx="30" ry="22" fill="rgba(182,88,55,0.62)" filter="url(#wc)"/>
+    <ellipse cx="32" cy="112" rx="22" ry="16" fill="rgba(195,105,52,0.55)" filter="url(#wcl)"/>
+    <ellipse cx="46" cy="110" rx="24" ry="18" fill="rgba(185,95,48,0.58)" filter="url(#wc)"/>
+    <ellipse cx="38" cy="100" rx="18" ry="14" fill="rgba(208,118,58,0.52)" filter="url(#wcl)"/>
+    <ellipse cx="26" cy="105" rx="14" ry="10" fill="rgba(198,108,52,0.45)"/>
+    <ellipse cx="50" cy="103" rx="15" ry="11" fill="rgba(188,98,50,0.42)"/>
+  </g>
+
+  <!-- Right maple — golden amber -->
+  <g style="animation:ne-maple 24.0s ease-in-out 6s infinite; transform-origin:365px 138px; transform-box:fill-box">
+    <rect x="363" y="118" width="4" height="37" fill="rgba(128,98,72,0.62)" filter="url(#wcl)"/>
+    <ellipse cx="365" cy="106" rx="28" ry="21" fill="rgba(185,148,55,0.62)" filter="url(#wc)"/>
+    <ellipse cx="358" cy="110" rx="20" ry="15" fill="rgba(198,162,65,0.55)" filter="url(#wcl)"/>
+    <ellipse cx="372" cy="108" rx="22" ry="16" fill="rgba(190,152,58,0.58)" filter="url(#wc)"/>
+    <ellipse cx="365" cy="98"  rx="16" ry="13" fill="rgba(208,172,68,0.50)" filter="url(#wcl)"/>
+  </g>
+
+  <!-- Mid-ground trees — varied autumn -->
+  <rect x="158" y="100" width="3" height="52" fill="rgba(115,88,65,0.48)"/>
+  <ellipse cx="159" cy="92" rx="16" ry="14" fill="rgba(168,128,58,0.52)" filter="url(#wcl)"/>
+  <ellipse cx="159" cy="88" rx="12" ry="10" fill="rgba(178,138,62,0.45)"/>
+
+  <rect x="238" y="105" width="3" height="47" fill="rgba(115,88,65,0.45)"/>
+  <ellipse cx="239" cy="97" rx="15" ry="13" fill="rgba(158,88,52,0.52)" filter="url(#wcl)"/>
+  <ellipse cx="239" cy="93" rx="11" ry="9"  fill="rgba(168,95,55,0.45)"/>
+
+  <!-- Farmhouse silhouette -->
+  <rect x="188" y="118" width="28" height="30" fill="rgba(145,128,108,0.48)" filter="url(#wcl)"/>
+  <polygon points="188,118 202,108 216,118" fill="rgba(158,138,118,0.52)" filter="url(#wcl)"/>
+  <!-- Chimney -->
+  <rect x="207" y="108" width="4" height="10" fill="rgba(145,128,108,0.55)"/>
+  <!-- Chimney smoke -->
+  <ellipse cx="209" cy="104" rx="4" ry="6" fill="rgba(225,225,220,0.25)" filter="url(#blur2)" style="animation:ne-smoke 15.5s ease-in-out infinite"/>
+
+  <!-- ambient autumn leaves always falling -->
+  <ellipse cx="55"  cy="20" rx="4" ry="2.5" fill="rgba(188,92,55,0.72)"
+    style="--neal-x:28px;--neal-r:195deg;animation:ne-ambient-leaf 20s ease-in 0s infinite;pointer-events:none"/>
+  <ellipse cx="165" cy="10" rx="3.5" ry="2.2" fill="rgba(198,152,60,0.68)"
+    style="--neal-x:-22px;--neal-r:250deg;animation:ne-ambient-leaf 24s ease-in 5s infinite;pointer-events:none"/>
+  <ellipse cx="280" cy="25" rx="4" ry="2.5" fill="rgba(182,85,48,0.65)"
+    style="--neal-x:18px;--neal-r:170deg;animation:ne-ambient-leaf 22s ease-in 10s infinite;pointer-events:none"/>
+  <ellipse cx="360" cy="15" rx="3.5" ry="2.2" fill="rgba(205,128,58,0.62)"
+    style="--neal-x:-25px;--neal-r:230deg;animation:ne-ambient-leaf 26s ease-in 3s infinite;pointer-events:none"/>
+
+  <!-- Ground layers -->
+  <path d="M0 155 Q100 152 200 154 Q300 156 400 153 L400 170 L0 170Z" fill="rgba(145,155,125,0.52)" filter="url(#wc)"/>
+  <path d="M0 162 Q100 159 200 162 Q300 165 400 161 L400 200 L0 200Z" fill="rgba(135,145,115,0.48)" filter="url(#wcl)"/>
+  <rect x="0" y="175" width="400" height="25" fill="rgba(125,135,108,0.45)" filter="url(#wc)"/>
+
+  <!-- Fallen leaves on ground -->
+  <ellipse cx="68"  cy="160" rx="5" ry="3" fill="rgba(185,105,55,0.55)" style="transform:rotate(-25deg);transform-box:fill-box"/>
+  <ellipse cx="92"  cy="163" rx="4" ry="2.5" fill="rgba(195,148,58,0.5)" style="transform:rotate(15deg);transform-box:fill-box"/>
+  <ellipse cx="308" cy="158" rx="5" ry="3" fill="rgba(182,88,52,0.52)" style="transform:rotate(35deg);transform-box:fill-box"/>
+  <ellipse cx="330" cy="162" rx="4" ry="2.5" fill="rgba(190,125,58,0.48)" style="transform:rotate(-18deg);transform-box:fill-box"/>
+
+  <!-- Falling leaves layer -->
+  <g id="ne-leaves"/>
+  <!-- Click hit area -->
+  <rect id="ne-hit" x="0" y="0" width="400" height="200" fill="transparent" cursor="pointer"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:ne-breathe 8.5s ease-in-out infinite;
+           --ne-ba:0.10;--ne-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(205,175,120,0.42)"
+    style="--ne-mx:6px;--ne-my:-28px;--ne-mx2:-3px;--ne-my2:-55px;
+           --ne-mop:0.42;--ne-md:14s;--ne-mdel:0s;
+           animation:ne-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(205,175,120,0.38)"
+    style="--ne-mx:-5px;--ne-my:-32px;--ne-mx2:8px;--ne-my2:-60px;
+           --ne-mop:0.38;--ne-md:16s;--ne-mdel:2.2s;
+           animation:ne-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(205,175,120,0.35)"
+    style="--ne-mx:9px;--ne-my:-25px;--ne-mx2:-7px;--ne-my2:-48px;
+           --ne-mop:0.35;--ne-md:13s;--ne-mdel:4.8s;
+           animation:ne-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(205,175,120,0.4)"
+    style="--ne-mx:-8px;--ne-my:-30px;--ne-mx2:6px;--ne-my2:-58px;
+           --ne-mop:0.4;--ne-md:15s;--ne-mdel:1.5s;
+           animation:ne-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(205,175,120,0.36)"
+    style="--ne-mx:5px;--ne-my:-28px;--ne-mx2:-4px;--ne-my2:-52px;
+           --ne-mop:0.36;--ne-md:18s;--ne-mdel:3.6s;
+           animation:ne-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(205,175,120,0.32)"
+    style="--ne-mx:-6px;--ne-my:-22px;--ne-mx2:9px;--ne-my2:-45px;
+           --ne-mop:0.32;--ne-md:12s;--ne-mdel:6.1s;
+           animation:ne-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(205,175,120,0.38)"
+    style="--ne-mx:7px;--ne-my:-35px;--ne-mx2:-5px;--ne-my2:-65px;
+           --ne-mop:0.38;--ne-md:14s;--ne-mdel:7.4s;
+           animation:ne-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(205,175,120,0.33)"
+    style="--ne-mx:-9px;--ne-my:-26px;--ne-mx2:4px;--ne-my2:-50px;
+           --ne-mop:0.33;--ne-md:16s;--ne-mdel:5.2s;
+           animation:ne-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: fieldstone path ── -->
+  <!-- warm mid-tone in bench zone -->
+  <rect x="95" y="120" width="210" height="38"
+    fill="rgba(198,188,165,0.16)" rx="2"
+    style="pointer-events:none"/>
+  <!-- fieldstone path -->
+  <path d="M88 156 Q140 152 200 154 Q260 156 312 152 L315 172 Q260 169 200 167 Q140 165 85 169Z"
+    fill="rgba(168,158,138,0.65)" filter="url(#wc)"/>
+  <path d="M95 160 Q148 156 200 158 Q252 160 308 156 L310 168 Q252 166 200 164 Q148 162 92 166Z"
+    fill="rgba(180,170,150,0.50)" filter="url(#wcl)"/>
+  <!-- stone gaps -->
+  <path d="M108 163 Q152 161 200 162 Q248 163 300 161" stroke="rgba(138,125,105,0.28)" stroke-width="1.5" fill="none"/>
+  <path d="M118 167 Q158 165 200 166 Q242 167 295 165" stroke="rgba(138,125,105,0.22)" stroke-width="1" fill="none"/>
+  <!-- irregular stone shapes -->
+  <ellipse cx="140" cy="163" rx="14" ry="4" fill="rgba(185,172,152,0.25)" filter="url(#wcl)"/>
+  <ellipse cx="200" cy="165" rx="18" ry="4" fill="rgba(185,172,152,0.22)" filter="url(#wcl)"/>
+  <ellipse cx="262" cy="163" rx="15" ry="4" fill="rgba(185,172,152,0.25)" filter="url(#wcl)"/>
+
+</g>
+</svg>
+</div>
+<script>
+const cols = ['rgba(188,92,55,0.88)','rgba(198,152,60,0.85)','rgba(182,85,48,0.82)','rgba(205,128,58,0.8)'];
+document.getElementById('ne-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-ne-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      const leaf = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      const lx = (Math.random()-0.5)*60;
+      const lr = (Math.random()-0.5)*360;
+      leaf.setAttribute('cx', cx + (Math.random()-0.5)*30);
+      leaf.setAttribute('cy', cy);
+      leaf.setAttribute('rx','4'); leaf.setAttribute('ry','2.5');
+      leaf.setAttribute('fill', cols[Math.floor(Math.random()*cols.length)]);
+      leaf.style.setProperty('--ne-lx', lx+'px');
+      leaf.style.setProperty('--ne-lr', lr+'deg');
+      leaf.style.animation = `ne-leaf ${2.5+Math.random()*2}s ease-in forwards`;
+      leaf.addEventListener('animationend', () => leaf.remove());
+      document.getElementById('ne-leaves').appendChild(leaf);
+    }, i * 100);
+  }
+});
+</script>
+</body>
+</html>

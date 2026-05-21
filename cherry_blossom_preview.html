@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+    @keyframes cb-ambient-petal {
+      0%   { transform: translate(0,0) rotate(0deg); opacity: 0; }
+      8%   { opacity: 0.65; }
+      100% { transform: translate(var(--cbap-x, 18px), 110px) rotate(var(--cbap-r, 180deg)); opacity: 0; }
+    }
+
+@keyframes cb-sway-l { 0%,100%{transform:rotate(0)} 50%{transform:rotate(.9deg)} }
+@keyframes cb-sway-r { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-.9deg)} }
+@keyframes cb-petal  { 0%{opacity:0;transform:translate(0,0) rotate(0deg)} 6%{opacity:.88} 30%{transform:translate(var(--cbx1,8px),-15px) rotate(45deg)} 60%{transform:translate(var(--cbx2,-6px),5px) rotate(120deg)} 85%{opacity:.72} 100%{transform:translate(var(--cbx3,14px),60px) rotate(200deg);opacity:0} }
+@keyframes cb-mist   { 0%,100%{opacity:.22;transform:scaleX(1)} 50%{opacity:.35;transform:scaleX(1.04)} }
+
+    @keyframes cb-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--cb-mop, 0.45); }
+      50%  { transform: translate(var(--cb-mx, 8px), var(--cb-my, -35px)) scale(1.1); opacity: var(--cb-mop, 0.35); }
+      88%  { opacity: var(--cb-mop, 0.2); }
+      100% { transform: translate(var(--cb-mx2, -4px), var(--cb-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes cb-breathe {
+      0%,100% { opacity: var(--cb-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--cb-bb, 0.48); transform: scale(1.02); }
+    }
+    .cb-mote {
+      animation: cb-mote-drift var(--cb-md, 12s) ease-in-out var(--cb-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-cb-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="14"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="26"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="cb-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(205,218,235,0.78)"/>
+    <stop offset="35%"  stop-color="rgba(225,218,228,0.68)"/>
+    <stop offset="70%"  stop-color="rgba(238,222,228,0.62)"/>
+    <stop offset="100%" stop-color="rgba(232,215,222,0.65)"/>
+  </linearGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Soft spring sky -->
+  <rect width="400" height="200" fill="rgba(218,225,235,0.72)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#cb-sky)" filter="url(#wcl)"/>
+
+  <!-- Distant haze -->
+  <ellipse cx="200" cy="115" rx="240" ry="30" fill="rgba(238,228,232,0.32)" filter="url(#blur6)" style="animation:cb-mist 28.0s ease-in-out infinite"/>
+
+  <!-- Far trees — soft pink bloom mass -->
+  <ellipse cx="200" cy="88" rx="185" ry="42" fill="rgba(218,185,200,0.28)" filter="url(#blur6)"/>
+
+  <!-- Left blossom tree — large, framing -->
+  <g style="animation:cb-sway-l 20.0s ease-in-out infinite; transform-origin:32px 155px; transform-box:fill-box">
+    <rect x="30" y="105" width="5" height="65" fill="rgba(108,78,58,0.62)" filter="url(#wcl)"/>
+    <!-- Major branches -->
+    <path d="M32 120 Q12 105 4 88" stroke="rgba(108,78,58,0.52)" stroke-width="3" fill="none"/>
+    <path d="M32 115 Q52 98 62 82" stroke="rgba(108,78,58,0.45)" stroke-width="2.5" fill="none"/>
+    <path d="M32 128 Q8 118 -2 110" stroke="rgba(108,78,58,0.48)" stroke-width="2" fill="none"/>
+    <!-- Blossom canopy layers -->
+    <ellipse cx="8"  cy="80"  rx="28" ry="20" fill="rgba(218,175,192,0.58)" filter="url(#wc)"/>
+    <ellipse cx="32" cy="72"  rx="32" ry="22" fill="rgba(228,185,200,0.55)" filter="url(#wcl)"/>
+    <ellipse cx="60" cy="78"  rx="26" ry="18" fill="rgba(222,178,195,0.52)" filter="url(#wc)"/>
+    <ellipse cx="18" cy="88"  rx="22" ry="16" fill="rgba(235,195,210,0.48)" filter="url(#wcl)"/>
+    <ellipse cx="48" cy="86"  rx="24" ry="16" fill="rgba(228,188,205,0.48)" filter="url(#wc)"/>
+    <ellipse cx="4"  cy="92"  rx="18" ry="12" fill="rgba(238,205,218,0.42)"/>
+    <ellipse cx="68" cy="90"  rx="16" ry="11" fill="rgba(232,198,212,0.40)"/>
+    <!-- Inner bloom highlights -->
+    <ellipse cx="32" cy="74"  rx="18" ry="12" fill="rgba(248,228,238,0.38)" filter="url(#blur3)"/>
+    <ellipse cx="8"  cy="82"  rx="14" ry="10" fill="rgba(245,225,235,0.32)" filter="url(#blur3)"/>
+  </g>
+
+  <!-- Right blossom tree -->
+  <g style="animation:cb-sway-r 22.0s ease-in-out 5s infinite; transform-origin:368px 150px; transform-box:fill-box">
+    <rect x="366" y="102" width="5" height="68" fill="rgba(108,78,58,0.58)" filter="url(#wcl)"/>
+    <path d="M368 118 Q388 102 396 84" stroke="rgba(108,78,58,0.48)" stroke-width="3" fill="none"/>
+    <path d="M368 112 Q348 96 338 80" stroke="rgba(108,78,58,0.42)" stroke-width="2.5" fill="none"/>
+    <ellipse cx="396" cy="76"  rx="26" ry="19" fill="rgba(215,172,188,0.58)" filter="url(#wc)"/>
+    <ellipse cx="368" cy="70"  rx="30" ry="21" fill="rgba(225,182,198,0.55)" filter="url(#wcl)"/>
+    <ellipse cx="340" cy="76"  rx="24" ry="17" fill="rgba(218,175,192,0.52)" filter="url(#wc)"/>
+    <ellipse cx="382" cy="84"  rx="21" ry="15" fill="rgba(232,192,208,0.48)" filter="url(#wcl)"/>
+    <ellipse cx="352" cy="82"  rx="22" ry="15" fill="rgba(226,185,202,0.48)" filter="url(#wc)"/>
+    <ellipse cx="368" cy="72"  rx="16" ry="11" fill="rgba(245,225,235,0.36)" filter="url(#blur3)"/>
+  </g>
+
+  <!-- Path / walkway -->
+  <path d="M120 155 Q160 148 200 150 Q240 152 280 148 L282 165 Q240 162 200 160 Q160 158 118 164Z" fill="rgba(212,198,178,0.48)" filter="url(#wc)"/>
+  <path d="M125 160 Q162 155 200 157 Q238 159 278 155" stroke="rgba(195,178,155,0.32)" stroke-width="1" fill="none"/>
+
+  <!-- Ground layers -->
+  <path d="M0 148 Q100 144 200 147 Q300 150 400 145 L400 165 L0 165Z" fill="rgba(148,168,132,0.55)" filter="url(#wc)"/>
+  <path d="M0 157 Q100 153 200 156 Q300 159 400 154 L400 200 L0 200Z" fill="rgba(135,155,118,0.52)" filter="url(#wcl)"/>
+  <rect x="0" y="172" width="400" height="28" fill="rgba(125,145,108,0.48)" filter="url(#wc)"/>
+
+  <!-- Ground petals -->
+  <ellipse cx="45"  cy="158" rx="4" ry="2.5" fill="rgba(225,188,202,0.62)" style="transform:rotate(-15deg);transform-box:fill-box"/>
+  <ellipse cx="72"  cy="162" rx="3.5" ry="2" fill="rgba(218,180,195,0.55)" style="transform:rotate(28deg);transform-box:fill-box"/>
+  <ellipse cx="155" cy="160" rx="4" ry="2.5" fill="rgba(228,190,205,0.58)" style="transform:rotate(-22deg);transform-box:fill-box"/>
+  <ellipse cx="248" cy="159" rx="3.5" ry="2" fill="rgba(222,185,200,0.55)" style="transform:rotate(18deg);transform-box:fill-box"/>
+  <ellipse cx="328" cy="162" rx="4" ry="2.5" fill="rgba(228,192,208,0.58)" style="transform:rotate(-32deg);transform-box:fill-box"/>
+  <ellipse cx="358" cy="158" rx="3.5" ry="2" fill="rgba(218,178,194,0.52)" style="transform:rotate(12deg);transform-box:fill-box"/>
+
+  <!-- ambient petals always drifting -->
+  <ellipse cx="35" cy="50" rx="3.5" ry="2.2" fill="rgba(228,188,205,0.6)"
+    style="--cbap-x:22px;--cbap-r:165deg;animation:cb-ambient-petal 18s ease-in 0s infinite;pointer-events:none"/>
+  <ellipse cx="120" cy="30" rx="3" ry="2" fill="rgba(238,205,218,0.55)"
+    style="--cbap-x:-18px;--cbap-r:220deg;animation:cb-ambient-petal 22s ease-in 4.2s infinite;pointer-events:none"/>
+  <ellipse cx="250" cy="45" rx="3.5" ry="2.2" fill="rgba(225,185,202,0.58)"
+    style="--cbap-x:14px;--cbap-r:195deg;animation:cb-ambient-petal 20s ease-in 8.5s infinite;pointer-events:none"/>
+  <ellipse cx="340" cy="35" rx="3" ry="2" fill="rgba(232,198,215,0.52)"
+    style="--cbap-x:-24px;--cbap-r:155deg;animation:cb-ambient-petal 25s ease-in 2.1s infinite;pointer-events:none"/>
+  <ellipse cx="78" cy="65" rx="3.5" ry="2.2" fill="rgba(218,178,196,0.55)"
+    style="--cbap-x:20px;--cbap-r:240deg;animation:cb-ambient-petal 19s ease-in 12s infinite;pointer-events:none"/>
+  <ellipse cx="310" cy="60" rx="3" ry="2" fill="rgba(228,188,205,0.50)"
+    style="--cbap-x:-16px;--cbap-r:175deg;animation:cb-ambient-petal 23s ease-in 6.8s infinite;pointer-events:none"/>
+
+  <!-- Falling petals layer -->
+  <g id="cb-petals-fall"/>
+  <!-- Click hit -->
+  <rect id="cb-hit" x="0" y="0" width="400" height="200" fill="transparent" cursor="pointer"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:cb-breathe 8.5s ease-in-out infinite;
+           --cb-ba:0.10;--cb-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(232,200,215,0.42)"
+    style="--cb-mx:6px;--cb-my:-28px;--cb-mx2:-3px;--cb-my2:-55px;
+           --cb-mop:0.42;--cb-md:14s;--cb-mdel:0s;
+           animation:cb-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(232,200,215,0.38)"
+    style="--cb-mx:-5px;--cb-my:-32px;--cb-mx2:8px;--cb-my2:-60px;
+           --cb-mop:0.38;--cb-md:16s;--cb-mdel:2.2s;
+           animation:cb-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(232,200,215,0.35)"
+    style="--cb-mx:9px;--cb-my:-25px;--cb-mx2:-7px;--cb-my2:-48px;
+           --cb-mop:0.35;--cb-md:13s;--cb-mdel:4.8s;
+           animation:cb-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(232,200,215,0.4)"
+    style="--cb-mx:-8px;--cb-my:-30px;--cb-mx2:6px;--cb-my2:-58px;
+           --cb-mop:0.4;--cb-md:15s;--cb-mdel:1.5s;
+           animation:cb-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(232,200,215,0.36)"
+    style="--cb-mx:5px;--cb-my:-28px;--cb-mx2:-4px;--cb-my2:-52px;
+           --cb-mop:0.36;--cb-md:18s;--cb-mdel:3.6s;
+           animation:cb-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(232,200,215,0.32)"
+    style="--cb-mx:-6px;--cb-my:-22px;--cb-mx2:9px;--cb-my2:-45px;
+           --cb-mop:0.32;--cb-md:12s;--cb-mdel:6.1s;
+           animation:cb-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(232,200,215,0.38)"
+    style="--cb-mx:7px;--cb-my:-35px;--cb-mx2:-5px;--cb-my2:-65px;
+           --cb-mop:0.38;--cb-md:14s;--cb-mdel:7.4s;
+           animation:cb-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(232,200,215,0.33)"
+    style="--cb-mx:-9px;--cb-my:-26px;--cb-mx2:4px;--cb-my2:-50px;
+           --cb-mop:0.33;--cb-md:16s;--cb-mdel:5.2s;
+           animation:cb-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: mossy stone path ── -->
+  <!-- warm the bench zone -->
+  <rect x="92" y="120" width="216" height="38"
+    fill="rgba(185,192,162,0.15)" rx="2"
+    style="pointer-events:none"/>
+  <!-- mossy stones -->
+  <path d="M85 157 Q140 152 200 154 Q260 156 315 152 L317 172 Q260 169 200 167 Q140 165 82 169Z"
+    fill="rgba(155,165,132,0.65)" filter="url(#wc)"/>
+  <path d="M92 161 Q145 157 200 159 Q255 161 310 157 L312 169 Q255 167 200 165 Q145 163 90 167Z"
+    fill="rgba(168,178,145,0.50)" filter="url(#wcl)"/>
+  <!-- moss texture lines -->
+  <path d="M105 163 Q152 161 200 162 Q248 163 305 161" stroke="rgba(125,145,105,0.28)" stroke-width="1.5" fill="none"/>
+  <path d="M115 167 Q158 165 200 166 Q242 167 295 165" stroke="rgba(125,145,105,0.22)" stroke-width="1" fill="none"/>
+  <!-- scattered blossom petals on path -->
+  <ellipse cx="135" cy="163" rx="4" ry="2.2" fill="rgba(228,188,205,0.55)" style="transform:rotate(-15deg);transform-box:fill-box"/>
+  <ellipse cx="222" cy="165" rx="3.5" ry="2" fill="rgba(218,178,196,0.50)" style="transform:rotate(22deg);transform-box:fill-box"/>
+  <ellipse cx="272" cy="162" rx="4" ry="2.2" fill="rgba(232,195,210,0.52)" style="transform:rotate(-8deg);transform-box:fill-box"/>
+
+</g>
+</svg>
+</div>
+<script>
+const petalCols = ['rgba(228,188,205,0.88)','rgba(218,178,196,0.85)','rgba(238,205,218,0.82)','rgba(245,215,228,0.78)'];
+document.getElementById('cb-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-cb-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => {
+      const p = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      const x1=(Math.random()-0.5)*30, x2=(Math.random()-0.5)*25, x3=(Math.random()-0.5)*35;
+      p.setAttribute('cx', cx + (Math.random()-0.5)*20);
+      p.setAttribute('cy', cy + (Math.random()-0.5)*15);
+      p.setAttribute('rx','3.5'); p.setAttribute('ry','2.2');
+      p.setAttribute('fill', petalCols[Math.floor(Math.random()*petalCols.length)]);
+      p.style.setProperty('--cbx1', x1+'px');
+      p.style.setProperty('--cbx2', x2+'px');
+      p.style.setProperty('--cbx3', x3+'px');
+      p.style.animation = `cb-petal ${3+Math.random()*2.5}s ease-in forwards`;
+      p.addEventListener('animationend', () => p.remove());
+      document.getElementById('cb-petals-fall').appendChild(p);
+    }, i * 100);
+  }
+});
+</script>
+</body>
+</html>

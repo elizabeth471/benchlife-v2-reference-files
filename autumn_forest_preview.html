@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autumn Forest — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(48,28,8,.18); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes af-sway {
+  0%,100%{ opacity:var(--op,.82); }
+  50%    { opacity:calc(var(--op,.82) + .10); }
+}
+@keyframes af-leaf {
+  0%   { opacity:0; transform:translate(var(--lx0,0px), -12px) rotate(var(--lr0,0deg)); }
+  6%   { opacity:.88; }
+  30%  { opacity:.82; transform:translate(var(--lx1,8px), var(--ly1,35px)) rotate(var(--lr1,28deg)); }
+  62%  { opacity:.65; transform:translate(var(--lx2,14px), var(--ly2,78px)) rotate(var(--lr2,55deg)); }
+  88%  { opacity:.28; transform:translate(var(--lx3,18px), var(--ly3,130px)) rotate(var(--lr3,80deg)); }
+  100% { opacity:0;   transform:translate(var(--lx4,20px), var(--ly4,165px)) rotate(var(--lr4,95deg)); }
+}
+@keyframes af-shimmer { 0%,100%{opacity:.35} 50%{opacity:.60} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="83"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="91"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(55,105,178)"/>
+    <stop offset="55%"  stop-color="rgb(105,162,218)"/>
+    <stop offset="100%" stop-color="rgb(162,205,235)"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — deep vivid blue -->
+<rect width="400" height="200" fill="url(#skyg)"/>
+<!-- cloud wisps -->
+<g filter="url(#wc)" style="animation:af-shimmer 28s ease-in-out 5s infinite">
+  <ellipse cx="205" cy="18" rx="82" ry="6" fill="rgba(255,255,255,.42)"/>
+  <ellipse cx="188" cy="22" rx="52" ry="4" fill="rgba(255,255,255,.32)"/>
+</g>
+<g filter="url(#wc)" style="animation:af-shimmer 22s ease-in-out 15s infinite">
+  <ellipse cx="265" cy="28" rx="60" ry="5" fill="rgba(255,255,255,.35)"/>
+</g>
+
+<!-- BACKGROUND TREES — distant, pale, centred -->
+<g filter="url(#wc)">
+  <rect x="155" y="88" width="6" height="75" rx="3" fill="rgba(72,52,28,.45)"/>
+  <ellipse cx="158" cy="80" rx="28" ry="18" fill="rgba(195,128,38,.38)" style="animation:af-sway 24s ease-in-out -3s infinite;--op:.38"/>
+  <ellipse cx="155" cy="75" rx="18" ry="12" fill="rgba(178,88,32,.32)" style="animation:af-sway 20s ease-in-out -9s infinite;--op:.32"/>
+</g>
+<g filter="url(#wc)">
+  <rect x="225" y="92" width="5" height="70" rx="2.5" fill="rgba(72,52,28,.42)"/>
+  <ellipse cx="227" cy="84" rx="24" ry="16" fill="rgba(148,42,28,.36)" style="animation:af-sway 26s ease-in-out -6s infinite;--op:.36"/>
+  <ellipse cx="225" cy="79" rx="16" ry="11" fill="rgba(178,95,32,.30)" style="animation:af-sway 22s ease-in-out -14s infinite;--op:.30"/>
+</g>
+<g filter="url(#wc)">
+  <rect x="188" y="95" width="4" height="65" rx="2" fill="rgba(72,52,28,.38)"/>
+  <ellipse cx="190" cy="88" rx="20" ry="14" fill="rgba(205,148,42,.34)" style="animation:af-sway 30s ease-in-out -18s infinite;--op:.34"/>
+</g>
+
+<!-- LEFT TREE — TRUNK + BRANCHES ──────────────────────────────── -->
+<g filter="url(#wc)">
+  <path d="M18 200 Q15 175 18 148 Q22 118 14 88 Q8 62 16 35 Q20 18 14 0"
+        fill="none" stroke="rgba(42,28,12,.92)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M18 200 Q15 175 18 148 Q22 118 14 88 Q8 62 16 35 Q20 18 14 0"
+        fill="none" stroke="rgba(72,48,20,.40)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M16 105 Q42 82 72 65 Q105 48 145 40" fill="none" stroke="rgba(42,28,12,.85)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M15 135 Q-2 118 -8 105"               fill="none" stroke="rgba(42,28,12,.78)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M16 68  Q48 48 82 36 Q118 24 155 20"  fill="none" stroke="rgba(42,28,12,.82)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M72 65  Q105 54 140 50 Q172 46 200 52" fill="none" stroke="rgba(42,28,12,.72)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M108 54 Q128 44 142 38" fill="none" stroke="rgba(42,28,12,.65)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M155 20 Q168 12 178 8"  fill="none" stroke="rgba(42,28,12,.58)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M16 80  Q-5 62 -10 48"  fill="none" stroke="rgba(42,28,12,.68)" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<!-- LEFT CANOPY MASSES ─────────────────────────────────────────── -->
+<!-- amber mass — main junction -->
+<g filter="url(#wc)">
+  <ellipse cx="88"  cy="58"  rx="62" ry="38" fill="rgba(215,148,38,.85)" style="animation:af-sway 22s ease-in-out 0s infinite;--op:.85"/>
+  <ellipse cx="78"  cy="50"  rx="48" ry="28" fill="rgba(228,168,45,.80)" transform="rotate(-18 78 50)"/>
+  <ellipse cx="102" cy="52"  rx="42" ry="26" fill="rgba(195,125,32,.78)" transform="rotate(15 102 52)"/>
+  <ellipse cx="68"  cy="62"  rx="35" ry="22" fill="rgba(215,148,38,.82)" transform="rotate(-8 68 62)"/>
+  <ellipse cx="112" cy="58"  rx="30" ry="18" fill="rgba(228,185,45,.76)" transform="rotate(25 112 58)"/>
+</g>
+<!-- crimson mass — upper branch -->
+<g filter="url(#wc)">
+  <ellipse cx="115" cy="32"  rx="58" ry="30" fill="rgba(188,62,38,.82)" style="animation:af-sway 26s ease-in-out 4s infinite;--op:.82"/>
+  <ellipse cx="105" cy="24"  rx="44" ry="22" fill="rgba(155,38,28,.78)" transform="rotate(20 105 24)"/>
+  <ellipse cx="128" cy="28"  rx="38" ry="20" fill="rgba(205,75,42,.80)" transform="rotate(-15 128 28)"/>
+  <ellipse cx="142" cy="36"  rx="32" ry="18" fill="rgba(188,62,38,.76)" transform="rotate(10 142 36)"/>
+  <ellipse cx="162" cy="40"  rx="28" ry="16" fill="rgba(155,38,28,.72)" transform="rotate(-5 162 40)"/>
+</g>
+<!-- gold + rust mix — reaching right -->
+<g filter="url(#wc)">
+  <ellipse cx="165" cy="50"  rx="52" ry="24" fill="rgba(215,105,35,.80)" style="animation:af-sway 18s ease-in-out 8s infinite;--op:.80"/>
+  <ellipse cx="178" cy="44"  rx="38" ry="18" fill="rgba(228,185,45,.76)" transform="rotate(12 178 44)"/>
+  <ellipse cx="155" cy="55"  rx="32" ry="16" fill="rgba(195,108,42,.78)" transform="rotate(-10 155 55)"/>
+  <ellipse cx="192" cy="52"  rx="26" ry="14" fill="rgba(215,148,38,.74)" transform="rotate(18 192 52)"/>
+</g>
+<!-- left edge overflow — deep red -->
+<g filter="url(#wc)">
+  <ellipse cx="-10" cy="75"  rx="45" ry="35" fill="rgba(155,38,28,.78)" style="animation:af-sway 30s ease-in-out 12s infinite;--op:.78"/>
+  <ellipse cx="8"   cy="62"  rx="38" ry="28" fill="rgba(188,62,38,.74)" transform="rotate(8 8 62)"/>
+  <ellipse cx="-5"  cy="90"  rx="30" ry="22" fill="rgba(195,108,42,.70)" transform="rotate(-12 -5 90)"/>
+</g>
+
+<!-- RIGHT TREE — TRUNK + BRANCHES ─────────────────────────────── -->
+<g filter="url(#wc)">
+  <path d="M382 200 Q385 172 382 142 Q378 112 386 82 Q392 55 384 28 Q380 12 386 0"
+        fill="none" stroke="rgba(42,28,12,.90)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M382 200 Q385 172 382 142 Q378 112 386 82 Q392 55 384 28 Q380 12 386 0"
+        fill="none" stroke="rgba(72,48,20,.38)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M384 115 Q358 92 328 78 Q295 62 255 55" fill="none" stroke="rgba(42,28,12,.82)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M385 142 Q402 122 410 108"               fill="none" stroke="rgba(42,28,12,.75)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M384 75  Q352 55 318 44 Q282 32 245 28"  fill="none" stroke="rgba(42,28,12,.80)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M328 78  Q295 68 258 62 Q228 58 205 62"  fill="none" stroke="rgba(42,28,12,.70)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M292 68  Q272 58 258 52" fill="none" stroke="rgba(42,28,12,.62)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M245 28  Q232 18 222 14" fill="none" stroke="rgba(42,28,12,.56)" stroke-width="3.8" stroke-linecap="round"/>
+</g>
+
+<!-- RIGHT CANOPY MASSES ────────────────────────────────────────── -->
+<!-- rust mass -->
+<g filter="url(#wc)">
+  <ellipse cx="312" cy="65"  rx="65" ry="38" fill="rgba(195,108,42,.84)" style="animation:af-sway 20s ease-in-out 2s infinite;--op:.84"/>
+  <ellipse cx="325" cy="56"  rx="50" ry="28" fill="rgba(215,105,35,.80)" transform="rotate(16 325 56)"/>
+  <ellipse cx="298" cy="60"  rx="44" ry="26" fill="rgba(188,88,32,.78)" transform="rotate(-14 298 60)"/>
+  <ellipse cx="335" cy="68"  rx="34" ry="20" fill="rgba(195,108,42,.80)" transform="rotate(22 335 68)"/>
+  <ellipse cx="288" cy="72"  rx="28" ry="18" fill="rgba(215,128,42,.74)" transform="rotate(-8 288 72)"/>
+</g>
+<!-- deep red mass — upper right -->
+<g filter="url(#wc)">
+  <ellipse cx="278" cy="35"  rx="60" ry="28" fill="rgba(155,38,28,.82)" style="animation:af-sway 24s ease-in-out 6s infinite;--op:.82"/>
+  <ellipse cx="292" cy="26"  rx="46" ry="22" fill="rgba(188,62,38,.78)" transform="rotate(-18 292 26)"/>
+  <ellipse cx="264" cy="30"  rx="40" ry="19" fill="rgba(155,38,28,.80)" transform="rotate(14 264 30)"/>
+  <ellipse cx="248" cy="38"  rx="32" ry="16" fill="rgba(188,62,38,.76)" transform="rotate(-6 248 38)"/>
+  <ellipse cx="228" cy="45"  rx="26" ry="14" fill="rgba(155,38,28,.70)" transform="rotate(10 228 45)"/>
+</g>
+<!-- gold accent right -->
+<g filter="url(#wc)">
+  <ellipse cx="350" cy="48"  rx="50" ry="28" fill="rgba(228,185,45,.80)" style="animation:af-sway 28s ease-in-out 10s infinite;--op:.80"/>
+  <ellipse cx="362" cy="38"  rx="38" ry="22" fill="rgba(215,148,38,.76)" transform="rotate(14 362 38)"/>
+  <ellipse cx="342" cy="55"  rx="32" ry="18" fill="rgba(228,168,45,.78)" transform="rotate(-10 342 55)"/>
+</g>
+<!-- right overflow -->
+<g filter="url(#wc)">
+  <ellipse cx="410" cy="80"  rx="45" ry="38" fill="rgba(195,108,42,.78)" style="animation:af-sway 22s ease-in-out 14s infinite;--op:.78"/>
+  <ellipse cx="402" cy="65"  rx="36" ry="28" fill="rgba(155,38,28,.74)" transform="rotate(-10 402 65)"/>
+</g>
+
+<!-- FALLING LEAVES — continuous loops ─────────────────────────── -->
+<ellipse cx="65"  cy="0" rx="6"   ry="3.5" fill="rgba(215,148,38,.88)" transform="rotate(22 65 0)"
+  style="animation:af-leaf 18s ease-in-out -2s  infinite;--lx0:0px;--lx1:-10px;--ly1:30px;--lr1:-15deg;--lx2:-18px;--ly2:72px;--lr2:-35deg;--lx3:-22px;--ly3:125px;--lr3:-55deg;--lx4:-25px;--ly4:168px;--lr4:-70deg"/>
+<ellipse cx="95"  cy="0" rx="5.5" ry="3"   fill="rgba(188,62,38,.85)"  transform="rotate(-15 95 0)"
+  style="animation:af-leaf 22s ease-in-out -8s  infinite;--lx0:0px;--lx1:14px;--ly1:28px;--lr1:22deg;--lx2:24px;--ly2:68px;--lr2:45deg;--lx3:30px;--ly3:118px;--lr3:68deg;--lx4:34px;--ly4:162px;--lr4:85deg"/>
+<ellipse cx="130" cy="0" rx="6"   ry="3.5" fill="rgba(195,108,42,.82)" transform="rotate(35 130 0)"
+  style="animation:af-leaf 20s ease-in-out -14s infinite;--lx0:0px;--lx1:-8px;--ly1:32px;--lr1:-25deg;--lx2:-14px;--ly2:75px;--lr2:-48deg;--lx3:-18px;--ly3:128px;--lr3:-72deg;--lx4:-22px;--ly4:170px;--lr4:-90deg"/>
+<ellipse cx="78"  cy="0" rx="5"   ry="3"   fill="rgba(228,185,45,.80)" transform="rotate(-8 78 0)"
+  style="animation:af-leaf 25s ease-in-out -5s  infinite;--lx0:0px;--lx1:12px;--ly1:26px;--lr1:18deg;--lx2:20px;--ly2:65px;--lr2:38deg;--lx3:26px;--ly3:115px;--lr3:58deg;--lx4:30px;--ly4:158px;--lr4:75deg"/>
+<ellipse cx="112" cy="0" rx="5.5" ry="3.2" fill="rgba(215,148,38,.85)" transform="rotate(18 112 0)"
+  style="animation:af-leaf 16s ease-in-out -19s infinite;--lx0:0px;--lx1:-12px;--ly1:24px;--lr1:-20deg;--lx2:-20px;--ly2:62px;--lr2:-42deg;--lx3:-25px;--ly3:112px;--lr3:-65deg;--lx4:-28px;--ly4:155px;--lr4:-80deg"/>
+<ellipse cx="308" cy="0" rx="6"   ry="3.5" fill="rgba(188,62,38,.84)"  transform="rotate(-22 308 0)"
+  style="animation:af-leaf 19s ease-in-out -11s infinite;--lx0:0px;--lx1:10px;--ly1:30px;--lr1:28deg;--lx2:16px;--ly2:70px;--lr2:52deg;--lx3:20px;--ly3:122px;--lr3:75deg;--lx4:23px;--ly4:165px;--lr4:92deg"/>
+<ellipse cx="335" cy="0" rx="5.5" ry="3"   fill="rgba(155,38,28,.82)"  transform="rotate(12 335 0)"
+  style="animation:af-leaf 23s ease-in-out -3s  infinite;--lx0:0px;--lx1:-14px;--ly1:28px;--lr1:-22deg;--lx2:-22px;--ly2:68px;--lr2:-44deg;--lx3:-28px;--ly3:118px;--lr3:-68deg;--lx4:-32px;--ly4:160px;--lr4:-85deg"/>
+<ellipse cx="285" cy="0" rx="6"   ry="3.5" fill="rgba(215,105,35,.86)" transform="rotate(-5 285 0)"
+  style="animation:af-leaf 17s ease-in-out -22s infinite;--lx0:0px;--lx1:11px;--ly1:32px;--lr1:16deg;--lx2:18px;--ly2:75px;--lr2:36deg;--lx3:22px;--ly3:128px;--lr3:55deg;--lx4:26px;--ly4:170px;--lr4:72deg"/>
+<ellipse cx="320" cy="0" rx="5"   ry="2.8" fill="rgba(228,185,45,.80)" transform="rotate(28 320 0)"
+  style="animation:af-leaf 21s ease-in-out -16s infinite;--lx0:0px;--lx1:-9px;--ly1:26px;--lr1:-18deg;--lx2:-15px;--ly2:64px;--lr2:-38deg;--lx3:-19px;--ly3:112px;--lr3:-60deg;--lx4:-22px;--ly4:155px;--lr4:-78deg"/>
+<ellipse cx="148" cy="0" rx="5.5" ry="3"   fill="rgba(195,108,42,.82)" transform="rotate(-32 148 0)"
+  style="animation:af-leaf 24s ease-in-out -25s infinite;--lx0:0px;--lx1:16px;--ly1:28px;--lr1:24deg;--lx2:26px;--ly2:68px;--lr2:48deg;--lx3:32px;--ly3:120px;--lr3:72deg;--lx4:36px;--ly4:162px;--lr4:90deg"/>
+
+
+
+
+</g><!-- /clip -->
+<g id="leafFx"></g>
+<rect id="hitCanopyL" x="0"   y="15" width="215" height="105" fill="transparent" style="cursor:pointer"/>
+<rect id="hitCanopyR" x="215" y="15" width="185" height="105" fill="transparent" style="cursor:pointer"/>
+</svg>
+</div>
+
+<script>
+(function() {
+  const ns  = 'http://www.w3.org/2000/svg';
+  const lfx = document.getElementById('leafFx');
+  let active = 0; const MAX = 12;
+
+  const LCOLS = [
+    'rgba(215,148,38,.88)', 'rgba(188,62,38,.85)',  'rgba(195,108,42,.82)',
+    'rgba(228,185,45,.80)', 'rgba(155,38,28,.84)',   'rgba(215,105,35,.82)'
+  ];
+  const GCOLS = ['rgba(228,185,45,.88)','rgba(215,165,48,.84)','rgba(242,205,75,.80)'];
+
+  function spawnLeaves(cx, cy) {
+    const can = Math.max(0, MAX - active);
+    if (!can) return;
+    const n = Math.min(can, 6 + Math.floor(Math.random() * 4));
+
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const el = document.createElementNS(ns, 'ellipse');
+        const ecx = cx + (Math.random() - .5) * 80;
+        const ecy = cy + (Math.random() - .5) * 30;
+        el.setAttribute('cx', ecx.toFixed(1));
+        el.setAttribute('cy', ecy.toFixed(1));
+        el.setAttribute('rx', (4 + Math.random() * 3).toFixed(1));
+        el.setAttribute('ry', (2.2 + Math.random() * 1.8).toFixed(1));
+        el.setAttribute('fill', LCOLS[i % LCOLS.length]);
+        const rot = (Math.random() - .5) * 60;
+        el.setAttribute('transform', `rotate(${rot} ${ecx} ${ecy})`);
+        el.style.pointerEvents = 'none';
+        lfx.appendChild(el); active++;
+
+        const sway = (Math.random() - .5) * 35;
+        const fall = 65 + Math.random() * 55;
+        const r2 = rot + (Math.random() - .5) * 40;
+        const r3 = r2 + (Math.random() - .5) * 35;
+
+        el.animate([
+          { opacity: 0,   transform: `translate(0,0) scale(0) rotate(${rot}deg)` },
+          { opacity: .88, transform: `translate(${sway*.05}px,${fall*.04}px) scale(1.1) rotate(${rot*.4}deg)`, offset: .06 },
+          { opacity: .80, transform: `translate(${sway*.28}px,${fall*.26}px) scale(1) rotate(${r2*.5}deg)`,    offset: .26 },
+          { opacity: .62, transform: `translate(${sway*.55}px,${fall*.54}px) scale(.88) rotate(${r2*.8}deg)`,  offset: .52 },
+          { opacity: .30, transform: `translate(${sway*.82}px,${fall*.80}px) scale(.65) rotate(${r3}deg)`,     offset: .80 },
+          { opacity: 0,   transform: `translate(${sway}px,${fall}px) scale(.28) rotate(${r3}deg)` }
+        ], { duration: 4200 + Math.random() * 2000, easing: 'ease-in', delay: i * 75, fill: 'forwards' })
+        .onfinish = () => { active--; el.remove(); };
+
+        // Golden sparkles (first 3)
+        if (i < 3) {
+          const sp = document.createElementNS(ns, 'text');
+          sp.textContent = '✦';
+          sp.setAttribute('x', (ecx + (Math.random() - .5) * 25).toFixed(1));
+          sp.setAttribute('y', (ecy - 5 + Math.random() * 15).toFixed(1));
+          sp.setAttribute('font-size', (3.5 + Math.random() * 3).toFixed(1));
+          sp.setAttribute('text-anchor', 'middle');
+          sp.setAttribute('fill', GCOLS[i % GCOLS.length]);
+          sp.style.pointerEvents = 'none';
+          lfx.appendChild(sp);
+          const dx = (Math.random() - .5) * 20, dy = -(12 + Math.random() * 18);
+          sp.animate([
+            { opacity: 0,   transform: 'translate(0,0) scale(0)' },
+            { opacity: .90, transform: `translate(${dx*.12}px,${dy*.12}px) scale(1.2)`, offset: .10 },
+            { opacity: .65, transform: `translate(${dx*.55}px,${dy*.55}px) scale(.88)`, offset: .52 },
+            { opacity: 0,   transform: `translate(${dx}px,${dy}px) scale(.28)` }
+          ], { duration: 2500 + Math.random() * 1200, easing: 'ease-out', delay: i * 90 + 80, fill: 'forwards' })
+          .onfinish = () => sp.remove();
+        }
+      }, i * 68);
+    }
+  }
+
+  document.getElementById('hitCanopyL').addEventListener('click', e => {
+    e.stopPropagation();
+    spawnLeaves(85, 65);
+  });
+  document.getElementById('hitCanopyR').addEventListener('click', e => {
+    e.stopPropagation();
+    spawnLeaves(315, 65);
+  });
+})();
+</script>
+</body>
+</html>

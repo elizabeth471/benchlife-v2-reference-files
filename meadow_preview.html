@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(38,52,18,.13),0 0 0 .5px rgba(38,52,18,.06); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes meadow-shimmer { 0%,100%{opacity:.32} 50%{opacity:.62} }
+@keyframes meadow-breathe {
+  0%,100%{ transform:translateX(0) scaleX(1); opacity:var(--mo,.75); }
+  28%    { transform:translateX(var(--mx,4px)) scaleX(1.012); opacity:calc(var(--mo,.75)+.08); }
+  62%    { transform:translateX(calc(var(--mx,4px)*-0.7)) scaleX(1.006); opacity:calc(var(--mo,.75)+.04); }
+}
+@keyframes grass-sway {
+  0%,100%{ transform:rotate(0deg) translateX(0); transform-origin:bottom center; }
+  35%    { transform:rotate(var(--ga,3deg)) translateX(var(--gx,2px)); transform-origin:bottom center; }
+  72%    { transform:rotate(calc(var(--ga,3deg)*-0.6)) translateX(calc(var(--gx,2px)*-0.4)); transform-origin:bottom center; }
+}
+@keyframes bob {
+  0%,100%{ transform:translateY(0) rotate(var(--br,0deg)); }
+  50%    { transform:translateY(-3px) rotate(var(--br,0deg)); }
+}
+@keyframes seed-float {
+  0%   { opacity:0; transform:translate(0,0) rotate(0deg) scale(.6); }
+  8%   { opacity:.82; transform:translate(0,-2px) rotate(5deg) scale(1); }
+  55%  { opacity:.72; transform:translate(var(--sx,8px),var(--sy,-22px)) rotate(var(--sr,18deg)) scale(1); }
+  85%  { opacity:.28; transform:translate(var(--sx2,18px),var(--sy2,-48px)) rotate(var(--sr2,38deg)) scale(.75); }
+  100% { opacity:0;   transform:translate(var(--sx3,28px),var(--sy3,-72px)) rotate(var(--sr3,55deg)) scale(.4); }
+}
+@keyframes petal-drift {
+  0%   { opacity:0; transform:translate(0,0) scale(0) rotate(0deg); }
+  10%  { opacity:.88; transform:translate(0,-2px) scale(1.1) rotate(8deg); }
+  55%  { opacity:.78; transform:translate(var(--pdx,8px),var(--pdy,-18px)) scale(1) rotate(var(--pdr,25deg)); }
+  80%  { opacity:.38; transform:translate(var(--pdx2,18px),var(--pdy2,-38px)) scale(.72) rotate(var(--pdr2,48deg)); }
+  100% { opacity:0;   transform:translate(var(--pdx3,28px),var(--pdy3,-58px)) scale(.28) rotate(var(--pdr3,72deg)); }
+}
+  25%    { transform:translate(4px,-3px) rotate(3deg); }
+  60%    { transform:translate(-3px,-5px) rotate(-4deg); }
+  80%    { transform:translate(5px,-2px) rotate(2deg); }
+}
+  50%    { transform:scaleX(.3); opacity:.45; }
+}
+  30%    { transform:translate(6px,-5px) rotate(4deg); }
+  65%    { transform:translate(-4px,-8px) rotate(-3deg); }
+}
+  12%  { opacity:1; transform:scale(1.18) rotate(calc(var(--fbr,0deg)*.3)); }
+  22%  { opacity:.92; transform:scale(1) rotate(calc(var(--fbr,0deg)*.6)); }
+  60%  { opacity:.88; transform:scale(1) rotate(var(--fbr,0deg)); }
+  82%  { opacity:.40; transform:scale(.80) rotate(calc(var(--fbr,0deg)*1.2)); }
+  100% { opacity:0;   transform:scale(.22) rotate(calc(var(--fbr,0deg)*1.5)); }
+}
+  8%   { opacity:.88; }
+  45%  { stroke-dashoffset:0; opacity:.82; }
+  72%  { stroke-dashoffset:0; opacity:.72; }
+  90%  { stroke-dashoffset:calc(var(--flen,200)*-1); opacity:0; }
+  100% { stroke-dashoffset:calc(var(--flen,200)*-1); opacity:0; }
+}
+@keyframes dand-drift {
+  0%   { opacity:0; transform:translate(var(--dx0,0px),var(--dy0,-8px)) rotate(var(--dr0,0deg)) scale(.5); }
+  8%   { opacity:.78; transform:translate(var(--dx1,0px),var(--dy1,0px)) rotate(var(--dr1,5deg)) scale(1); }
+  45%  { opacity:.70; transform:translate(var(--dx2,0px),var(--dy2,12px)) rotate(var(--dr2,15deg)) scale(1); }
+  75%  { opacity:.55; transform:translate(var(--dx3,0px),var(--dy3,28px)) rotate(var(--dr3,28deg)) scale(.88); }
+  92%  { opacity:.20; transform:translate(var(--dx4,0px),var(--dy4,42px)) rotate(var(--dr4,38deg)) scale(.68); }
+  100% { opacity:0;   transform:translate(var(--dx5,0px),var(--dy5,52px)) rotate(var(--dr5,48deg)) scale(.4); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="14"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="22"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — warm cream-gold late afternoon, no sun disc -->
+<rect width="400" height="200" fill="rgb(248,238,205)"/>
+<defs>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(235,215,162)" stop-opacity=".55"/>
+    <stop offset="45%"  stop-color="rgb(248,238,205)" stop-opacity="0"/>
+    <stop offset="100%" stop-color="rgb(215,228,195)"  stop-opacity=".45"/>
+  </linearGradient>
+</defs>
+<rect width="400" height="200" fill="url(#skyg)"/>
+
+<!-- warm golden shimmer at mid-sky -->
+<ellipse cx="200" cy="48" rx="260" ry="28" fill="rgba(255,218,105,.18)"
+  style="animation:meadow-shimmer 16s ease-in-out infinite"/>
+
+<!-- soft clouds — very faint, watercolour blobs -->
+<g filter="url(#wc)" style="animation:meadow-shimmer 24s ease-in-out infinite">
+  <ellipse cx="88"  cy="24" rx="72" ry="16" fill="rgba(255,252,235,.55)"/>
+  <ellipse cx="58"  cy="30" rx="42" ry="12" fill="rgba(255,252,235,.48)"/>
+  <ellipse cx="128" cy="22" rx="36" ry="11" fill="rgba(255,252,235,.44)"/>
+</g>
+<g filter="url(#wc)" style="animation:meadow-shimmer 30s ease-in-out 9s infinite">
+  <ellipse cx="318" cy="20" rx="60" ry="14" fill="rgba(255,252,235,.50)"/>
+  <ellipse cx="348" cy="28" rx="38" ry="12" fill="rgba(255,252,235,.45)"/>
+</g>
+<g filter="url(#wc)" style="animation:meadow-shimmer 20s ease-in-out 16s infinite">
+  <ellipse cx="198" cy="15" rx="44" ry="10" fill="rgba(255,252,235,.42)"/>
+</g>
+
+<!-- horizon haze — warm sage where sky meets grass -->
+<ellipse cx="200" cy="92" rx="252" ry="12" fill="rgba(195,215,162,.42)"
+  style="animation:meadow-shimmer 14s ease-in-out infinite"/>
+
+<!-- Layer 2: mid-far, soft yellow-green -->
+<g filter="url(#wc)" style="animation:meadow-breathe 18s ease-in-out 3s infinite;--mo:.62;--mx:-5px">
+  <path d="M-5 105 Q62 92 138 102 Q215 112 290 98 Q358 86 405 100 L405 130 L-5 130Z"
+        fill="rgba(145,185,108,.62)"/>
+</g>
+<!-- Layer 3: mid, warmer green -->
+<g filter="url(#wc)" style="animation:meadow-breathe 16s ease-in-out 6s infinite;--mo:.72;--mx:4px">
+  <path d="M-5 118 Q68 105 148 116 Q228 127 305 112 Q370 100 405 114 L405 148 L-5 148Z"
+        fill="rgba(118,168,82,.72)"/>
+</g>
+<!-- Layer 4: near-mid, rich warm sage -->
+<g filter="url(#wc)" style="animation:meadow-breathe 14s ease-in-out 9s infinite;--mo:.82;--mx:-4px">
+  <path d="M-5 132 Q75 118 158 130 Q242 142 318 126 Q378 114 405 128 L405 165 L-5 165Z"
+        fill="rgba(102,152,68,.82)"/>
+</g>
+<!-- Layer 5: foreground, deep warm green -->
+<g filter="url(#wc)" style="animation:meadow-breathe 12s ease-in-out 12s infinite;--mo:.90;--mx:3px">
+  <path d="M-5 148 Q82 134 168 146 Q255 158 332 142 Q388 130 405 144 L405 200 L-5 200Z"
+        fill="rgba(88,138,55,.90)"/>
+</g>
+
+<!-- TALL GRASS BLADES — framing left edge -->
+<g filter="url(#wc)">
+  <g style="animation:grass-sway 18s ease-in-out 0s infinite;--ga:4deg;--gx:3px">
+    <path d="M8 175 Q6 152 10 128 Q12 108 8 88" fill="none" stroke="rgba(92,142,60,.78)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M18 178 Q16 158 20 136 Q22 118 18 98" fill="none" stroke="rgba(105,155,70,.75)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M5 180 Q4 162 8 142 Q10 125 6 108" fill="none" stroke="rgba(85,132,55,.72)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g style="animation:grass-sway 22s ease-in-out 4s infinite;--ga:-3deg;--gx:-2px">
+    <path d="M28 178 Q26 158 30 140 Q32 124 28 106" fill="none" stroke="rgba(98,148,65,.76)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M35 180 Q34 164 38 148 Q40 135 36 118" fill="none" stroke="rgba(88,138,58,.70)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- TALL GRASS BLADES — framing right edge -->
+<g filter="url(#wc)">
+  <g style="animation:grass-sway 20s ease-in-out 7s infinite;--ga:-4deg;--gx:-3px">
+    <path d="M392 175 Q394 152 390 128 Q388 108 392 88" fill="none" stroke="rgba(92,142,60,.78)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M382 178 Q384 158 380 136 Q378 118 382 98" fill="none" stroke="rgba(105,155,70,.75)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M395 180 Q396 162 392 142 Q390 125 394 108" fill="none" stroke="rgba(85,132,55,.72)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g style="animation:grass-sway 16s ease-in-out 11s infinite;--ga:3deg;--gx:2px">
+    <path d="M372 178 Q374 158 370 140 Q368 124 372 106" fill="none" stroke="rgba(98,148,65,.76)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M365 180 Q366 164 362 148 Q360 135 364 118" fill="none" stroke="rgba(88,138,58,.70)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</g>
+
+
+
+<!-- daisy right 1 -->
+<g style="transform-box:fill-box;transform-origin:328px 150px;animation:bob 14s ease-in-out 1s infinite;--br:10deg" filter="url(#wc)">
+  <ellipse cx="328" cy="150" rx="8" ry="5" fill="rgba(245,242,228,.82)" transform="rotate(10 328 150)"/>
+  <ellipse cx="328" cy="150" rx="6" ry="3.8" fill="rgba(252,250,238,.88)" transform="rotate(50 328 150)"/>
+  <ellipse cx="328" cy="150" rx="7" ry="4.2" fill="rgba(245,242,228,.80)" transform="rotate(88 328 150)"/>
+  <circle  cx="328" cy="150" r="4.5" fill="rgba(238,198,62,.88)"/>
+  <circle  cx="328" cy="150" r="2.8" fill="rgba(252,218,80,.94)"/>
+  <rect x="327" y="150" width="2" height="16" rx="1" fill="rgba(88,138,58,.72)"/>
+</g>
+<!-- daisy right 2 -->
+<g style="transform-box:fill-box;transform-origin:358px 154px;animation:bob 17s ease-in-out 5s infinite;--br:-7deg" filter="url(#wc)">
+  <ellipse cx="358" cy="154" rx="7" ry="4.5" fill="rgba(245,242,228,.80)" transform="rotate(-7 358 154)"/>
+  <ellipse cx="358" cy="154" rx="5.5" ry="3.5" fill="rgba(252,250,238,.86)" transform="rotate(35 358 154)"/>
+  <ellipse cx="358" cy="154" rx="6.5" ry="4" fill="rgba(245,242,228,.78)" transform="rotate(72 358 154)"/>
+  <circle  cx="358" cy="154" r="4" fill="rgba(238,198,62,.86)"/>
+  <circle  cx="358" cy="154" r="2.5" fill="rgba(252,218,80,.92)"/>
+  <rect x="357" y="154" width="2" height="14" rx="1" fill="rgba(88,138,58,.70)"/>
+</g>
+<!-- violet right -->
+<g style="transform-box:fill-box;transform-origin:342px 158px;animation:bob 22s ease-in-out 8s infinite;--br:4deg" filter="url(#wc)">
+  <ellipse cx="342" cy="158" rx="5.5" ry="3.8" fill="rgba(185,155,215,.75)" transform="rotate(4 342 158)"/>
+  <ellipse cx="342" cy="158" rx="5"   ry="3"   fill="rgba(205,178,232,.82)" transform="rotate(46 342 158)"/>
+  <ellipse cx="342" cy="158" rx="5.5" ry="3.5" fill="rgba(185,155,215,.72)" transform="rotate(84 342 158)"/>
+  <circle  cx="342" cy="158" r="3.2" fill="rgba(255,225,165,.90)"/>
+</g>
+<!-- tiny whites right -->
+<g filter="url(#wc)">
+  <circle cx="378" cy="162" r="4"   fill="rgba(248,246,235,.80)"/>
+  <circle cx="378" cy="162" r="2.2" fill="rgba(248,215,62,.86)"/>
+</g>
+<g filter="url(#wc)">
+  <circle cx="308" cy="162" r="3.5" fill="rgba(248,246,235,.78)"/>
+  <circle cx="308" cy="162" r="1.8" fill="rgba(248,215,62,.84)"/>
+</g>
+
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="3" ry="5" fill="rgba(62,48,18,.80)"/>
+    <ellipse cx="0" cy="-1" rx="2.8" ry="2" fill="rgba(238,185,55,.82)"/>
+    <ellipse cx="0" cy="2" rx="2.8" ry="2" fill="rgba(238,185,55,.78)"/>
+  </g>
+</g>
+
+
+
+</g><!-- /clip -->
+</svg>
+</div>
+
+<script>
+(function() {
+  const fx = document.getElementById('petalFx');
+  const ns = 'http://www.w3.org/2000/svg';
+  const PETAL_COLS = [
+    'rgba(245,242,228,.88)', 'rgba(252,218,80,.82)',
+    'rgba(218,148,105,.80)', 'rgba(185,155,215,.78)', 'rgba(145,205,155,.75)'
+  ];
+
+
+  // ── Bench platform: magic frame effect ──);
+})();
+</script>
+</body>
+</html>

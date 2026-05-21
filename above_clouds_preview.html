@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes ac-drift-a { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(8px) scaleX(1.03)} }
+@keyframes ac-drift-b { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-10px)} }
+@keyframes ac-drift-c { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(6px) scaleX(1.02)} }
+@keyframes ac-glow    { 0%,100%{opacity:.55} 50%{opacity:.78} }
+@keyframes ac-peak    { 0%,100%{opacity:.72} 50%{opacity:.88} }
+@keyframes ac-sparkle { 0%{r:1.5;opacity:.9} 100%{r:8;opacity:0} }
+
+    @keyframes ac-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--ac-mop, 0.45); }
+      50%  { transform: translate(var(--ac-mx, 8px), var(--ac-my, -35px)) scale(1.1); opacity: var(--ac-mop, 0.35); }
+      88%  { opacity: var(--ac-mop, 0.2); }
+      100% { transform: translate(var(--ac-mx2, -4px), var(--ac-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes ac-breathe {
+      0%,100% { opacity: var(--ac-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--ac-bb, 0.48); transform: scale(1.02); }
+    }
+    .ac-mote {
+      animation: ac-mote-drift var(--ac-md, 12s) ease-in-out var(--ac-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-ac-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="41"/>
+    <feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".048" numOctaves="2" seed="56"/>
+    <feDisplacementMap in="SourceGraphic" scale="2"/>
+  </filter>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <linearGradient id="ac-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(148,192,228,0.88)"/>
+    <stop offset="30%"  stop-color="rgba(188,215,235,0.75)"/>
+    <stop offset="65%"  stop-color="rgba(238,225,205,0.68)"/>
+    <stop offset="100%" stop-color="rgba(252,238,215,0.85)"/>
+  </linearGradient>
+  <radialGradient id="ac-sun-glow" cx="50%" cy="42%" r="38%">
+    <stop offset="0%"   stop-color="rgba(255,238,195,0.55)"/>
+    <stop offset="60%"  stop-color="rgba(252,220,168,0.22)"/>
+    <stop offset="100%" stop-color="rgba(255,210,150,0)"/>
+  </radialGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Sky -->
+  <rect width="400" height="200" fill="rgba(175,210,238,0.72)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#ac-sky)" filter="url(#wcl)"/>
+
+  <!-- Golden glow centre (sun above) -->
+  <ellipse cx="200" cy="88" rx="160" ry="65" fill="url(#ac-sun-glow)" filter="url(#blur8)" style="animation:ac-glow 21.7s ease-in-out infinite"/>
+
+  <!-- Distant mountain peaks poking through clouds -->
+  <path d="M55 128 L78 105 L100 118" fill="rgba(175,185,195,0.55)" filter="url(#wcl)" style="animation:ac-peak 27.9s ease-in-out 3s infinite"/>
+  <path d="M60 130 L78 103 L96 120 L100 130Z" fill="rgba(168,178,188,0.48)" filter="url(#wcl)"/>
+  <path d="M310 130 L338 98 L365 115" fill="rgba(175,185,195,0.52)" filter="url(#wcl)" style="animation:ac-peak 20.0s ease-in-out 7s infinite"/>
+  <path d="M315 132 L338 96 L363 117 L368 132Z" fill="rgba(168,178,188,0.45)" filter="url(#wcl)"/>
+  <!-- Snow caps -->
+  <path d="M74 108 L78 103 L82 108" fill="rgba(245,248,255,0.65)" filter="url(#blur2)"/>
+  <path d="M334 101 L338 96  L342 101" fill="rgba(245,248,255,0.6)"  filter="url(#blur2)"/>
+
+  <!-- golden light shafts — barely visible, very slow -->
+  <rect x="155" y="0" width="18" height="135" fill="rgba(252,228,168,0.06)"
+    style="animation:ac-glow 24s ease-in-out infinite;pointer-events:none" rx="8"/>
+  <rect x="218" y="0" width="12" height="120" fill="rgba(252,228,168,0.05)"
+    style="animation:ac-glow 28s ease-in-out 9s infinite;pointer-events:none" rx="6"/>
+
+  <!-- Cloud sea — main layer -->
+  <ellipse cx="200" cy="148" rx="260" ry="32" fill="rgba(252,250,245,0.75)" filter="url(#wc)" style="animation:ac-drift-a 30.0s ease-in-out infinite"/>
+  <ellipse cx="120" cy="145" rx="150" ry="24" fill="rgba(248,246,240,0.68)" filter="url(#wcl)" style="animation:ac-drift-b 26.0s ease-in-out 5s infinite"/>
+  <ellipse cx="300" cy="142" rx="140" ry="22" fill="rgba(248,246,240,0.65)" filter="url(#wcl)" style="animation:ac-drift-c 28.0s ease-in-out 10s infinite"/>
+
+  <!-- Cloud puffs — upper layer -->
+  <ellipse cx="60"  cy="138" rx="80" ry="18" fill="rgba(255,253,248,0.72)" filter="url(#wc)" style="animation:ac-drift-a 22.0s ease-in-out 4s infinite"/>
+  <ellipse cx="340" cy="135" rx="90" ry="16" fill="rgba(255,253,248,0.68)" filter="url(#wcl)" style="animation:ac-drift-b 24.0s ease-in-out 12s infinite"/>
+  <ellipse cx="200" cy="132" rx="120" ry="14" fill="rgba(255,253,248,0.62)" filter="url(#wc)" style="animation:ac-drift-c 20.0s ease-in-out 2s infinite"/>
+
+  <!-- Golden cloud edges — lit from above -->
+  <ellipse cx="200" cy="142" rx="240" ry="20" fill="rgba(252,230,195,0.22)" filter="url(#blur4)" style="animation:ac-glow 24.8s ease-in-out 6s infinite"/>
+
+  <!-- Cloud shadows — depth -->
+  <ellipse cx="180" cy="158" rx="200" ry="16" fill="rgba(205,210,220,0.38)" filter="url(#wc)" style="animation:ac-drift-b 28.0s ease-in-out 8s infinite"/>
+  <ellipse cx="250" cy="165" rx="170" ry="14" fill="rgba(195,200,215,0.32)" filter="url(#wcl)" style="animation:ac-drift-a 32.0s ease-in-out 15s infinite"/>
+
+  <!-- Lower cloud base -->
+  <rect x="0" y="162" width="400" height="38" fill="rgba(245,245,248,0.78)" filter="url(#wc)"/>
+  <rect x="0" y="170" width="400" height="30" fill="rgba(248,248,250,0.82)" filter="url(#wcl)"/>
+
+  <!-- Sparkle / sun glints container -->
+  <g id="ac-sparkles"/>
+
+  <!-- Click hit area — sky above clouds -->
+  <rect id="ac-hit" x="0" y="0" width="400" height="145" fill="transparent" cursor="pointer"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:ac-breathe 8.5s ease-in-out infinite;
+           --ac-ba:0.10;--ac-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(218,198,165,0.42)"
+    style="--ac-mx:6px;--ac-my:-28px;--ac-mx2:-3px;--ac-my2:-55px;
+           --ac-mop:0.42;--ac-md:14s;--ac-mdel:0s;
+           animation:ac-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(218,198,165,0.38)"
+    style="--ac-mx:-5px;--ac-my:-32px;--ac-mx2:8px;--ac-my2:-60px;
+           --ac-mop:0.38;--ac-md:16s;--ac-mdel:2.2s;
+           animation:ac-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(218,198,165,0.35)"
+    style="--ac-mx:9px;--ac-my:-25px;--ac-mx2:-7px;--ac-my2:-48px;
+           --ac-mop:0.35;--ac-md:13s;--ac-mdel:4.8s;
+           animation:ac-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(218,198,165,0.4)"
+    style="--ac-mx:-8px;--ac-my:-30px;--ac-mx2:6px;--ac-my2:-58px;
+           --ac-mop:0.4;--ac-md:15s;--ac-mdel:1.5s;
+           animation:ac-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(218,198,165,0.36)"
+    style="--ac-mx:5px;--ac-my:-28px;--ac-mx2:-4px;--ac-my2:-52px;
+           --ac-mop:0.36;--ac-md:18s;--ac-mdel:3.6s;
+           animation:ac-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(218,198,165,0.32)"
+    style="--ac-mx:-6px;--ac-my:-22px;--ac-mx2:9px;--ac-my2:-45px;
+           --ac-mop:0.32;--ac-md:12s;--ac-mdel:6.1s;
+           animation:ac-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(218,198,165,0.38)"
+    style="--ac-mx:7px;--ac-my:-35px;--ac-mx2:-5px;--ac-my2:-65px;
+           --ac-mop:0.38;--ac-md:14s;--ac-mdel:7.4s;
+           animation:ac-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(218,198,165,0.33)"
+    style="--ac-mx:-9px;--ac-my:-26px;--ac-mx2:4px;--ac-my2:-50px;
+           --ac-mop:0.33;--ac-md:16s;--ac-mdel:5.2s;
+           animation:ac-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: warm stone above the clouds ── -->
+  <!-- the cloud fill at y=162 is already pale — add stone contrast -->
+  <path d="M90 157 Q145 152 200 154 Q255 156 310 152 L313 170 Q255 168 200 166 Q145 164 88 168Z"
+    fill="rgba(218,205,182,0.65)" filter="url(#wc)"/>
+  <path d="M98 161 Q148 157 200 159 Q252 161 305 157 L307 167 Q252 165 200 163 Q148 161 96 165Z"
+    fill="rgba(228,215,192,0.50)" filter="url(#wcl)"/>
+  <!-- warm stone lines -->
+  <path d="M105 163 Q152 161 200 162 Q248 163 300 161" stroke="rgba(185,168,142,0.28)" stroke-width="1.2" fill="none"/>
+  <path d="M112 167 Q155 165 200 166 Q245 167 292 165" stroke="rgba(185,168,142,0.22)" stroke-width="1" fill="none"/>
+  <!-- golden light on platform edge -->
+  <rect x="98" y="152" width="204" height="7"
+    fill="rgba(252,228,168,0.18)" rx="3"
+    style="pointer-events:none"/>
+
+</g>
+</svg>
+</div>
+<script>
+document.getElementById('ac-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-ac-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', cx + (Math.random()-0.5)*25);
+      c.setAttribute('cy', cy + (Math.random()-0.5)*20);
+      c.setAttribute('r', '1.5'); c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', `rgba(252,232,185,${0.6+Math.random()*0.3})`);
+      c.setAttribute('stroke-width','1');
+      c.style.animation = `ac-sparkle ${1.8+Math.random()*1.2}s ease-out forwards`;
+      c.addEventListener('animationend', () => c.remove());
+      document.getElementById('ac-sparkles').appendChild(c);
+    }, i * 80);
+  }
+});
+</script>
+</body>
+</html>

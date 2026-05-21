@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narnia — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(18,28,52,.14),0 0 0 .5px rgba(18,28,52,.06); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes shimmer     { 0%,100%{opacity:.30} 50%{opacity:.62} }
+@keyframes snow-drift  { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(8px) scaleX(1.02)} }
+@keyframes snow-puff   { 0%,100%{opacity:.58;transform:scale(1)} 50%{opacity:.82;transform:scale(1.06)} }
+@keyframes sway-slow-l { 0%,100%{transform:rotate(0deg)} 38%{transform:rotate(-2.5deg)} 72%{transform:rotate(1.2deg)} }
+@keyframes sway-slow-r { 0%,100%{transform:rotate(0deg)} 35%{transform:rotate(2.5deg)} 70%{transform:rotate(-1.2deg)} }
+@keyframes twinkle     { 0%,100%{opacity:.18;transform:scale(.75)} 50%{opacity:.88;transform:scale(1.05)} }
+@keyframes lantern-glow{ 0%,100%{opacity:.62} 50%{opacity:.90} }
+@keyframes snow-fall   {
+  0%  {transform:translate(var(--sx,0px),-8px);opacity:0}
+  10% {opacity:.85}
+  90% {opacity:.72}
+  100%{transform:translate(calc(var(--sx,0px)+4px),200px);opacity:0}
+}
+@keyframes ray-drift {
+  0%   { opacity:0; transform:translate(0,0) scale(0) rotate(var(--ra,0deg)); }
+  10%  { opacity:.88; transform:translate(var(--rx1,0px),var(--ry1,0px)) scale(1) rotate(var(--ra,0deg)); }
+  55%  { opacity:.72; transform:translate(var(--rx1,0px),var(--ry1,0px)) scale(1) rotate(calc(var(--ra,0deg)+5deg)); }
+  80%  { opacity:.28; transform:translate(var(--rx2,0px),var(--ry2,0px)) scale(.65) rotate(calc(var(--ra,0deg)+12deg)); }
+  100% { opacity:0;   transform:translate(var(--rx3,0px),var(--ry3,0px)) scale(.2) rotate(calc(var(--ra,0deg)+20deg)); }
+}
+
+  8%  { opacity:.92; transform:translate(0,-2px) scale(1.2) rotate(12deg); }
+  20% { opacity:.86; transform:translate(0,0) scale(1) rotate(8deg); }
+  60% { opacity:.78; }
+  80% { opacity:.40; transform:translate(var(--nx,8px),var(--ny,-14px)) scale(.68) rotate(var(--nr,30deg)); }
+  100%{ opacity:0;   transform:translate(var(--nx2,16px),var(--ny2,-28px)) scale(.22) rotate(var(--nr2,55deg)); }
+}
+  35%    { filter:brightness(1.08) contrast(1.05) hue-rotate(4deg); }
+  70%    { filter:brightness(.95) contrast(.98) hue-rotate(-3deg); }
+}
+  15% { transform:rotate(-4deg) scaleY(.94); transform-origin:bottom center; }
+  35% { transform:rotate(3.5deg) scaleY(1.05); transform-origin:bottom center; }
+  55% { transform:rotate(-1.8deg) scaleY(.98); transform-origin:bottom center; }
+  75% { transform:rotate(.8deg); transform-origin:bottom center; }
+  100%{ transform:rotate(0deg); transform-origin:bottom center; }
+}
+@keyframes branch-snap {
+  0%   { opacity:1; transform:rotate(0deg); }
+  18%  { opacity:1; transform:rotate(-8deg) translateX(-2px); }
+  30%  { opacity:.80; transform:rotate(12deg) translateX(3px); }
+  45%  { opacity:.50; transform:translate(var(--bx,-20px),var(--by,-15px)) rotate(35deg) scale(.70); }
+  65%  { opacity:.20; transform:translate(var(--bx2,-40px),var(--by2,-5px)) rotate(55deg) scale(.45); }
+  100% { opacity:0;   transform:translate(var(--bx3,-62px),var(--by3,8px)) rotate(80deg) scale(.20); }
+}
+@keyframes sprout-grow {
+  0%   { opacity:0; transform:scale(0) rotate(-20deg); transform-origin:var(--ox,0px) var(--oy,0px); }
+  12%  { opacity:.90; transform:scale(1.12) rotate(3deg); transform-origin:var(--ox,0px) var(--oy,0px); }
+  22%  { opacity:.95; transform:scale(1) rotate(0deg); transform-origin:var(--ox,0px) var(--oy,0px); }
+  80%  { opacity:.90; transform:scale(1) rotate(0deg); }
+  100% { opacity:0;   transform:scale(.3) rotate(5deg); }
+}
+@keyframes magic-shimmer {
+  0%,100%{ filter:brightness(1); }
+  30%    { filter:brightness(1.25) hue-rotate(15deg) saturate(1.3); }
+  65%    { filter:brightness(.92) hue-rotate(-8deg); }
+}
+@keyframes aslan-glow {
+  0%,100%{ opacity:0; r:0; }
+  20%    { opacity:.85; r:18; }
+  60%    { opacity:.65; r:22; }
+  85%    { opacity:.20; r:28; }
+  100%   { opacity:0; r:32; }
+}
+.tree-magic { animation:magic-shimmer .8s ease-in-out forwards !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="9"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(175,195,235)" stop-opacity=".62"/>
+    <stop offset="55%"  stop-color="rgb(208,222,245)" stop-opacity="0"/>
+    <stop offset="100%" stop-color="rgb(225,235,252)"  stop-opacity=".28"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — pale winter blue, no sun, no aurora -->
+<rect width="400" height="200" fill="rgb(208,222,245)"/>
+<rect width="400" height="200" fill="url(#skyg)"/>
+
+<!-- distant snowy hills -->
+<g filter="url(#wc)">
+  <ellipse cx="200" cy="80" rx="280" ry="55" fill="rgba(235,242,252,.65)"/>
+  <ellipse cx="80"  cy="90" rx="140" ry="45" fill="rgba(225,235,248,.60)"/>
+  <ellipse cx="330" cy="85" rx="130" ry="42" fill="rgba(228,238,250,.58)"/>
+</g>
+
+<!-- SNOW STARS — sparse twinkling -->
+<g style="animation:twinkle 18s ease-in-out 0s infinite">  <text x="55"  y="28" font-size="6" text-anchor="middle" fill="rgba(255,255,255,.80)">✦</text></g>
+<g style="animation:twinkle 24s ease-in-out 4s infinite">  <text x="145" y="18" font-size="5" text-anchor="middle" fill="rgba(255,255,255,.72)">✧</text></g>
+<g style="animation:twinkle 20s ease-in-out 8s infinite">  <text x="260" y="22" font-size="6" text-anchor="middle" fill="rgba(255,255,255,.75)">✦</text></g>
+<g style="animation:twinkle 22s ease-in-out 13s infinite"> <text x="355" y="15" font-size="5" text-anchor="middle" fill="rgba(255,255,255,.70)">✧</text></g>
+<g style="animation:twinkle 26s ease-in-out 17s infinite"> <text x="200" y="12" font-size="7" text-anchor="middle" fill="rgba(255,255,255,.78)">✦</text></g>
+
+<!-- SNOW FALLING — very gentle, sparse -->
+<circle cx="42"  cy="0" r="2"   fill="rgba(255,255,255,.82)" style="animation:snow-fall 18s linear -2s infinite;--sx:2px"/>
+<circle cx="120" cy="0" r="1.5" fill="rgba(255,255,255,.75)" style="animation:snow-fall 22s linear -7s infinite;--sx:-3px"/>
+<circle cx="198" cy="0" r="2.2" fill="rgba(255,255,255,.80)" style="animation:snow-fall 20s linear -13s infinite;--sx:1px"/>
+<circle cx="275" cy="0" r="1.8" fill="rgba(255,255,255,.78)" style="animation:snow-fall 25s linear -4s infinite;--sx:-2px"/>
+<circle cx="358" cy="0" r="1.5" fill="rgba(255,255,255,.72)" style="animation:snow-fall 19s linear -16s infinite;--sx:3px"/>
+<circle cx="82"  cy="0" r="1.5" fill="rgba(255,255,255,.70)" style="animation:snow-fall 28s linear -20s infinite;--sx:-1px"/>
+<circle cx="320" cy="0" r="2"   fill="rgba(255,255,255,.76)" style="animation:snow-fall 21s linear -9s infinite;--sx:2px"/>
+
+<!-- NARNIA LAMP POST — left of bench, arm extends right -->
+<g filter="url(#wc)">
+  <rect x="142" y="62" width="6" height="114" rx="3" fill="rgba(85,75,60,.88)"/>
+  <path d="M145 76 Q145 60 162 60" fill="none" stroke="rgba(85,75,60,.88)" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="168" cy="60" rx="14" ry="10" fill="rgba(78,68,52,.92)" filter="url(#wc)"/>
+  <ellipse cx="168" cy="60" rx="11" ry="7.5" fill="rgba(95,82,62,.94)"/>
+  <ellipse cx="168" cy="60" rx="7"  ry="5" fill="rgba(255,210,120,.90)" style="animation:lantern-glow 4s ease-in-out infinite"/>
+  <ellipse cx="168" cy="60" rx="4"  ry="3" fill="rgba(255,230,165,.96)" style="animation:lantern-glow 4s ease-in-out .5s infinite"/>
+  <ellipse cx="168" cy="52" rx="16" ry="4" fill="rgba(78,68,52,.92)"/>
+  <ellipse cx="185" cy="166" rx="80" ry="10" fill="rgba(255,210,120,.20)" style="animation:shimmer 6s ease-in-out infinite" filter="url(#glow)"/>
+  <ellipse cx="175" cy="152" rx="52" ry="14" fill="rgba(255,210,120,.12)" style="animation:shimmer 8s ease-in-out 2s infinite" filter="url(#glow)"/>
+</g>
+
+<!-- SNOW on ground — layered white banks -->
+<g filter="url(#wc)">
+  <path d="M-5 148 Q80 138 200 148 Q320 158 405 144 L405 200 L-5 200Z" fill="rgba(235,240,252,.85)"/>
+  <path d="M-5 158 Q80 150 200 158 Q320 166 405 152 L405 200 L-5 200Z" fill="rgba(242,246,255,.90)"/>
+  <path d="M-5 168 Q80 162 200 168 Q320 174 405 160 L405 200 L-5 200Z" fill="rgba(248,252,255,.94)"/>
+</g>
+
+<!-- snow surface shimmer -->
+<ellipse cx="200" cy="168" rx="250" ry="8" fill="rgba(215,232,252,.32)" style="animation:shimmer 12s ease-in-out infinite"/>
+
+<!-- WINTER TREES left — bare branches with snow -->
+<g style="animation:tree-shimmer-n 20s ease-in-out 0s infinite"><g id="treeNL" data-narnia-tree="true" style="transform-box:fill-box;transform-origin:30px 165px;animation:sway-slow-l 24s ease-in-out infinite">
+  <g filter="url(#wc)">
+    <!-- trunk -->
+    <path d="M30 165 Q28 148 30 130 Q32 112 28 95 Q26 80 30 65" fill="none" stroke="rgba(65,52,32,.78)" stroke-width="5" stroke-linecap="round"/>
+    <!-- main branches -->
+    <path d="M30 105 Q18 95 8 88"   fill="none" stroke="rgba(65,52,32,.72)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 118 Q48 108 58 100" fill="none" stroke="rgba(65,52,32,.68)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M30 90  Q15 80 5 72"   fill="none" stroke="rgba(65,52,32,.68)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M30 78  Q42 68 52 62"  fill="none" stroke="rgba(65,52,32,.65)" stroke-width="2" stroke-linecap="round"/>
+    <!-- snow on branches -->
+    <ellipse cx="8"  cy="86" rx="8"  ry="3"   fill="rgba(242,246,255,.82)" style="animation:snow-puff 16s ease-in-out -2s infinite"/>
+    <ellipse cx="58" cy="98" rx="7"  ry="2.5" fill="rgba(242,246,255,.78)" style="animation:snow-puff 18s ease-in-out -5s infinite"/>
+    <ellipse cx="5"  cy="70" rx="7"  ry="2.5" fill="rgba(242,246,255,.75)" style="animation:snow-puff 20s ease-in-out -8s infinite"/>
+    <ellipse cx="52" cy="60" rx="6"  ry="2.2" fill="rgba(242,246,255,.72)" style="animation:snow-puff 22s ease-in-out -11s infinite"/>
+    <!-- snow on trunk -->
+    <ellipse cx="30" cy="148" rx="10" ry="3.5" fill="rgba(242,246,255,.70)" style="animation:snow-puff 14s ease-in-out -3s infinite"/>
+  </g>
+</g>
+
+<!-- WINTER TREES right — mirror -->
+</g><g style="animation:tree-shimmer-n 24s ease-in-out 6s infinite"><g id="treeNR" data-narnia-tree="true" style="transform-box:fill-box;transform-origin:370px 165px;animation:sway-slow-r 26s ease-in-out 4s infinite">
+  <g filter="url(#wc)">
+    <path d="M370 165 Q372 148 370 130 Q368 112 372 95 Q374 80 370 65" fill="none" stroke="rgba(65,52,32,.76)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M370 105 Q382 95 392 88"  fill="none" stroke="rgba(65,52,32,.70)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M370 118 Q352 108 342 100" fill="none" stroke="rgba(65,52,32,.66)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M370 90  Q385 80 395 72"  fill="none" stroke="rgba(65,52,32,.66)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M370 78  Q358 68 348 62"  fill="none" stroke="rgba(65,52,32,.62)" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="392" cy="86" rx="8"  ry="3"   fill="rgba(242,246,255,.80)" style="animation:snow-puff 17s ease-in-out -1s infinite"/>
+    <ellipse cx="342" cy="98" rx="7"  ry="2.5" fill="rgba(242,246,255,.76)" style="animation:snow-puff 19s ease-in-out -4s infinite"/>
+    <ellipse cx="395" cy="70" rx="7"  ry="2.5" fill="rgba(242,246,255,.72)" style="animation:snow-puff 21s ease-in-out -7s infinite"/>
+    <ellipse cx="348" cy="60" rx="6"  ry="2.2" fill="rgba(242,246,255,.70)" style="animation:snow-puff 23s ease-in-out -10s infinite"/>
+    <ellipse cx="370" cy="148" rx="10" ry="3.5" fill="rgba(242,246,255,.68)" style="animation:snow-puff 15s ease-in-out -6s infinite"/>
+  </g>
+</g>
+
+<!-- FOOTPRINTS in snow leading to lamp post -->
+<g filter="url(#wc)" opacity=".55">
+  <ellipse cx="168" cy="174" rx="5" ry="3" fill="rgba(198,215,238,.85)" transform="rotate(-8 168 174)"/>
+  <ellipse cx="180" cy="170" rx="5" ry="3" fill="rgba(198,215,238,.82)" transform="rotate(5 180 170)"/>
+  <ellipse cx="192" cy="173" rx="5" ry="3" fill="rgba(198,215,238,.80)" transform="rotate(-6 192 173)"/>
+  <ellipse cx="204" cy="170" rx="4.5" ry="2.8" fill="rgba(198,215,238,.78)" transform="rotate(4 204 170)"/>
+</g>
+
+
+<!-- ═══ STONE PLATFORM — snow-dusted ═══ -->
+<g filter="url(#wc)">
+  <rect x="118" y="164" width="164" height="12" rx="4" fill="rgba(148,138,122,.75)"/>
+  <rect x="120" y="165" width="160" height="9"  rx="3" fill="rgba(168,158,140,.82)"/>
+  <line x1="172" y1="165" x2="172" y2="174" stroke="rgba(118,108,92,.38)" stroke-width="1"/>
+  <line x1="230" y1="165" x2="230" y2="174" stroke="rgba(118,108,92,.34)" stroke-width="1"/>
+  <rect x="118" y="164" width="164" height="2" rx="1" fill="rgba(195,185,165,.55)"/>
+  <!-- snow dusting on platform -->
+  <rect x="118" y="164" width="164" height="3" rx="1" fill="rgba(242,246,255,.45)"/>
+  <ellipse cx="200" cy="178" rx="82" ry="4" fill="rgba(28,38,55,.12)"/>
+</g>
+
+<!-- ═══ LAMP FAIRY DUST RAYS ═══ -->
+<!-- rays drift outward from bulb in all directions, very dainty -->
+<text x="168" y="60" font-size="4" text-anchor="middle" fill="rgba(255,230,145,.88)"
+  style="animation:ray-drift 8s ease-out -0.5s infinite;--ra:-35deg;--rx1:-12px;--ry1:-14px;--rx2:-22px;--ry2:-26px;--rx3:-32px;--ry3:-38px">✦</text>
+<text x="168" y="60" font-size="3" text-anchor="middle" fill="rgba(255,218,128,.82)"
+  style="animation:ray-drift 10s ease-out -2.5s infinite;--ra:20deg;--rx1:14px;--ry1:-12px;--rx2:26px;--ry2:-22px;--rx3:38px;--ry3:-32px">✧</text>
+<text x="168" y="60" font-size="3.5" text-anchor="middle" fill="rgba(255,235,165,.85)"
+  style="animation:ray-drift 9s ease-out -5s infinite;--ra:-60deg;--rx1:-8px;--ry1:-18px;--rx2:-14px;--ry2:-32px;--rx3:-20px;--ry3:-48px">·</text>
+<text x="168" y="60" font-size="4" text-anchor="middle" fill="rgba(255,228,140,.88)"
+  style="animation:ray-drift 11s ease-out -7.5s infinite;--ra:55deg;--rx1:10px;--ry1:-16px;--rx2:18px;--ry2:-29px;--rx3:26px;--ry3:-44px">✦</text>
+<text x="168" y="60" font-size="3" text-anchor="middle" fill="rgba(255,218,128,.80)"
+  style="animation:ray-drift 7.5s ease-out -3.5s infinite;--ra:90deg;--rx1:16px;--ry1:-4px;--rx2:28px;--ry2:-6px;--rx3:42px;--ry3:-8px">✧</text>
+<text x="168" y="60" font-size="3.5" text-anchor="middle" fill="rgba(255,235,165,.82)"
+  style="animation:ray-drift 12s ease-out -9s infinite;--ra:-90deg;--rx1:-16px;--ry1:-4px;--rx2:-28px;--ry2:-6px;--rx3:-42px;--ry3:-8px">·</text>
+<text x="168" y="60" font-size="3" text-anchor="middle" fill="rgba(255,228,140,.80)"
+  style="animation:ray-drift 9.5s ease-out -11.5s infinite;--ra:130deg;--rx1:8px;--ry1:10px;--rx2:14px;--ry2:18px;--rx3:20px;--ry3:28px">✦</text>
+<text x="168" y="60" font-size="4" text-anchor="middle" fill="rgba(255,218,128,.85)"
+  style="animation:ray-drift 8.5s ease-out -14s infinite;--ra:-120deg;--rx1:-9px;--ry1:8px;--rx2:-16px;--ry2:16px;--rx3:-24px;--ry3:26px">✧</text>
+
+
+<!-- ═══ BENCH PLATFORM — snow-dusted ═══ -->
+<g filter="url(#wc)">
+  <rect x="118" y="164" width="164" height="12" rx="4" fill="rgba(148,138,122,.75)"/>
+  <rect x="120" y="165" width="160" height="9"  rx="3" fill="rgba(168,158,140,.82)"/>
+  <line x1="172" y1="165" x2="172" y2="174" stroke="rgba(118,108,92,.38)" stroke-width="1"/>
+  <line x1="230" y1="165" x2="230" y2="174" stroke="rgba(118,108,92,.34)" stroke-width="1"/>
+  <rect x="118" y="164" width="164" height="3" rx="1" fill="rgba(242,246,255,.45)"/>
+  <ellipse cx="200" cy="178" rx="82" ry="4" fill="rgba(28,38,55,.12)"/>
+</g>
+<g id="snowBurst"></g>
+</g><!-- shimmer close -->
+<g id="narniaFx"></g>
+</g><!-- /clip -->
+</svg>
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+(function() {
+  const fx  = document.getElementById('narniaFx');
+  const ns  = 'http://www.w3.org/2000/svg';
+  let active = 0;           // count of icicles currently on screen
+  const MAX  = 3;
+
+  function svgCoords(el) {
+    const svg = el.closest('svg'), vb = svg.viewBox.baseVal;
+    const r = el.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+    return {
+      cx:   (r.left + r.width/2  - sr.left) / sr.width  * vb.width,
+      cy:   (r.top  + r.height/3 - sr.top)  / sr.height * vb.height,
+      side: el.id === 'treeNL' ? -1 : 1
+    };
+  }
+
+  function makeIcicle(x, y) {
+    const len  = 8 + Math.random() * 12;
+    const wide = 1.5 + Math.random() * 2;
+    const g = document.createElementNS(ns, 'g');
+    const body = document.createElementNS(ns, 'path');
+    body.setAttribute('d', `M${x},${y} L${x-wide},${y+len*.35} L${x},${y+len} L${x+wide},${y+len*.35} Z`);
+    body.setAttribute('fill', 'rgba(195,228,248,.82)');
+    body.setAttribute('stroke', 'rgba(155,208,238,.68)');
+    body.setAttribute('stroke-width', '.5');
+    const hi = document.createElementNS(ns, 'path');
+    hi.setAttribute('d', `M${x-wide*.2},${y+1} L${x-wide*.06},${y+len*.70} L${x+wide*.06},${y+len*.52} L${x+wide*.2},${y+1} Z`);
+    hi.setAttribute('fill', 'rgba(235,248,255,.92)');
+    const tip = document.createElementNS(ns, 'circle');
+    tip.setAttribute('cx', x); tip.setAttribute('cy', y+len);
+    tip.setAttribute('r', '.8'); tip.setAttribute('fill', 'rgba(255,255,255,.94)');
+    g.appendChild(body); g.appendChild(hi); g.appendChild(tip);
+    g.style.pointerEvents = 'none';
+    return g;
+  }
+
+  function spawnIcicles(cx, cy, side) {
+    // Snow puff
+    for (let i = 0; i < 3; i++) setTimeout(() => {
+      const s = document.createElementNS(ns, 'text');
+      s.textContent = i%2 ? '·' : '❄';
+      s.setAttribute('x', cx + (Math.random()-.5)*12);
+      s.setAttribute('y', cy - 2);
+      s.setAttribute('font-size', (1.4+Math.random()*1.8).toFixed(1));
+      s.setAttribute('text-anchor', 'middle');
+      s.setAttribute('fill', 'rgba(225,238,255,.65)');
+      s.style.pointerEvents = 'none';
+      fx.appendChild(s);
+      s.animate([
+        {opacity:.65, transform:'translate(0,0)'},
+        {opacity:.22, transform:`translate(${(Math.random()-.5)*8}px,${9+Math.random()*8}px)`},
+        {opacity:0,   transform:`translate(${(Math.random()-.5)*10}px,${18+Math.random()*10}px)`}
+      ], {duration:900+Math.random()*300, easing:'ease-in', delay:i*50, fill:'forwards'})
+      .onfinish = () => s.remove();
+    }, i*50);
+
+    // How many icicles can we still spawn?
+    const canSpawn = Math.max(0, MAX - active);
+    if (canSpawn === 0) return;
+    const count = Math.min(canSpawn, 1 + Math.floor(Math.random()*2));
+
+    // Dispersal targets — spread across screen at varied heights
+    // side=-1 (left tree): icicles float RIGHT toward bench and beyond
+    // side= 1 (right tree): icicles float LEFT toward bench and beyond
+    // Absolute screen destinations — all cluster toward centre/bench area
+    // Both trees converge inward regardless of side
+    const targets = [
+      { x: 175 + Math.random()*50,  y: 85  + Math.random()*30 },
+      { x: 160 + Math.random()*80,  y: 58  + Math.random()*35 },
+      { x: 180 + Math.random()*40,  y: 108 + Math.random()*22 },
+      { x: 145 + Math.random()*110, y: 72  + Math.random()*38 },
+      { x: 170 + Math.random()*60,  y: 48  + Math.random()*28 },
+    ].sort(() => Math.random()-.5).slice(0, count);
+
+    targets.forEach(({x: tx, y: ty}, i) => {
+      const startX = cx + (Math.random()-.5)*10;
+      const startY = cy + (Math.random()-.5)*6;
+      const icicle = makeIcicle(startX, startY);
+      fx.appendChild(icicle);
+      active++;
+
+      const dx   = tx - startX;                    // float toward target
+      const dy   = ty - startY;
+      const spin = (Math.random()-.5) * 200;
+      const dur  = 9000 + Math.random()*4000;
+      const del  = i * 120;
+
+      icicle.animate([
+        {opacity:0,   transform:`translate(0,0) rotate(0deg)`},
+        {opacity:.90, transform:`translate(${dx*.08}px,${dy*.08}px) rotate(${spin*.06}deg)`},
+        {opacity:.86, transform:`translate(${dx*.25}px,${dy*.25}px) rotate(${spin*.22}deg)`},
+        {opacity:.82, transform:`translate(${dx*.45}px,${dy*.45}px) rotate(${spin*.40}deg)`},
+        {opacity:.76, transform:`translate(${dx*.62}px,${dy*.62}px) rotate(${spin*.56}deg)`},
+        {opacity:.55, transform:`translate(${dx*.78}px,${dy*.78}px) rotate(${spin*.72}deg)`},
+        {opacity:.28, transform:`translate(${dx*.90}px,${dy*.90}px) rotate(${spin*.88}deg)`},
+        {opacity:0,   transform:`translate(${dx}px,${dy}px) rotate(${spin}deg)`}
+      ], {
+        duration: dur,
+        easing: 'cubic-bezier(.22,.68,.36,1)',
+        delay: del,
+        fill: 'forwards'
+      }).onfinish = () => { active--; icicle.remove(); };
+    });
+  }
+
+  document.querySelectorAll('[data-narnia-tree]').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      el.classList.add('tree-magic');
+      el.addEventListener('animationend', () => el.classList.remove('tree-magic'), {once:true});
+      const {cx, cy, side} = svgCoords(el);
+      spawnIcicles(cx, cy, side);
+    });
+  });
+})();
+</script>
+</body>
+</html>

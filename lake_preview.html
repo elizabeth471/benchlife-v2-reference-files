@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lake — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(18,48,72,.12),0 0 0 .5px rgba(18,48,72,.06); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes breathe    { 0%,100%{opacity:.68} 50%{opacity:.88} }
+@keyframes water-flow { 0%,100%{transform:translateX(0) scaleX(1);opacity:.55} 50%{transform:translateX(20px) scaleX(1.02);opacity:.75} }
+@keyframes water-flow2{ 0%,100%{transform:translateX(0) scaleX(1);opacity:.42} 50%{transform:translateX(-16px) scaleX(1.02);opacity:.62} }
+@keyframes caustic    { 0%,100%{opacity:.10;transform:scaleX(1) translateX(0)} 50%{opacity:.20;transform:scaleX(1.05) translateX(7px)} }
+@keyframes lily-bob   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+@keyframes iris-bob   { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-3px) rotate(1.5deg)} }
+@keyframes grass-wave { 0%,100%{transform:translateX(0);opacity:.82} 50%{transform:translateX(3px);opacity:.95} }
+@keyframes tree-sway  { 0%,100%{transform:rotate(0deg)} 40%{transform:rotate(-1.2deg)} 75%{transform:rotate(.8deg)} }
+@keyframes mist       { 0%,100%{opacity:.22;transform:translateX(0)} 50%{opacity:.36;transform:translateX(9px)} }
+@keyframes water-drift {
+  0%  { transform:translate(0,0) rotate(var(--wr,0deg));  opacity:.80; }
+  40% { transform:translate(var(--wx1,12px),var(--wy1,-2px)) rotate(calc(var(--wr,0deg)+25deg)); opacity:.88; }
+  100%{ transform:translate(var(--wx2,32px),var(--wy2, 4px)) rotate(calc(var(--wr,0deg)+65deg)); opacity:0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="2"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="10"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — soft pale blue, fills top third -->
+<rect width="400" height="200" fill="rgb(225,240,252)"/>
+<ellipse cx="200" cy="-15" rx="270" ry="100" fill="rgba(200,222,245,.42)"/>
+<!-- one soft cloud -->
+<g filter="url(#wc)" style="animation:breathe 22s ease-in-out infinite">
+  <ellipse cx="95"  cy="22" rx="65" ry="15" fill="rgba(255,254,252,.65)"/>
+  <ellipse cx="70"  cy="28" rx="38" ry="11" fill="rgba(255,254,252,.55)"/>
+  <ellipse cx="128" cy="26" rx="30" ry="10" fill="rgba(255,254,252,.50)"/>
+</g>
+<g filter="url(#wc)" style="animation:breathe 28s ease-in-out 9s infinite">
+  <ellipse cx="310" cy="18" rx="58" ry="13" fill="rgba(255,254,252,.60)"/>
+  <ellipse cx="340" cy="24" rx="32" ry="10" fill="rgba(255,254,252,.48)"/>
+</g>
+
+<!-- FAR TREELINE — opposite shore, upper scene, soft haze -->
+<g filter="url(#wc)" style="transform-box:fill-box;transform-origin:200px 62px;animation:tree-sway 26s ease-in-out infinite">
+  <ellipse cx="200" cy="62" rx="270" ry="35" fill="rgba(75,125,60,.50)"/>
+  <ellipse cx="200" cy="55" rx="255" ry="26" fill="rgba(85,138,68,.44)"/>
+  <ellipse cx="200" cy="48" rx="230" ry="18" fill="rgba(95,148,75,.35)"/>
+</g>
+<!-- treeline highlight -->
+<ellipse cx="200" cy="42" rx="215" ry="10" fill="rgba(115,165,85,.22)"
+  style="animation:breathe 20s ease-in-out 4s infinite"/>
+
+<!-- ═══ LAKE — wide, clearly blue, dominates centre ═══ -->
+<!-- main water fill — strong enough to read clearly -->
+<rect x="0" y="82" width="400" height="82" fill="rgba(88,148,205,.68)"/>
+<!-- water surface line — bright shimmer where sky meets water -->
+<ellipse cx="200" cy="82" rx="248" ry="6" fill="rgba(148,200,238,.70)"/>
+<!-- sky mirror reflection — the pale blue of sky echoed in water -->
+<ellipse cx="200" cy="95" rx="245" ry="10" fill="rgba(210,235,252,.28)"
+  style="animation:mist 22s ease-in-out infinite"/>
+<!-- treeline reflection — dark green band in water -->
+<ellipse cx="200" cy="90" rx="242" ry="7" fill="rgba(55,100,45,.20)"
+  style="animation:breathe 24s ease-in-out 5s infinite"/>
+
+<!-- water flow — 4 ripple lines at different speeds and directions -->
+<g style="animation:water-flow 12s ease-in-out infinite" filter="url(#wc)">
+  <path d="M-8 100 Q80 94 165 100 Q252 106 338 97 Q380 93 408 100" fill="none" stroke="rgba(168,218,248,.58)" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g style="animation:water-flow2 16s ease-in-out 3s infinite" filter="url(#wc)">
+  <path d="M-8 114 Q75 108 158 114 Q244 120 328 111 Q375 107 408 114" fill="none" stroke="rgba(155,208,238,.48)" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<g style="animation:water-flow 20s ease-in-out 7s infinite" filter="url(#wc)">
+  <path d="M-8 126 Q85 120 172 126 Q260 132 345 123 Q385 119 408 126" fill="none" stroke="rgba(148,200,230,.38)" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+<g style="animation:water-flow2 14s ease-in-out 10s infinite" filter="url(#wc)">
+  <path d="M-8 140 Q90 135 178 140 Q268 145 350 136 Q390 132 408 140" fill="none" stroke="rgba(142,195,228,.30)" stroke-width="1.2" stroke-linecap="round"/>
+</g>
+<!-- caustic light patches -->
+<ellipse cx="145" cy="108" rx="42" ry="5" fill="rgba(215,240,255,.18)" style="animation:caustic 8s ease-in-out infinite"/>
+<ellipse cx="300" cy="120" rx="36" ry="4" fill="rgba(215,240,255,.15)" style="animation:caustic 11s ease-in-out 3.5s infinite"/>
+<ellipse cx="62"  cy="134" rx="28" ry="3.5" fill="rgba(215,240,255,.13)" style="animation:caustic 9s ease-in-out 6.5s infinite"/>
+
+<!-- LILY PADS — right side of lake, clearly on water -->
+<g filter="url(#wc)" style="animation:lily-bob 8s ease-in-out 2s infinite">
+  <ellipse cx="295" cy="112" rx="13" ry="8"  fill="rgba(58,108,42,.72)"/>
+  <ellipse cx="290" cy="109" rx="9"  ry="5.5" fill="rgba(68,122,50,.82)"/>
+  <path d="M295 104 L295 112" stroke="rgba(40,78,26,.35)" stroke-width="1.5"/>
+  <ellipse cx="290" cy="107" rx="5"  ry="3.8" fill="rgba(215,130,150,.68)"/>
+  <ellipse cx="290" cy="107" rx="3"  ry="2.2" fill="rgba(238,162,178,.85)"/>
+  <ellipse cx="290" cy="107" rx="1.5" ry="1.2" fill="rgba(252,205,218,.96)"/>
+</g>
+<g filter="url(#wc)" style="animation:lily-bob 6.5s ease-in-out 5s infinite">
+  <ellipse cx="325" cy="118" rx="10" ry="6"   fill="rgba(58,108,42,.65)"/>
+  <ellipse cx="322" cy="116" rx="7"  ry="4.2" fill="rgba(68,122,50,.75)"/>
+  <path d="M325 111 L325 118" stroke="rgba(40,78,26,.30)" stroke-width="1.2"/>
+</g>
+
+<!-- ═══ SHORE — where bench sits, green and clear ═══ -->
+<!-- clear shore boundary — visible line between water and land -->
+<path d="M-5 160 Q100 152 200 160 Q300 168 405 158"
+  fill="none" stroke="rgba(105,170,72,.55)" stroke-width="3" stroke-linecap="round" filter="url(#wc)"/>
+<!-- shore grass two layers -->
+<g filter="url(#wc)" style="animation:grass-wave 16s ease-in-out infinite">
+  <path d="M-5 158 Q100 148 200 158 Q300 168 405 156 L405 200 L-5 200Z"
+        fill="rgba(95,148,55,.80)"/>
+</g>
+<g filter="url(#wc)" style="animation:grass-wave 13s ease-in-out 5s infinite">
+  <path d="M-5 168 Q100 160 200 168 Q300 176 405 165 L405 200 L-5 200Z"
+        fill="rgba(78,125,45,.88)"/>
+</g>
+
+<!-- WATER IRISES — left shore edge, whimsical purple flowers -->
+<g style="animation:iris-bob 6s ease-in-out infinite" filter="url(#wc)">
+  <rect x="46" y="150" width="3" height="14" rx="1.5" fill="rgba(68,105,45,.72)"/>
+  <path d="M48 150 Q40 140 34 137 Q41 140 48 147Z" fill="rgba(118,90,180,.80)"/>
+  <path d="M48 150 Q56 140 62 137 Q55 140 48 147Z" fill="rgba(132,102,192,.84)"/>
+  <path d="M48 150 Q44 139 48 134 Q52 139 48 150Z" fill="rgba(148,116,208,.90)"/>
+  <ellipse cx="48" cy="147" rx="5"  ry="3"   fill="rgba(178,152,228,.72)"/>
+  <ellipse cx="48" cy="146" rx="3"  ry="2"   fill="rgba(218,200,252,.84)"/>
+</g>
+<g style="animation:iris-bob 7.5s ease-in-out 2s infinite" filter="url(#wc)">
+  <rect x="62" y="145" width="3" height="18" rx="1.5" fill="rgba(68,105,45,.70)"/>
+  <path d="M64 145 Q56 133 50 130 Q57 133 64 142Z" fill="rgba(110,84,172,.78)"/>
+  <path d="M64 145 Q72 133 78 130 Q71 133 64 142Z" fill="rgba(124,98,185,.82)"/>
+  <path d="M64 145 Q60 132 64 127 Q68 132 64 145Z" fill="rgba(140,110,200,.88)"/>
+  <ellipse cx="64" cy="141" rx="5.5" ry="3"   fill="rgba(172,145,222,.70)"/>
+  <ellipse cx="64" cy="140" rx="3.5" ry="2"   fill="rgba(215,198,248,.82)"/>
+</g>
+<g style="animation:iris-bob 5.5s ease-in-out 4s infinite" filter="url(#wc)">
+  <rect x="78" y="152" width="3" height="12" rx="1.5" fill="rgba(68,105,45,.66)"/>
+  <path d="M80 152 Q72 143 66 140 Q73 143 80 149Z" fill="rgba(115,88,178,.75)"/>
+  <path d="M80 152 Q88 143 94 140 Q87 143 80 149Z" fill="rgba(130,100,190,.79)"/>
+  <path d="M80 152 Q76 142 80 137 Q84 142 80 152Z" fill="rgba(145,112,205,.85)"/>
+  <ellipse cx="80" cy="149" rx="4.5" ry="2.8" fill="rgba(175,150,225,.68)"/>
+  <ellipse cx="80" cy="148" rx="2.8" ry="1.8" fill="rgba(215,198,250,.80)"/>
+</g>
+
+
+<!-- ═══ COLOURFUL WHIMSICAL FLOATIES on the water ═══ -->
+<!-- pink petals drifting on surface -->
+<ellipse cx="108" cy="118" rx="5" ry="3" fill="rgba(238,155,178,.82)" transform="rotate(-15 108 118)"
+  style="animation:water-drift 14s ease-in-out -1s infinite;--wr:-15deg;--wx1:14px;--wy1:-1px;--wx2:38px;--wy2:3px"/>
+<ellipse cx="172" cy="130" rx="4.5" ry="2.8" fill="rgba(252,188,205,.78)" transform="rotate(20 172 130)"
+  style="animation:water-drift 18s ease-in-out -5s infinite;--wr:20deg;--wx1:-12px;--wy1:1px;--wx2:-35px;--wy2:-2px"/>
+<ellipse cx="242" cy="122" rx="5" ry="3" fill="rgba(238,155,178,.80)" transform="rotate(-8 242 122)"
+  style="animation:water-drift 16s ease-in-out -9s infinite;--wr:-8deg;--wx1:16px;--wy1:-2px;--wx2:40px;--wy2:2px"/>
+<!-- bright yellow leaf -->
+<ellipse cx="145" cy="138" rx="5.5" ry="3.2" fill="rgba(225,192,65,.78)" transform="rotate(18 145 138)"
+  style="animation:water-drift 20s ease-in-out -3s infinite;--wr:18deg;--wx1:-14px;--wy1:1px;--wx2:-42px;--wy2:3px"/>
+<!-- tiny orange petal -->
+<ellipse cx="338" cy="125" rx="4" ry="2.5" fill="rgba(235,145,82,.76)" transform="rotate(-22 338 125)"
+  style="animation:water-drift 15s ease-in-out -11s infinite;--wr:-22deg;--wx1:10px;--wy1:-1px;--wx2:32px;--wy2:2px"/>
+<!-- white petal -->
+<ellipse cx="62"  cy="142" rx="4.5" ry="2.8" fill="rgba(245,242,232,.85)" transform="rotate(12 62 142)"
+  style="animation:water-drift 17s ease-in-out -7s infinite;--wr:12deg;--wx1:15px;--wy1:-2px;--wx2:38px;--wy2:3px"/>
+<!-- soft lilac petal -->
+<ellipse cx="198" cy="148" rx="4.5" ry="2.8" fill="rgba(195,168,228,.80)" transform="rotate(-18 198 148)"
+  style="animation:water-drift 19s ease-in-out -14s infinite;--wr:-18deg;--wx1:-11px;--wy1:1px;--wx2:-30px;--wy2:-2px"/>
+<!-- second yellow -->
+<ellipse cx="362" cy="140" rx="5" ry="3" fill="rgba(225,192,65,.72)" transform="rotate(25 362 140)"
+  style="animation:water-drift 13s ease-in-out -6s infinite;--wr:25deg;--wx1:-16px;--wy1:2px;--wx2:-44px;--wy2:-1px"/>
+</g><!-- /clip -->
+
+<!-- BENCH -->
+<ellipse cx="200" cy="180" rx="90" ry="4" fill="rgba(18,52,18,.09)" filter="url(#wcl)"/>
+<g filter="url(#wcl)">
+  <rect x="148" y="174" width="7" height="28" rx="2.5" fill="rgba(138,95,48,.78)"/>
+  <rect x="245" y="174" width="7" height="28" rx="2.5" fill="rgba(138,95,48,.78)"/>
+  <rect x="160" y="174" width="7" height="28" rx="2.5" fill="rgba(155,108,58,.82)"/>
+  <rect x="233" y="174" width="7" height="28" rx="2.5" fill="rgba(155,108,58,.82)"/>
+  <rect x="135" y="148" width="13" height="28" rx="5" fill="rgba(165,122,62,.88)"/>
+  <rect x="252" y="148" width="13" height="28" rx="5" fill="rgba(165,122,62,.88)"/>
+  <rect x="135" y="153" width="130" height="7"  rx="2.5" fill="rgba(188,148,85,.95)"/>
+  <rect x="135" y="161" width="130" height="5.5" rx="2" fill="rgba(175,138,78,.88)"/>
+  <rect x="135" y="167" width="130" height="5"  rx="2" fill="rgba(162,128,72,.82)"/>
+  <rect x="135" y="132" width="130" height="7"  rx="2.5" fill="rgba(182,145,82,.92)"/>
+  <rect x="135" y="140" width="130" height="5.5" rx="2" fill="rgba(168,135,75,.86)"/>
+  <rect x="162" y="148" width="4" height="26" rx="2" fill="rgba(138,105,55,.62)"/>
+  <rect x="234" y="148" width="4" height="26" rx="2" fill="rgba(138,105,55,.62)"/>
+  <!-- ♡ carved heart in the bench back -->
+  <path d="M196 140 Q196 136 200 136 Q204 136 204 140 Q204 144.5 200 148 Q196 144.5 196 140Z"
+        fill="rgba(215,85,105,.72)" filter="url(#wcl)"/>
+  <path d="M196 140 Q196 136 200 136 Q204 136 204 140 Q204 144.5 200 148 Q196 144.5 196 140Z"
+        fill="rgba(235,108,128,.58)"/>
+
+</g>
+<g transform="translate(115,158)" filter="url(#wcl)">
+  <ellipse cx="0" cy="15" rx="14" ry="10" fill="rgba(178,142,95,.24)"/>
+  <ellipse cx="0" cy="15" rx="11" ry="8"  fill="rgba(185,148,100,.46)"/>
+  <ellipse cx="0" cy="14" rx="8"  ry="6"  fill="rgba(195,158,108,.68)"/>
+  <ellipse cx="0" cy="13" rx="5.5" ry="4.5" fill="rgba(205,168,115,.90)"/>
+  <ellipse cx="6" cy="7"  rx="9"  ry="8.5" fill="rgba(185,148,100,.76)"/>
+  <ellipse cx="6" cy="7"  rx="7"  ry="6.5" fill="rgba(198,162,112,.88)"/>
+  <ellipse cx="6" cy="6"  rx="5"  ry="5"   fill="rgba(208,172,122,.96)"/>
+  <ellipse cx="9" cy="3"  rx="2.8" ry="1.8" fill="rgba(232,205,165,.58)" transform="rotate(-18 9 3)"/>
+  <ellipse cx="1" cy="3"  rx="4"  ry="6"   fill="rgba(165,128,82,.68)" transform="rotate(-18 1 3)"/>
+</g>
+<g transform="translate(160,110)" filter="url(#wcl)">
+  <ellipse cx="0" cy="34" rx="15" ry="21" fill="rgba(85,122,80,.20)"/>
+  <ellipse cx="0" cy="34" rx="12" ry="17" fill="rgba(88,128,82,.42)"/>
+  <ellipse cx="0" cy="33" rx="9"  ry="13" fill="rgba(95,138,88,.65)"/>
+  <ellipse cx="0" cy="31" rx="7"  ry="10" fill="rgba(102,148,95,.88)"/>
+  <ellipse cx="0" cy="14" rx="12" ry="11" fill="rgba(192,155,120,.24)"/>
+  <ellipse cx="0" cy="14" rx="9.5" ry="9" fill="rgba(202,165,130,.50)"/>
+  <ellipse cx="0" cy="13" rx="7"  ry="7"  fill="rgba(212,175,140,.78)"/>
+  <ellipse cx="0" cy="12" rx="5.5" ry="6" fill="rgba(218,182,148,.96)"/>
+  <ellipse cx="3.5" cy="7" rx="3.2" ry="2" fill="rgba(238,210,178,.62)" transform="rotate(-15 3.5 7)"/>
+  <ellipse cx="0" cy="7" rx="6" ry="4" fill="rgba(58,38,22,.64)" filter="url(#wcl)"/>
+  <circle cx="0" cy="13" r="5.8" fill="rgba(88,128,82,.90)"/>
+  <text x="0" y="17" font-size="7.5" text-anchor="middle" fill="rgba(255,255,255,.96)" font-family="Georgia,serif" font-weight="bold">I</text>
+</g>
+<g transform="translate(228,110)" filter="url(#wcl)">
+  <ellipse cx="0" cy="33" rx="14" ry="19" fill="rgba(218,138,158,.20)"/>
+  <ellipse cx="0" cy="33" rx="11" ry="16" fill="rgba(222,142,162,.42)"/>
+  <ellipse cx="0" cy="32" rx="8.5" ry="12" fill="rgba(228,148,168,.65)"/>
+  <ellipse cx="0" cy="30" rx="6.5" ry="9.5" fill="rgba(235,155,175,.88)"/>
+  <ellipse cx="0" cy="14" rx="11" ry="10.5" fill="rgba(225,172,142,.24)"/>
+  <ellipse cx="0" cy="14" rx="8.5" ry="8.5" fill="rgba(232,180,150,.50)"/>
+  <ellipse cx="0" cy="13" rx="6.5" ry="7"  fill="rgba(238,188,158,.78)"/>
+  <ellipse cx="0" cy="12" rx="5"   ry="5.5" fill="rgba(242,195,165,.96)"/>
+  <ellipse cx="3" cy="7"  rx="3"   ry="1.9" fill="rgba(255,220,195,.65)" transform="rotate(-15 3 7)"/>
+  <ellipse cx="0" cy="7"  rx="7"   ry="4.5" fill="rgba(62,42,22,.57)" filter="url(#wcl)"/>
+  <ellipse cx="-3" cy="10" rx="4"  ry="6"   fill="rgba(62,42,22,.46)" filter="url(#wcl)"/>
+  <circle cx="0" cy="13" r="5.8" fill="rgba(218,138,158,.90)"/>
+  <text x="0" y="17" font-size="7.5" text-anchor="middle" fill="rgba(255,255,255,.96)" font-family="Georgia,serif" font-weight="bold">E</text>
+</g>
+</svg>
+</div>
+</body>
+</html>

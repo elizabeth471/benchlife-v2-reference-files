@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(28,48,18,.13),0 0 0 .5px rgba(28,48,18,.06); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes park-shimmer { 0%,100%{opacity:.30} 50%{opacity:.62} }
+@keyframes park-breathe {
+  0%,100%{ transform:translateX(0) scaleX(1); opacity:var(--po,.75); }
+  32%    { transform:translateX(var(--px,3px)) scaleX(1.010); opacity:calc(var(--po,.75)+.07); }
+  68%    { transform:translateX(calc(var(--px,3px)*-.6)) scaleX(1.004); opacity:calc(var(--po,.75)+.03); }
+}
+@keyframes canopy-sway {
+  0%,100%{ transform:rotate(0deg) scaleX(1); transform-origin:var(--cox,50%) bottom; }
+  35%    { transform:rotate(var(--csw,1.8deg)) scaleX(1.006); transform-origin:var(--cox,50%) bottom; }
+  72%    { transform:rotate(calc(var(--csw,1.8deg)*-0.7)) scaleX(.996); transform-origin:var(--cox,50%) bottom; }
+}
+@keyframes leaf-fall {
+  0%   { opacity:0; transform:translate(var(--lsx,0px),var(--lsy,-5px)) rotate(0deg) scale(.7); }
+  6%   { opacity:.82; }
+  40%  { opacity:.75; transform:translate(var(--lmx,8px),var(--lmy,22px)) rotate(var(--lr,28deg)) scale(1); }
+  72%  { opacity:.60; transform:translate(var(--lex,14px),var(--ley,52px)) rotate(var(--lr2,55deg)) scale(.88); }
+  92%  { opacity:.20; transform:translate(var(--lex2,18px),var(--ley2,78px)) rotate(var(--lr3,78deg)) scale(.65); }
+  100% { opacity:0;   transform:translate(var(--lex2,18px),var(--ley3,90px)) rotate(var(--lr3,78deg)) scale(.4); }
+}
+@keyframes leaf-mote {
+  0%  { opacity:0; transform:translate(0,0) rotate(var(--lmr,0deg)); }
+  8%  { opacity:.72; }
+  55% { opacity:.65; transform:translate(var(--lmx,12px),var(--lmy,-18px)) rotate(calc(var(--lmr,0deg)+15deg)); }
+  88% { opacity:.25; transform:translate(var(--lmx2,22px),var(--lmy2,-38px)) rotate(calc(var(--lmr,0deg)+32deg)); }
+  100%{ opacity:0;   transform:translate(var(--lmx3,30px),var(--lmy3,-52px)) rotate(calc(var(--lmr,0deg)+48deg)); }
+}
+@keyframes dapple {
+  0%,100%{ opacity:.12; transform:scale(1); }
+  50%    { opacity:.22; transform:scale(1.08); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="18"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="27"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — soft afternoon pale blue-gold -->
+<rect width="400" height="200" fill="rgb(225,235,218)"/>
+<defs>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(185,215,238)" stop-opacity=".68"/>
+    <stop offset="40%"  stop-color="rgb(215,228,215)" stop-opacity="0"/>
+    <stop offset="100%" stop-color="rgb(205,228,185)"  stop-opacity=".42"/>
+  </linearGradient>
+</defs>
+<rect width="400" height="200" fill="url(#skyg)"/>
+
+<!-- warm horizon glow -->
+<ellipse cx="200" cy="95" rx="255" ry="22" fill="rgba(228,215,162,.22)"
+  style="animation:park-shimmer 18s ease-in-out infinite"/>
+
+<!-- clouds — soft, barely there -->
+<g filter="url(#wc)" style="animation:park-shimmer 28s ease-in-out infinite">
+  <ellipse cx="92"  cy="22" rx="68" ry="14" fill="rgba(255,254,250,.58)"/>
+  <ellipse cx="62"  cy="28" rx="38" ry="10" fill="rgba(255,254,250,.50)"/>
+  <ellipse cx="132" cy="20" rx="32" ry="9"  fill="rgba(255,254,250,.46)"/>
+</g>
+<g filter="url(#wc)" style="animation:park-shimmer 22s ease-in-out 11s infinite">
+  <ellipse cx="315" cy="18" rx="55" ry="12" fill="rgba(255,254,250,.52)"/>
+  <ellipse cx="345" cy="25" rx="32" ry="9"  fill="rgba(255,254,250,.45)"/>
+</g>
+
+<!-- layer 2: mid, warm green -->
+<g filter="url(#wc)" style="animation:park-breathe 19s ease-in-out 4s infinite;--po:.65;--px:-4px">
+  <path d="M-5 110 Q68 98 152 108 Q238 118 312 102 Q375 90 405 106 L405 138 L-5 138Z"
+        fill="rgba(128,172,88,.65)"/>
+</g>
+<!-- layer 3: near, rich -->
+<g filter="url(#wc)" style="animation:park-breathe 15s ease-in-out 8s infinite;--po:.80;--px:3px">
+  <path d="M-5 128 Q75 116 162 126 Q248 136 322 120 Q382 108 405 124 L405 165 L-5 165Z"
+        fill="rgba(105,152,68,.80)"/>
+</g>
+
+<!-- PATH suggestion — pale gravel winding behind bench zone -->
+<g filter="url(#wc)">
+  <path d="M-5 148 Q55 140 118 145 Q165 148 200 146 Q240 144 282 145 Q342 147 405 140 L405 158 L-5 162Z"
+        fill="rgba(215,205,178,.42)"/>
+</g>
+
+<!-- FOREGROUND GRASS -->
+<g filter="url(#wc)" style="animation:park-breathe 12s ease-in-out 12s infinite;--po:.90;--px:2px">
+  <path d="M-5 148 Q82 136 168 148 Q255 160 332 144 Q388 132 405 148 L405 200 L-5 200Z"
+        fill="rgba(88,142,55,.90)"/>
+</g>
+
+<!-- DAPPLED LIGHT — soft shimmer ellipses under canopies -->
+<ellipse cx="58"  cy="148" rx="38" ry="8" fill="rgba(245,228,145,.18)" style="animation:dapple 14s ease-in-out 0s infinite"/>
+<ellipse cx="45"  cy="155" rx="28" ry="6" fill="rgba(245,228,145,.14)" style="animation:dapple 17s ease-in-out 3s infinite"/>
+<ellipse cx="345" cy="150" rx="35" ry="8" fill="rgba(245,228,145,.16)" style="animation:dapple 16s ease-in-out 6s infinite"/>
+<ellipse cx="358" cy="157" rx="25" ry="5" fill="rgba(245,228,145,.12)" style="animation:dapple 20s ease-in-out 9s infinite"/>
+
+<!-- TREE LEFT — tall deciduous, rounded canopy ─────────────── -->
+<g id="treeLeft" data-tree="L" style="cursor:pointer">
+  <g filter="url(#wc)">
+    <!-- trunk -->
+    <path d="M42 200 Q40 178 42 158 Q44 138 40 118 Q38 102 42 85"
+          fill="none" stroke="rgba(72,52,28,.85)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M42 200 Q40 178 42 158 Q44 138 40 118 Q38 102 42 85"
+          fill="none" stroke="rgba(98,72,38,.45)" stroke-width="4" stroke-linecap="round"/>
+    <!-- branch left -->
+    <path d="M40 128 Q22 118 12 108" fill="none" stroke="rgba(72,52,28,.72)" stroke-width="5" stroke-linecap="round"/>
+    <!-- branch right -->
+    <path d="M42 118 Q58 108 68 98"  fill="none" stroke="rgba(72,52,28,.68)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- canopy — stacked layered ellipses, sway together -->
+  <g style="transform-box:fill-box;transform-origin:42px 88px;animation:canopy-sway 22s ease-in-out infinite;--csw:2deg;--cox:42px" filter="url(#wc)">
+    <!-- outer — warm amber-green, early fall -->
+    <ellipse cx="42" cy="95"  rx="62" ry="38" fill="rgba(155,128,52,.68)"/>
+    <ellipse cx="38" cy="88"  rx="52" ry="32" fill="rgba(92,138,58,.75)"/>
+    <!-- russet patch -->
+    <ellipse cx="20" cy="92"  rx="28" ry="18" fill="rgba(188,105,42,.55)"/>
+    <ellipse cx="68" cy="88"  rx="24" ry="16" fill="rgba(172,148,52,.50)"/>
+    <ellipse cx="46" cy="82"  rx="44" ry="27" fill="rgba(108,152,68,.72)"/>
+    <ellipse cx="40" cy="76"  rx="35" ry="22" fill="rgba(118,162,75,.70)"/>
+    <!-- golden-green mid -->
+    <ellipse cx="44" cy="70"  rx="26" ry="17" fill="rgba(145,165,65,.68)"/>
+    <ellipse cx="40" cy="65"  rx="18" ry="12" fill="rgba(128,155,72,.70)"/>
+    <!-- top — still green-gold -->
+    <ellipse cx="46" cy="62"  rx="14" ry="9"  fill="rgba(148,178,80,.62)"/>
+    <ellipse cx="38" cy="78"  rx="20" ry="12" fill="rgba(195,155,58,.42)"/>
+  </g>
+</g>
+
+<!-- TREE RIGHT — slightly different shape ───────────────────── -->
+<g id="treeRight" data-tree="R" style="cursor:pointer">
+  <g filter="url(#wc)">
+    <path d="M358 200 Q360 178 358 158 Q356 138 360 118 Q362 102 358 82"
+          fill="none" stroke="rgba(72,52,28,.85)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M358 200 Q360 178 358 158 Q356 138 360 118 Q362 102 358 82"
+          fill="none" stroke="rgba(98,72,38,.45)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M360 122 Q378 112 388 102" fill="none" stroke="rgba(72,52,28,.70)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M358 112 Q342 102 334 92"  fill="none" stroke="rgba(72,52,28,.66)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g style="transform-box:fill-box;transform-origin:358px 86px;animation:canopy-sway 26s ease-in-out 5s infinite;--csw:-1.8deg;--cox:358px" filter="url(#wc)">
+    <!-- outer — golden rust, further into fall than left tree -->
+    <ellipse cx="358" cy="92"  rx="58" ry="36" fill="rgba(172,118,45,.66)"/>
+    <ellipse cx="362" cy="85"  rx="50" ry="30" fill="rgba(85,132,55,.72)"/>
+    <!-- deeper russet patches -->
+    <ellipse cx="382" cy="88"  rx="26" ry="17" fill="rgba(195,98,38,.52)"/>
+    <ellipse cx="338" cy="85"  rx="22" ry="15" fill="rgba(185,145,48,.48)"/>
+    <ellipse cx="355" cy="79"  rx="42" ry="25" fill="rgba(98,145,62,.70)"/>
+    <ellipse cx="360" cy="73"  rx="33" ry="20" fill="rgba(155,138,58,.60)"/>
+    <ellipse cx="356" cy="67"  rx="24" ry="15" fill="rgba(115,155,65,.66)"/>
+    <ellipse cx="360" cy="62"  rx="16" ry="11" fill="rgba(125,162,72,.65)"/>
+    <ellipse cx="354" cy="74"  rx="18" ry="11" fill="rgba(205,148,52,.40)"/>
+    <ellipse cx="362" cy="60"  rx="12" ry="8"  fill="rgba(138,175,78,.58)"/>
+  </g>
+</g>
+
+<!-- AIRBORNE LEAF MOTES — lazy drift from canopies -->
+<ellipse cx="78"  cy="108" rx="4" ry="2.5" fill="rgba(178,138,62,.72)" transform="rotate(-22 78 108)"
+  style="animation:leaf-mote 18s ease-out -2s infinite;--lmr:-22deg;--lmx:14px;--lmy:-22px;--lmx2:26px;--lmy2:-44px;--lmx3:38px;--lmy3:-62px"/>
+<ellipse cx="22"  cy="95"  rx="3.5" ry="2" fill="rgba(155,118,52,.68)" transform="rotate(14 22 95)"
+  style="animation:leaf-mote 24s ease-out -8s infinite;--lmr:14deg;--lmx:-10px;--lmy:-18px;--lmx2:-20px;--lmy2:-36px;--lmx3:-30px;--lmy3:-52px"/>
+<ellipse cx="335" cy="105" rx="4" ry="2.5" fill="rgba(178,138,62,.70)" transform="rotate(18 335 105)"
+  style="animation:leaf-mote 20s ease-out -14s infinite;--lmr:18deg;--lmx:-12px;--lmy:-20px;--lmx2:-24px;--lmy2:-40px;--lmx3:-36px;--lmy3:-58px"/>
+<ellipse cx="388" cy="98"  rx="3.5" ry="2" fill="rgba(155,118,52,.66)" transform="rotate(-16 388 98)"
+  style="animation:leaf-mote 22s ease-out -19s infinite;--lmr:-16deg;--lmx:8px;--lmy:-16px;--lmx2:18px;--lmy2:-34px;--lmx3:28px;--lmy3:-50px"/>
+<ellipse cx="55"  cy="132" rx="3.5" ry="2.2" fill="rgba(165,128,55,.65)" transform="rotate(28 55 132)"
+  style="animation:leaf-mote 26s ease-out -5s infinite;--lmr:28deg;--lmx:10px;--lmy:-14px;--lmx2:20px;--lmy2:-30px;--lmx3:30px;--lmy3:-45px"/>
+
+<!-- LEAVES ON GROUND — scattered, static, just resting -->
+<g filter="url(#wc)">
+  <!-- fall leaves — amber, rust, gold -->
+  <ellipse cx="95"  cy="162" rx="4.5" ry="2.5" fill="rgba(205,118,45,.72)" transform="rotate(-28 95 162)"/>
+  <ellipse cx="112" cy="168" rx="3.8" ry="2.2" fill="rgba(178,145,52,.68)" transform="rotate(18 112 168)"/>
+  <ellipse cx="308" cy="160" rx="4.2" ry="2.5" fill="rgba(192,112,42,.72)" transform="rotate(22 308 160)"/>
+  <ellipse cx="292" cy="166" rx="3.5" ry="2"   fill="rgba(172,148,55,.68)" transform="rotate(-15 292 166)"/>
+  <ellipse cx="325" cy="168" rx="4"   ry="2.3" fill="rgba(210,102,40,.65)" transform="rotate(30 325 168)"/>
+</g>
+
+
+<!-- ═══ TINY DAISIES — scattered in foreground grass ═══ -->
+<!-- daisy 1 left -->
+<g filter="url(#wc)" style="transform-box:fill-box;transform-origin:68px 157px">
+  <ellipse cx="68" cy="157" rx="4.5" ry="3" fill="rgba(245,243,232,.85)" transform="rotate(-15 68 157)"/>
+  <ellipse cx="68" cy="157" rx="4"   ry="2.8" fill="rgba(252,250,240,.82)" transform="rotate(30 68 157)"/>
+  <ellipse cx="68" cy="157" rx="4.2" ry="2.8" fill="rgba(245,243,232,.80)" transform="rotate(72 68 157)"/>
+  <circle  cx="68" cy="157" r="3" fill="rgba(238,198,62,.90)"/>
+  <circle  cx="68" cy="157" r="1.8" fill="rgba(252,218,80,.96)"/>
+</g>
+<!-- daisy 2 left, tinier -->
+<g filter="url(#wc)" style="transform-box:fill-box;transform-origin:88px 162px">
+  <ellipse cx="88" cy="162" rx="3.5" ry="2.2" fill="rgba(245,243,232,.82)" transform="rotate(10 88 162)"/>
+  <ellipse cx="88" cy="162" rx="3.2" ry="2"   fill="rgba(252,250,240,.78)" transform="rotate(55 88 162)"/>
+  <ellipse cx="88" cy="162" rx="3.5" ry="2.2" fill="rgba(245,243,232,.78)" transform="rotate(100 88 162)"/>
+  <circle  cx="88" cy="162" r="2.2" fill="rgba(238,198,62,.88)"/>
+  <circle  cx="88" cy="162" r="1.3" fill="rgba(252,218,80,.94)"/>
+</g>
+<!-- daisy 3 right -->
+<g filter="url(#wc)" style="transform-box:fill-box;transform-origin:332px 158px">
+  <ellipse cx="332" cy="158" rx="4.2" ry="2.8" fill="rgba(245,243,232,.84)" transform="rotate(-8 332 158)"/>
+  <ellipse cx="332" cy="158" rx="3.8" ry="2.5" fill="rgba(252,250,240,.80)" transform="rotate(38 332 158)"/>
+  <ellipse cx="332" cy="158" rx="4"   ry="2.6" fill="rgba(245,243,232,.80)" transform="rotate(80 332 158)"/>
+  <circle  cx="332" cy="158" r="2.8" fill="rgba(238,198,62,.90)"/>
+  <circle  cx="332" cy="158" r="1.6" fill="rgba(252,218,80,.95)"/>
+</g>
+<!-- daisy 4 right, slightly different tilt -->
+<g filter="url(#wc)" style="transform-box:fill-box;transform-origin:352px 163px">
+  <ellipse cx="352" cy="163" rx="3.8" ry="2.4" fill="rgba(245,243,232,.82)" transform="rotate(18 352 163)"/>
+  <ellipse cx="352" cy="163" rx="3.5" ry="2.2" fill="rgba(252,250,240,.78)" transform="rotate(62 352 163)"/>
+  <ellipse cx="352" cy="163" rx="3.8" ry="2.4" fill="rgba(245,243,232,.78)" transform="rotate(105 352 163)"/>
+  <circle  cx="352" cy="163" r="2.4" fill="rgba(238,198,62,.88)"/>
+  <circle  cx="352" cy="163" r="1.4" fill="rgba(252,218,80,.94)"/>
+</g>
+<!-- tiny single ones at platform edge -->
+<g filter="url(#wc)">
+  <circle cx="108" cy="165" r="3.5" fill="rgba(245,243,232,.80)"/>
+  <circle cx="108" cy="165" r="2" fill="rgba(238,198,62,.88)"/>
+</g>
+<g filter="url(#wc)">
+  <circle cx="292" cy="165" r="3.2" fill="rgba(245,243,232,.78)"/>
+  <circle cx="292" cy="165" r="1.8" fill="rgba(238,198,62,.86)"/>
+</g>
+
+
+
+
+<g id="leafFx"></g>
+<g id="daisyFx"></g>
+<!-- Transparent tree hit areas -->
+<rect id="hitL" x="0"   y="55" width="110" height="145" fill="transparent" style="cursor:pointer"/>
+<rect id="hitR" x="290" y="50" width="110" height="150" fill="transparent" style="cursor:pointer"/>
+
+</g><!-- /clip -->
+<!-- Daisy hit areas — outside clip, on top -->
+<rect id="daisyHitL" x="55"  y="150" width="70" height="25" fill="transparent" style="cursor:pointer" rx="2"/>
+<rect id="daisyHitR" x="275" y="150" width="70" height="25" fill="transparent" style="cursor:pointer" rx="2"/>
+</svg>
+</div>
+
+<script>
+(function() {
+  const fx = document.getElementById('leafFx');
+  const ns = 'http://www.w3.org/2000/svg';
+
+  // Leaf colours — warm autumn park palette
+  const LEAF_COLS = [
+    'rgba(188,138,55,.82)', 'rgba(205,118,52,.78)',
+    'rgba(178,155,62,.80)', 'rgba(162,112,48,.75)', 'rgba(198,148,65,.80)'
+  ];
+
+  function spawnLeaves(treeEl) {
+    const svg = treeEl.closest('svg'), vb = svg.viewBox.baseVal;
+    const r   = treeEl.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+    const cx  = (r.left + r.width/2 - sr.left) / sr.width * vb.width;
+    const cy  = (r.top + r.height/4 - sr.top)  / sr.height * vb.height;
+
+    const n = 6 + Math.floor(Math.random()*4);
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const el  = document.createElementNS(ns, 'ellipse');
+        const rx  = 2.8 + Math.random()*2.2;
+        const ry  = 1.6 + Math.random()*1.2;
+        const ex  = cx + (Math.random()-.5)*22;
+        const ey  = cy + (Math.random()-.5)*12;
+        const rot = (Math.random()-.5)*50;
+        const lmx = (Math.random()-.5)*18,   lmy = 22 + Math.random()*30;
+        const lex = lmx + (Math.random()-.5)*14, ley = lmy + 22 + Math.random()*24;
+        const lr  = rot + (Math.random()-.5)*55;
+        const lr2 = lr  + (Math.random()-.5)*45;
+        const lr3 = lr2 + (Math.random()-.5)*35;
+        el.setAttribute('cx', ex); el.setAttribute('cy', ey);
+        el.setAttribute('rx', rx); el.setAttribute('ry', ry);
+        el.setAttribute('fill', LEAF_COLS[i % LEAF_COLS.length]);
+        el.setAttribute('transform', `rotate(${rot} ${ex} ${ey})`);
+        el.style.cssText = (
+          `--lsx:${(Math.random()-.5)*8}px;--lsy:${-3-Math.random()*5}px;` +
+          `--lmx:${lmx}px;--lmy:${lmy}px;` +
+          `--lex:${lex}px;--ley:${ley}px;--lex2:${lex+(Math.random()-.5)*8}px;--ley2:${ley+12}px;--ley3:${ley+22}px;` +
+          `--lr:${lr}deg;--lr2:${lr2}deg;--lr3:${lr3}deg;`
+        );
+        el.style.pointerEvents = 'none';
+        fx.appendChild(el);
+        el.animate([
+          {opacity:0,   transform:`translate(0,0) rotate(${rot}deg) scale(.7)`},
+          {opacity:.82, transform:`translate(${lmx*.2}px,${lmy*.1}px) rotate(${lr*.2}deg) scale(1)`, offset:.06},
+          {opacity:.75, transform:`translate(${lmx*.55}px,${lmy*.4}px) rotate(${lr*.5}deg) scale(1)`, offset:.35},
+          {opacity:.60, transform:`translate(${lex*.75}px,${ley*.65}px) rotate(${lr2*.7}deg) scale(.90)`, offset:.65},
+          {opacity:.28, transform:`translate(${lex}px,${ley}px) rotate(${lr2}deg) scale(.72)`, offset:.85},
+          {opacity:0,   transform:`translate(${lex+(Math.random()-.5)*8}px,${ley+22}px) rotate(${lr3}deg) scale(.45)`}
+        ], {duration:2800+Math.random()*1200, easing:'ease-in', delay:i*95, fill:'forwards'})
+        .onfinish = () => el.remove();
+      }, i*88);
+    }
+  }
+
+
+  // ── Daisy click: burst of tiny daisies somewhere on screen ──
+  ['daisyHitL','daisyHitR'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      spawnDaisyBurst();
+    });
+  });
+
+  function spawnDaisyBurst() {
+    const dfx = document.getElementById('daisyFx');
+    const n   = 5 + Math.floor(Math.random()*4);
+
+    // Random screen zone — avoids bench centre, picks edges/corners
+    const zones = [
+      {x:10,  y:88,  w:80,  h:45},   // left mid
+      {x:310, y:88,  w:80,  h:45},   // right mid
+      {x:15,  y:140, w:90,  h:28},   // left foreground
+      {x:295, y:140, w:90,  h:28},   // right foreground
+      {x:80,  y:75,  w:80,  h:35},   // upper left
+      {x:240, y:75,  w:80,  h:35},   // upper right
+    ];
+    const zone = zones[Math.floor(Math.random()*zones.length)];
+
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const cx = zone.x + Math.random()*zone.w;
+        const cy = zone.y + Math.random()*zone.h;
+        const r  = 2.8 + Math.random()*2.2;   // tiny
+        const rot = (Math.random()-.5)*60;
+        const dur = 4000 + Math.random()*2500;
+
+        const g = document.createElementNS(ns,'g');
+        g.style.pointerEvents = 'none';
+
+        // 3 petal ellipses
+        for (let p = 0; p < 3; p++) {
+          const pEl = document.createElementNS(ns,'ellipse');
+          pEl.setAttribute('cx', cx); pEl.setAttribute('cy', cy);
+          pEl.setAttribute('rx', r*.90); pEl.setAttribute('ry', r*.58);
+          pEl.setAttribute('fill','rgba(245,243,232,.86)');
+          pEl.setAttribute('transform',`rotate(${rot + p*60} ${cx} ${cy})`);
+          g.appendChild(pEl);
+        }
+        // centre
+        const c = document.createElementNS(ns,'circle');
+        c.setAttribute('cx',cx); c.setAttribute('cy',cy);
+        c.setAttribute('r', (r*.38).toFixed(1));
+        c.setAttribute('fill','rgba(248,210,62,.94)');
+        g.appendChild(c);
+
+        dfx.appendChild(g);
+        g.animate([
+          {opacity:0,   transform:`scale(0) rotate(${rot}deg)`,      transformOrigin:`${cx}px ${cy}px`},
+          {opacity:.92, transform:`scale(1.12) rotate(${rot*.4}deg)`,transformOrigin:`${cx}px ${cy}px`},
+          {opacity:.85, transform:`scale(1) rotate(${rot*.7}deg)`,   transformOrigin:`${cx}px ${cy}px`},
+          {opacity:.80, transform:`scale(1) rotate(${rot}deg)`},
+          {opacity:.40, transform:`scale(.85) rotate(${rot*1.1}deg)`},
+          {opacity:0,   transform:`scale(.3) rotate(${rot*1.3}deg)`}
+        ], {duration:dur, easing:'ease-out', delay:i*110, fill:'forwards'})
+        .onfinish = () => g.remove();
+      }, i*100);
+    }
+  }
+
+  document.getElementById('hitL').addEventListener('click', e => {
+    e.stopPropagation();
+    spawnLeaves(document.getElementById('treeLeft'));
+  });
+  document.getElementById('hitR').addEventListener('click', e => {
+    e.stopPropagation();
+    spawnLeaves(document.getElementById('treeRight'));
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes rc-rain  { from{transform:translateY(-8px) translateX(0);opacity:0} 5%{opacity:.65} to{transform:translateY(218px) translateX(12px);opacity:0} }
+@keyframes rc-steam { 0%,100%{opacity:.28;transform:scaleX(1) translateY(0)} 50%{opacity:.12;transform:scaleX(1.08) translateY(-5px)} }
+@keyframes rc-lamp  { 0%,100%{opacity:.42} 50%{opacity:.62} }
+@keyframes rc-ripple{ 0%{rx:2;ry:1;opacity:.6} 100%{rx:12;ry:5;opacity:0} }
+
+    @keyframes rc-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--rc-mop, 0.45); }
+      50%  { transform: translate(var(--rc-mx, 8px), var(--rc-my, -35px)) scale(1.1); opacity: var(--rc-mop, 0.35); }
+      88%  { opacity: var(--rc-mop, 0.2); }
+      100% { transform: translate(var(--rc-mx2, -4px), var(--rc-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes rc-breathe {
+      0%,100% { opacity: var(--rc-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--rc-bb, 0.48); transform: scale(1.02); }
+    }
+    .rc-mote {
+      animation: rc-mote-drift var(--rc-md, 12s) ease-in-out var(--rc-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-rc-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="17"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="28"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="blur1"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <linearGradient id="rc-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(98,108,125,0.88)"/>
+    <stop offset="50%"  stop-color="rgba(118,128,142,0.78)"/>
+    <stop offset="100%" stop-color="rgba(138,145,155,0.72)"/>
+  </linearGradient>
+  <radialGradient id="rc-warm-glow" cx="50%" cy="70%" r="45%">
+    <stop offset="0%"   stop-color="rgba(235,205,148,0.45)"/>
+    <stop offset="100%" stop-color="rgba(215,178,110,0)"/>
+  </radialGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Rainy grey sky -->
+  <rect width="400" height="200" fill="rgba(108,118,135,0.85)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#rc-sky)" filter="url(#wcl)"/>
+
+  <!-- Warm window glow from inside — seen through rain -->
+  <ellipse cx="200" cy="140" rx="160" ry="55" fill="url(#rc-warm-glow)" filter="url(#blur6)" style="animation:rc-lamp 8s ease-in-out infinite"/>
+
+  <!-- Rainy street beyond — blurry buildings -->
+  <path d="M0 95 L0 130 L28 130 L28 95Z" fill="rgba(88,95,108,0.52)" filter="url(#wcl)"/>
+  <path d="M32 108 L32 130 L55 130 L55 108Z" fill="rgba(82,90,102,0.48)" filter="url(#wcl)"/>
+  <path d="M60 98 L60 130 L92 130 L92 98Z" fill="rgba(88,95,108,0.55)" filter="url(#wcl)"/>
+  <path d="M308 102 L308 130 L340 130 L340 102Z" fill="rgba(88,95,108,0.52)" filter="url(#wcl)"/>
+  <path d="M345 95 L345 130 L372 130 L372 95Z" fill="rgba(82,90,102,0.55)" filter="url(#wcl)"/>
+  <path d="M376 108 L376 130 L400 130 L400 108Z" fill="rgba(85,92,105,0.48)" filter="url(#wcl)"/>
+
+  <!-- Building windows glowing -->
+  <rect x="10" y="104" width="8" height="6" fill="rgba(228,198,135,0.42)" filter="url(#blur1)"/>
+  <rect x="38" y="115" width="7" height="5" fill="rgba(228,198,135,0.38)" filter="url(#blur1)"/>
+  <rect x="68" y="106" width="9" height="6" fill="rgba(228,198,135,0.40)" filter="url(#blur1)"/>
+  <rect x="314" y="110" width="8" height="6" fill="rgba(228,198,135,0.40)" filter="url(#blur1)"/>
+  <rect x="352" y="104" width="8" height="6" fill="rgba(228,198,135,0.38)" filter="url(#blur1)"/>
+  <rect x="382" y="114" width="7" height="5" fill="rgba(228,198,135,0.35)" filter="url(#blur1)"/>
+
+  <!-- Wet street reflection -->
+  <rect x="0" y="130" width="400" height="30" fill="rgba(85,92,108,0.75)" filter="url(#wc)"/>
+  <rect x="0" y="135" width="400" height="25" fill="rgba(78,85,100,0.65)" filter="url(#wcl)"/>
+  <!-- Reflection of warm lights in puddle -->
+  <ellipse cx="200" cy="145" rx="120" ry="8" fill="rgba(228,195,125,0.18)" filter="url(#blur3)" style="animation:rc-lamp 7s ease-in-out 2s infinite"/>
+
+  <!-- Cafe awning — our cover -->
+  <path d="M0 80 Q200 68 400 78 L400 92 Q200 80 0 92Z" fill="rgba(158,68,55,0.75)" filter="url(#wc)"/>
+  <path d="M0 92 Q200 80 400 90 L400 95 Q200 83 0 95Z" fill="rgba(145,58,45,0.62)"/>
+  <!-- Awning scalloped edge -->
+  <path d="M0 93 Q20 100 40 93 Q60 86 80 93 Q100 100 120 93 Q140 86 160 93 Q180 100 200 93 Q220 86 240 93 Q260 100 280 93 Q300 86 320 93 Q340 100 360 93 Q380 86 400 93" stroke="rgba(128,48,38,0.55)" stroke-width="1.5" fill="none"/>
+
+  <!-- Cafe window frame — seen from outside -->
+  <rect x="88" y="96" width="224" height="72" fill="rgba(78,58,38,0.62)" filter="url(#wcl)"/>
+  <rect x="92" y="100" width="216" height="64" fill="rgba(228,205,162,0.22)" filter="url(#blur1)"/>
+  <!-- Window warm interior glow -->
+  <rect x="94" y="102" width="212" height="60" fill="rgba(235,205,155,0.18)" filter="url(#blur3)" style="animation:rc-lamp 6s ease-in-out infinite"/>
+  <!-- Window panes -->
+  <line x1="200" y1="100" x2="200" y2="168" stroke="rgba(78,58,38,0.72)" stroke-width="2.5"/>
+  <line x1="88"  y1="134" x2="312" y2="134" stroke="rgba(78,58,38,0.72)" stroke-width="2.5"/>
+  <!-- Windowsill -->
+  <rect x="85" y="166" width="230" height="5" fill="rgba(72,52,32,0.72)"/>
+
+  <!-- Potted plants on windowsill -->
+  <ellipse cx="105" cy="166" rx="8" ry="5" fill="rgba(95,118,78,0.55)"/>
+  <rect x="102" y="162" width="6" height="8" fill="rgba(135,102,72,0.52)"/>
+  <ellipse cx="295" cy="166" rx="7" ry="4.5" fill="rgba(85,108,68,0.52)"/>
+  <rect x="292" y="163" width="6" height="7" fill="rgba(135,102,72,0.48)"/>
+
+  <!-- Coffee steam (inside, seen through window) -->
+  <ellipse cx="155" cy="128" rx="6" ry="10" fill="rgba(248,242,232,0.14)" filter="url(#blur3)" style="animation:rc-steam 7s ease-in-out infinite"/>
+  <ellipse cx="245" cy="122" rx="5" ry="8" fill="rgba(248,242,232,0.12)" filter="url(#blur3)" style="animation:rc-steam 9s ease-in-out 2s infinite"/>
+
+  <!-- Rain drops -->
+  <g id="rc-raindrops">
+    <line x1="55"  y1="0" x2="61"  y2="30"  stroke="rgba(185,205,222,0.20)" stroke-width="0.8" style="animation:rc-rain 3.7s linear 0s infinite"/>
+    <line x1="105" y1="0" x2="111" y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 4.3s linear 0.4s infinite"/>
+    <line x1="155" y1="0" x2="161" y2="30"  stroke="rgba(185,205,222,0.18)" stroke-width="0.8" style="animation:rc-rain 3.4s linear 0.8s infinite"/>
+    <line x1="205" y1="0" x2="211" y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 4.0s linear 1.2s infinite"/>
+    <line x1="255" y1="0" x2="261" y2="30"  stroke="rgba(185,205,222,0.20)" stroke-width="0.8" style="animation:rc-rain 3.7s linear 0.6s infinite"/>
+    <line x1="305" y1="0" x2="311" y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 4.3s linear 1.6s infinite"/>
+    <line x1="355" y1="0" x2="361" y2="30"  stroke="rgba(185,205,222,0.18)" stroke-width="0.8" style="animation:rc-rain 3.9s linear 2.0s infinite"/>
+    <line x1="30"  y1="0" x2="36"  y2="30"  stroke="rgba(185,205,222,0.14)" stroke-width="0.8" style="animation:rc-rain 4.7s linear 1.8s infinite"/>
+    <line x1="82"  y1="0" x2="88"  y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 4.2s linear 0.2s infinite"/>
+    <line x1="132" y1="0" x2="138" y2="30"  stroke="rgba(185,205,222,0.14)" stroke-width="0.8" style="animation:rc-rain 4.5s linear 2.2s infinite"/>
+    <line x1="182" y1="0" x2="188" y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 3.6s linear 1.0s infinite"/>
+    <line x1="232" y1="0" x2="238" y2="30"  stroke="rgba(185,205,222,0.14)" stroke-width="0.8" style="animation:rc-rain 4.0s linear 0.5s infinite"/>
+    <line x1="282" y1="0" x2="288" y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 3.7s linear 1.4s infinite"/>
+    <line x1="332" y1="0" x2="338" y2="30"  stroke="rgba(185,205,222,0.14)" stroke-width="0.8" style="animation:rc-rain 4.3s linear 0.9s infinite"/>
+    <line x1="382" y1="0" x2="388" y2="30"  stroke="rgba(185,205,222,0.16)" stroke-width="0.8" style="animation:rc-rain 3.9s linear 1.5s infinite"/>
+  </g>
+
+  <!-- soft fog on cold glass -->
+  <rect x="92" y="100" width="216" height="64" fill="rgba(248,242,232,0.06)"
+    style="animation:rc-steam 38s ease-in-out infinite;pointer-events:none"/>
+
+  <!-- Cobblestone ground -->
+  <rect x="0" y="158" width="400" height="42" fill="rgba(82,75,65,0.72)" filter="url(#wc)"/>
+  <rect x="0" y="165" width="400" height="35" fill="rgba(75,68,58,0.65)" filter="url(#wcl)"/>
+  <!-- Puddle reflections -->
+  <ellipse cx="120" cy="168" rx="25" ry="6" fill="rgba(228,198,130,0.12)" filter="url(#blur3)" style="animation:rc-lamp 9s ease-in-out 3s infinite"/>
+  <ellipse cx="290" cy="172" rx="20" ry="5" fill="rgba(228,198,130,0.10)" filter="url(#blur3)" style="animation:rc-lamp 17.1s ease-in-out 5s infinite"/>
+
+  <!-- Puddle ripple hit -->
+  <rect id="rc-hit" x="0" y="130" width="400" height="40" fill="transparent" cursor="pointer"/>
+  <g id="rc-ripples"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:rc-breathe 8.5s ease-in-out infinite;
+           --rc-ba:0.10;--rc-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(228,205,158,0.42)"
+    style="--rc-mx:6px;--rc-my:-28px;--rc-mx2:-3px;--rc-my2:-55px;
+           --rc-mop:0.42;--rc-md:14s;--rc-mdel:0s;
+           animation:rc-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(228,205,158,0.38)"
+    style="--rc-mx:-5px;--rc-my:-32px;--rc-mx2:8px;--rc-my2:-60px;
+           --rc-mop:0.38;--rc-md:16s;--rc-mdel:2.2s;
+           animation:rc-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(228,205,158,0.35)"
+    style="--rc-mx:9px;--rc-my:-25px;--rc-mx2:-7px;--rc-my2:-48px;
+           --rc-mop:0.35;--rc-md:13s;--rc-mdel:4.8s;
+           animation:rc-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(228,205,158,0.4)"
+    style="--rc-mx:-8px;--rc-my:-30px;--rc-mx2:6px;--rc-my2:-58px;
+           --rc-mop:0.4;--rc-md:15s;--rc-mdel:1.5s;
+           animation:rc-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(228,205,158,0.36)"
+    style="--rc-mx:5px;--rc-my:-28px;--rc-mx2:-4px;--rc-my2:-52px;
+           --rc-mop:0.36;--rc-md:18s;--rc-mdel:3.6s;
+           animation:rc-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(228,205,158,0.32)"
+    style="--rc-mx:-6px;--rc-my:-22px;--rc-mx2:9px;--rc-my2:-45px;
+           --rc-mop:0.32;--rc-md:12s;--rc-mdel:6.1s;
+           animation:rc-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(228,205,158,0.38)"
+    style="--rc-mx:7px;--rc-my:-35px;--rc-mx2:-5px;--rc-my2:-65px;
+           --rc-mop:0.38;--rc-md:14s;--rc-mdel:7.4s;
+           animation:rc-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(228,205,158,0.33)"
+    style="--rc-mx:-9px;--rc-my:-26px;--rc-mx2:4px;--rc-my2:-50px;
+           --rc-mop:0.33;--rc-md:16s;--rc-mdel:5.2s;
+           animation:rc-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: wet cobblestone step ── -->
+  <!-- bench zone is dark grey street — need warm raised step -->
+  <path d="M80 154 Q140 149 200 151 Q260 153 320 149 L322 170 Q260 167 200 165 Q140 163 78 167Z"
+    fill="rgba(105,95,82,0.72)" filter="url(#wc)"/>
+  <path d="M88 158 Q145 154 200 156 Q255 158 315 154 L317 167 Q255 165 200 163 Q145 161 86 165Z"
+    fill="rgba(118,108,95,0.58)" filter="url(#wcl)"/>
+  <!-- rain puddle shimmer on step -->
+  <ellipse cx="200" cy="160" rx="95" ry="4"
+    fill="rgba(185,205,222,0.25)"
+    style="pointer-events:none"/>
+  <!-- cobble lines -->
+  <path d="M100 160 Q150 158 200 159 Q250 160 305 158" stroke="rgba(82,72,60,0.30)" stroke-width="1.2" fill="none"/>
+  <path d="M108 165 Q155 163 200 164 Q245 165 300 163" stroke="rgba(82,72,60,0.24)" stroke-width="1" fill="none"/>
+  <!-- warm amber window reflection on wet step -->
+  <ellipse cx="200" cy="162" rx="75" ry="5"
+    fill="rgba(228,195,120,0.10)"
+    style="pointer-events:none"/>
+
+  <!-- warm amber spill in bench zone from window above -->
+  <rect x="105" y="118" width="190" height="42"
+    fill="rgba(228,195,130,0.10)" rx="4"
+    style="pointer-events:none"/>
+</g>
+</svg>
+</div>
+<script>
+document.getElementById('rc-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-rc-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      el.setAttribute('cx', cx + (Math.random()-0.5)*12);
+      el.setAttribute('cy', cy + (Math.random()-0.5)*6);
+      el.setAttribute('rx','2'); el.setAttribute('ry','1');
+      el.setAttribute('fill','none');
+      el.setAttribute('stroke','rgba(165,188,210,0.65)'); el.setAttribute('stroke-width','1');
+      el.style.animation = `rc-ripple ${2.2+Math.random()*1}s ease-out forwards`;
+      el.addEventListener('animationend', () => el.remove());
+      document.getElementById('rc-ripples').appendChild(el);
+    }, i * 160);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vineyard — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(38,22,52,.14),0 0 0 .5px rgba(38,22,52,.07); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes vine-shimmer  { 0%,100%{opacity:.32} 50%{opacity:.58} }
+@keyframes vine-breathe  {
+  0%,100%{ transform:translateX(0) scaleX(1); opacity:var(--vop,.75); }
+  35%    { transform:translateX(var(--vx,3px)) scaleX(1.008); opacity:calc(var(--vop,.75)+.06); }
+  72%    { transform:translateX(calc(var(--vx,3px)*-.5)) scaleX(1.003); opacity:calc(var(--vop,.75)+.02); }
+}
+@keyframes leaf-sway {
+  0%,100%{ transform:rotate(0deg) scaleX(1); transform-origin:var(--lox,50%) top; }
+  38%    { transform:rotate(var(--lsw,2deg)) scaleX(1.01); transform-origin:var(--lox,50%) top; }
+  74%    { transform:rotate(calc(var(--lsw,2deg)*-.7)) scaleX(.992); transform-origin:var(--lox,50%) top; }
+}
+@keyframes wisp-drift {
+  0%,100%{ transform:translateX(0) scaleX(1); opacity:.28; }
+  50%    { transform:translateX(8px) scaleX(1.04); opacity:.45; }
+}
+@keyframes vine-glow {
+  0%,100%{ opacity:.15 } 50%{ opacity:.28 }
+}
+@keyframes trail-drift {
+  0%   { opacity:0; transform:translate(0,0) scale(0) rotate(0deg); }
+  12%  { opacity:.85; transform:translate(0,-2px) scale(1.1) rotate(8deg); }
+  55%  { opacity:.72; transform:translate(var(--tx,.5px),var(--ty,-10px)) scale(1) rotate(15deg); }
+  80%  { opacity:.28; transform:translate(var(--tx2,2px),var(--ty2,-22px)) scale(.65) rotate(28deg); }
+  100% { opacity:0;   transform:translate(var(--tx3,3px),var(--ty3,-36px)) scale(.2) rotate(42deg); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="31"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="44"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(82,72,122)"  stop-opacity="1"/>
+    <stop offset="38%"  stop-color="rgb(148,98,118)" stop-opacity="1"/>
+    <stop offset="68%"  stop-color="rgb(215,148,85)" stop-opacity="1"/>
+    <stop offset="100%" stop-color="rgb(238,195,118)" stop-opacity="1"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — violet-blue to amber-gold -->
+<rect width="400" height="200" fill="url(#skyg)"/>
+
+<!-- sky warm overlay to soften -->
+<rect width="400" height="88" fill="rgba(62,48,98,.38)"/>
+<rect x="0" y="55" width="400" height="35" fill="rgba(215,148,85,.18)" style="animation:vine-shimmer 18s ease-in-out infinite"/>
+
+<!-- wispy cloud streaks — long horizontal, barely there -->
+<g filter="url(#wc)" style="animation:wisp-drift 28s ease-in-out infinite">
+  <ellipse cx="155" cy="22" rx="145" ry="6"  fill="rgba(255,235,195,.30)"/>
+  <ellipse cx="145" cy="24" rx="110" ry="3.5" fill="rgba(255,245,215,.22)"/>
+</g>
+<g filter="url(#wc)" style="animation:wisp-drift 22s ease-in-out 9s infinite">
+  <ellipse cx="270" cy="34" rx="120" ry="5"  fill="rgba(255,225,175,.22)"/>
+  <ellipse cx="260" cy="36" rx="88"  ry="3"  fill="rgba(255,240,210,.18)"/>
+</g>
+
+<!-- horizon haze -->
+<ellipse cx="200" cy="88" rx="258" ry="14" fill="rgba(228,175,85,.35)"
+  style="animation:vine-shimmer 14s ease-in-out infinite"/>
+
+<!-- faint far stone wall / hedge suggestion -->
+<g filter="url(#wc)">
+  <path d="M-5 90 Q100 86 200 90 Q300 94 405 88 L405 98 L-5 98Z"
+        fill="rgba(145,125,98,.28)"/>
+  <path d="M-5 92 Q100 88 200 92 Q300 96 405 90 L405 96 L-5 96Z"
+        fill="rgba(125,108,85,.22)"/>
+</g>
+
+<g filter="url(#wc)" style="animation:vine-breathe 16s ease-in-out 7s infinite;--vop:.80;--vx:-3px">
+  <path d="M-5 152 Q85 142 195 152 Q305 162 405 148 L405 200 L-5 200Z"
+        fill="rgba(118,92,45,.88)"/>
+</g>
+<g filter="url(#wc)" style="animation:vine-breathe 12s ease-in-out 14s infinite;--vop:.92;--vx:2px">
+  <path d="M-5 162 Q90 153 200 162 Q310 171 405 157 L405 200 L-5 200Z"
+        fill="rgba(98,72,32,.95)"/>
+</g>
+
+<!-- DRY GRASS TUFTS at ground level -->
+<g filter="url(#wc)">
+  <path d="M12 175 Q10 166 13 158" fill="none" stroke="rgba(178,148,72,.65)" stroke-width="1.8" stroke-linecap="round"
+        style="animation:leaf-sway 18s ease-in-out 0s infinite;--lsw:4deg;--lox:12px"/>
+  <path d="M22 178 Q21 170 24 162" fill="none" stroke="rgba(165,138,65,.60)" stroke-width="1.5" stroke-linecap="round"
+        style="animation:leaf-sway 22s ease-in-out 5s infinite;--lsw:-3deg;--lox:22px"/>
+  <path d="M380 176 Q382 167 379 159" fill="none" stroke="rgba(178,148,72,.62)" stroke-width="1.8" stroke-linecap="round"
+        style="animation:leaf-sway 20s ease-in-out 3s infinite;--lsw:-4deg;--lox:380px"/>
+  <path d="M370 179 Q371 171 368 163" fill="none" stroke="rgba(165,138,65,.58)" stroke-width="1.5" stroke-linecap="round"
+        style="animation:leaf-sway 24s ease-in-out 8s infinite;--lsw:3deg;--lox:370px"/>
+</g>
+
+<!-- ═══ VINEYARD ROWS — far to near, perspective ═══ -->
+
+<!-- ROW 1 — farthest, narrow, pale -->
+<g filter="url(#wc)" style="animation:vine-breathe 26s ease-in-out 2s infinite;--vop:.42;--vx:2px">
+  <!-- wire -->
+  <line x1="-5" y1="100" x2="405" y2="100" stroke="rgba(148,128,95,.45)" stroke-width="1"/>
+  <!-- posts -->
+  <line x1="35"  y1="95"  x2="35"  y2="112" stroke="rgba(128,102,68,.52)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="135" y1="95"  x2="135" y2="112" stroke="rgba(128,102,68,.48)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="265" y1="95"  x2="265" y2="112" stroke="rgba(128,102,68,.48)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="365" y1="95"  x2="365" y2="112" stroke="rgba(128,102,68,.45)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- vine foliage — tiny, muted -->
+  <ellipse cx="35"  cy="103" rx="18" ry="7"  fill="rgba(85,112,62,.38)"/>
+  <ellipse cx="135" cy="103" rx="22" ry="8"  fill="rgba(88,115,65,.36)"/>
+  <ellipse cx="265" cy="103" rx="20" ry="7"  fill="rgba(85,112,62,.36)"/>
+  <ellipse cx="365" cy="103" rx="16" ry="6"  fill="rgba(82,108,60,.34)"/>
+  <!-- tiny grape hints -->
+  <circle cx="30"  cy="108" r="2.5" fill="rgba(52,38,82,.35)"/>
+  <circle cx="140" cy="108" r="2.5" fill="rgba(52,38,82,.32)"/>
+  <circle cx="270" cy="108" r="2.5" fill="rgba(52,38,82,.32)"/>
+</g>
+
+<!-- ROW 2 — mid-far -->
+<g filter="url(#wc)" style="animation:vine-breathe 20s ease-in-out 5s infinite;--vop:.58;--vx:-3px">
+  <line x1="-5" y1="115" x2="405" y2="115" stroke="rgba(138,115,82,.55)" stroke-width="1.2"/>
+  <line x1="25"  y1="108" x2="25"  y2="126" stroke="rgba(118,92,58,.62)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="128" y1="108" x2="128" y2="126" stroke="rgba(118,92,58,.58)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="272" y1="108" x2="272" y2="126" stroke="rgba(118,92,58,.58)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="375" y1="108" x2="375" y2="126" stroke="rgba(118,92,58,.55)" stroke-width="3" stroke-linecap="round"/>
+  <!-- foliage -->
+  <ellipse cx="25"  cy="119" rx="26" ry="9"  fill="rgba(88,118,65,.50)"/>
+  <ellipse cx="128" cy="119" rx="30" ry="10" fill="rgba(92,122,68,.52)"/>
+  <ellipse cx="272" cy="119" rx="28" ry="9"  fill="rgba(88,118,65,.50)"/>
+  <ellipse cx="375" cy="119" rx="22" ry="8"  fill="rgba(85,115,62,.48)"/>
+  <!-- amber leaf tips — harvest time -->
+  <ellipse cx="18"  cy="116" rx="10" ry="4"  fill="rgba(188,138,55,.28)"/>
+  <ellipse cx="138" cy="116" rx="12" ry="4"  fill="rgba(185,135,52,.26)"/>
+  <!-- grape clusters -->
+  <circle cx="20"  cy="125" r="3"   fill="rgba(48,32,75,.52)"/>
+  <circle cx="24"  cy="122" r="2.5" fill="rgba(52,35,82,.48)"/>
+  <circle cx="135" cy="125" r="3"   fill="rgba(48,32,75,.50)"/>
+  <circle cx="131" cy="122" r="2.5" fill="rgba(52,35,82,.46)"/>
+  <circle cx="278" cy="125" r="3"   fill="rgba(48,32,75,.50)"/>
+  <circle cx="370" cy="124" r="2.5" fill="rgba(52,35,82,.46)"/>
+</g>
+
+<!-- ROW 3 — near-mid, richer -->
+<g filter="url(#wc)" style="animation:vine-breathe 16s ease-in-out 9s infinite;--vop:.72;--vx:3px">
+  <line x1="-5" y1="132" x2="405" y2="132" stroke="rgba(128,105,72,.65)" stroke-width="1.5"/>
+  <!-- posts -->
+  <line x1="12"  y1="123" x2="12"  y2="146" stroke="rgba(108,82,48,.72)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="112" y1="123" x2="112" y2="146" stroke="rgba(108,82,48,.68)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="288" y1="123" x2="288" y2="146" stroke="rgba(108,82,48,.68)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="388" y1="123" x2="388" y2="146" stroke="rgba(108,82,48,.65)" stroke-width="4" stroke-linecap="round"/>
+  <!-- foliage — layered -->
+  <ellipse cx="12"  cy="136" rx="32" ry="12" fill="rgba(82,115,58,.62)"/>
+  <ellipse cx="12"  cy="133" rx="22" ry="8"  fill="rgba(92,128,65,.68)"/>
+  <ellipse cx="112" cy="136" rx="36" ry="13" fill="rgba(85,118,60,.64)"/>
+  <ellipse cx="112" cy="133" rx="25" ry="9"  fill="rgba(95,132,68,.70)"/>
+  <ellipse cx="288" cy="136" rx="34" ry="12" fill="rgba(82,115,58,.62)"/>
+  <ellipse cx="288" cy="133" rx="24" ry="8"  fill="rgba(92,128,65,.68)"/>
+  <ellipse cx="388" cy="136" rx="28" ry="11" fill="rgba(80,112,56,.60)"/>
+  <!-- amber tips -->
+  <ellipse cx="2"   cy="130" rx="14" ry="5"  fill="rgba(195,145,58,.38)"/>
+  <ellipse cx="122" cy="130" rx="16" ry="5"  fill="rgba(188,138,52,.35)"/>
+  <ellipse cx="298" cy="130" rx="14" ry="5"  fill="rgba(195,145,58,.35)"/>
+  <!-- grape clusters row 3 -->
+  <circle cx="8"   cy="143" r="3.5" fill="rgba(45,28,72,.62)"/>
+  <circle cx="14"  cy="140" r="3"   fill="rgba(52,35,82,.58)"/>
+  <circle cx="5"   cy="140" r="2.5" fill="rgba(48,30,78,.55)"/>
+  <circle cx="118" cy="143" r="3.5" fill="rgba(45,28,72,.60)"/>
+  <circle cx="112" cy="140" r="3"   fill="rgba(52,35,82,.56)"/>
+  <circle cx="108" cy="143" r="2.5" fill="rgba(48,30,78,.53)"/>
+  <circle cx="294" cy="142" r="3.5" fill="rgba(45,28,72,.60)"/>
+  <circle cx="288" cy="140" r="3"   fill="rgba(52,35,82,.56)"/>
+  <circle cx="283" cy="143" r="2.5" fill="rgba(48,30,78,.53)"/>
+</g>
+
+
+
+<!-- ═══ PERGOLA ARBOR — taller, wider, slimmer beams ═══ -->
+<g filter="url(#wc)">
+  <rect x="86" y="32" width="5" height="135" rx="2.5" fill="rgba(105,75,40,.80)"/>
+  <rect x="87" y="32" width="2" height="135" rx="1.5" fill="rgba(148,112,65,.35)"/>
+  <rect x="310" y="32" width="5" height="135" rx="2.5" fill="rgba(105,75,40,.80)"/>
+  <rect x="310" y="32" width="2" height="135" rx="1.5" fill="rgba(148,112,65,.35)"/>
+  <rect x="83"  y="30" width="232" height="5" rx="2.5" fill="rgba(92,65,32,.78)"/>
+  <rect x="83"  y="30" width="232" height="2" rx="2"   fill="rgba(148,112,65,.35)"/>
+  <rect x="96"  y="24" width="207" height="3.5" rx="1.8" fill="rgba(88,62,30,.62)"/>
+  <rect x="112" y="19" width="175" height="3"   rx="1.5" fill="rgba(85,60,28,.52)"/>
+  <rect x="130" y="14" width="140" height="2.5" rx="1.2" fill="rgba(82,58,28,.42)"/>
+  <rect x="150" y="10" width="100" height="2"   rx="1"   fill="rgba(80,56,26,.32)"/>
+</g>
+
+<!-- ═══ WHIMSICAL GRAPE VINES ON PERGOLA ═══ -->
+<!-- LEFT POST vine -->
+<g filter="url(#wc)">
+  <path d="M91 162 Q90 152 91 142 Q92 132 90 122 Q89 112 91 102 Q92 92 90 82 Q89 72 91 62 Q91 52 91 32"
+        fill="none" stroke="rgba(68,108,46,.70)" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M90 148 Q82 148 80 143 Q78 138 83 138" fill="none" stroke="rgba(72,115,48,.55)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M91 125 Q99 124 101 118 Q103 112 97 113" fill="none" stroke="rgba(68,112,45,.52)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M90 100 Q82 99 80 93 Q79 87 85 89"      fill="none" stroke="rgba(72,115,48,.50)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M91 74  Q99 73 102 67 Q104 61 98 62"    fill="none" stroke="rgba(68,112,45,.48)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M90 48  Q84 45 85 39 Q86 33 91 35"      fill="none" stroke="rgba(72,115,48,.45)" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="81" cy="143" rx="5"   ry="2.5" fill="rgba(88,135,58,.62)" transform="rotate(-18 81 143)"/>
+  <ellipse cx="79" cy="141" rx="3"   ry="1.5" fill="rgba(112,162,72,.70)" transform="rotate(-22 79 141)"/>
+  <ellipse cx="99" cy="117" rx="4.5" ry="2.2" fill="rgba(85,132,55,.60)" transform="rotate(14 99 117)"/>
+  <ellipse cx="101" cy="115" rx="2.8" ry="1.4" fill="rgba(108,158,68,.68)" transform="rotate(10 101 115)"/>
+  <ellipse cx="81" cy="90"  rx="4.5" ry="2.2" fill="rgba(88,135,58,.58)" transform="rotate(-16 81 90)"/>
+  <ellipse cx="79" cy="88"  rx="2.8" ry="1.4" fill="rgba(112,162,72,.65)" transform="rotate(-20 79 88)"/>
+  <ellipse cx="100" cy="64" rx="4"   ry="2"   fill="rgba(85,132,55,.56)" transform="rotate(16 100 64)"/>
+  <ellipse cx="102" cy="62" rx="2.5" ry="1.2" fill="rgba(108,158,68,.62)" transform="rotate(12 102 62)"/>
+  <ellipse cx="84" cy="38"  rx="3.5" ry="1.8" fill="rgba(88,135,58,.52)" transform="rotate(-12 84 38)"/>
+  <circle cx="80" cy="139" r="2.2" fill="rgba(44,26,70,.78)"/>
+  <circle cx="83" cy="137" r="2"   fill="rgba(50,32,80,.74)"/>
+  <circle cx="77" cy="137" r="1.8" fill="rgba(46,28,74,.70)"/>
+  <circle cx="81" cy="134" r="1.8" fill="rgba(44,26,70,.68)"/>
+  <circle cx="100" cy="112" r="2"   fill="rgba(46,28,74,.74)"/>
+  <circle cx="103" cy="110" r="1.8" fill="rgba(50,32,80,.70)"/>
+  <circle cx="97"  cy="110" r="1.6" fill="rgba(44,26,70,.66)"/>
+  <circle cx="79" cy="86"  r="2"   fill="rgba(44,26,70,.72)"/>
+  <circle cx="82" cy="84"  r="1.8" fill="rgba(50,32,80,.68)"/>
+  <circle cx="76" cy="85"  r="1.5" fill="rgba(46,28,74,.64)"/>
+  <circle cx="102" cy="60" r="1.8" fill="rgba(46,28,74,.70)"/>
+  <circle cx="105" cy="58" r="1.6" fill="rgba(50,32,80,.66)"/>
+  <circle cx="99"  cy="59" r="1.5" fill="rgba(44,26,70,.62)"/>
+</g>
+
+<!-- RIGHT POST vine -->
+<g filter="url(#wc)">
+  <path d="M312 162 Q313 152 312 142 Q311 132 313 122 Q314 112 312 102 Q311 92 313 82 Q314 72 312 62 Q312 52 312 32"
+        fill="none" stroke="rgba(68,108,46,.68)" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M313 148 Q321 148 323 143 Q325 138 320 138" fill="none" stroke="rgba(72,115,48,.53)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M312 124 Q304 123 302 117 Q300 111 306 112"  fill="none" stroke="rgba(68,112,45,.50)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M313 99  Q321 98 323 92  Q325 86 319 88"     fill="none" stroke="rgba(72,115,48,.48)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M312 73  Q304 72 301 66  Q299 60 305 62"     fill="none" stroke="rgba(68,112,45,.46)" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M313 48  Q319 45 318 39  Q317 33 312 35"     fill="none" stroke="rgba(72,115,48,.43)" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="322" cy="143" rx="5"   ry="2.5" fill="rgba(88,135,58,.60)" transform="rotate(18 322 143)"/>
+  <ellipse cx="324" cy="141" rx="3"   ry="1.5" fill="rgba(112,162,72,.68)" transform="rotate(22 324 141)"/>
+  <ellipse cx="303" cy="116" rx="4.5" ry="2.2" fill="rgba(85,132,55,.58)" transform="rotate(-14 303 116)"/>
+  <ellipse cx="301" cy="114" rx="2.8" ry="1.4" fill="rgba(108,158,68,.66)" transform="rotate(-10 301 114)"/>
+  <ellipse cx="322" cy="89"  rx="4.5" ry="2.2" fill="rgba(88,135,58,.56)" transform="rotate(16 322 89)"/>
+  <ellipse cx="324" cy="87"  rx="2.8" ry="1.4" fill="rgba(112,162,72,.62)" transform="rotate(20 324 87)"/>
+  <ellipse cx="302" cy="63"  rx="4"   ry="2"   fill="rgba(85,132,55,.54)" transform="rotate(-16 302 63)"/>
+  <ellipse cx="300" cy="61"  rx="2.5" ry="1.2" fill="rgba(108,158,68,.60)" transform="rotate(-12 300 61)"/>
+  <ellipse cx="319" cy="38"  rx="3.5" ry="1.8" fill="rgba(88,135,58,.50)" transform="rotate(14 319 38)"/>
+  <circle cx="323" cy="138" r="2.2" fill="rgba(44,26,70,.78)"/>
+  <circle cx="320" cy="136" r="2"   fill="rgba(50,32,80,.74)"/>
+  <circle cx="326" cy="137" r="1.8" fill="rgba(46,28,74,.70)"/>
+  <circle cx="322" cy="134" r="1.8" fill="rgba(44,26,70,.68)"/>
+  <circle cx="302" cy="111" r="2"   fill="rgba(46,28,74,.74)"/>
+  <circle cx="299" cy="109" r="1.8" fill="rgba(50,32,80,.70)"/>
+  <circle cx="305" cy="110" r="1.6" fill="rgba(44,26,70,.66)"/>
+  <circle cx="323" cy="85"  r="2"   fill="rgba(44,26,70,.72)"/>
+  <circle cx="326" cy="83"  r="1.8" fill="rgba(50,32,80,.68)"/>
+  <circle cx="320" cy="84"  r="1.5" fill="rgba(46,28,74,.64)"/>
+  <circle cx="301" cy="59"  r="1.8" fill="rgba(46,28,74,.70)"/>
+  <circle cx="298" cy="57"  r="1.6" fill="rgba(50,32,80,.66)"/>
+  <circle cx="304" cy="58"  r="1.5" fill="rgba(44,26,70,.62)"/>
+</g>
+
+<!-- TOP BEAM vine -->
+<g filter="url(#wc)">
+  <path d="M91 33 Q115 30 140 32 Q162 34 185 31 Q200 30 200 30" fill="none" stroke="rgba(65,105,43,.58)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M312 33 Q288 30 263 32 Q241 34 218 31 Q205 30 200 30" fill="none" stroke="rgba(65,105,43,.56)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M135 32 Q135 38 132 42" fill="none" stroke="rgba(68,108,46,.45)" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M200 30 Q200 36 198 40" fill="none" stroke="rgba(68,108,46,.42)" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M265 32 Q265 38 268 42" fill="none" stroke="rgba(68,108,46,.45)" stroke-width=".8" stroke-linecap="round"/>
+  <ellipse cx="133" cy="43" rx="3.5" ry="1.8" fill="rgba(85,132,55,.55)" transform="rotate(-10 133 43)"/>
+  <ellipse cx="197" cy="41" rx="3.2" ry="1.6" fill="rgba(85,132,55,.52)" transform="rotate(-5 197 41)"/>
+  <ellipse cx="268" cy="43" rx="3.5" ry="1.8" fill="rgba(85,132,55,.53)" transform="rotate(12 268 43)"/>
+  <circle cx="133" cy="47" r="1.6" fill="rgba(46,28,74,.72)"/>
+  <circle cx="130" cy="45" r="1.4" fill="rgba(44,26,70,.68)"/>
+  <circle cx="136" cy="46" r="1.3" fill="rgba(50,32,80,.65)"/>
+  <circle cx="199" cy="45" r="1.6" fill="rgba(46,28,74,.70)"/>
+  <circle cx="196" cy="43" r="1.4" fill="rgba(44,26,70,.66)"/>
+  <circle cx="202" cy="44" r="1.3" fill="rgba(50,32,80,.62)"/>
+  <circle cx="267" cy="47" r="1.6" fill="rgba(46,28,74,.70)"/>
+  <circle cx="264" cy="45" r="1.4" fill="rgba(44,26,70,.66)"/>
+  <circle cx="270" cy="46" r="1.3" fill="rgba(50,32,80,.63)"/>
+</g>
+
+<!-- SPARKLE TRAILS -->
+<text x="78"  y="140" font-size="3.5" fill="rgba(255,225,145,.72)" style="animation:trail-drift 7s ease-out -0.5s infinite;--tx:-3px;--ty:-14px;--tx2:-5px;--ty2:-28px;--tx3:-7px;--ty3:-44px">✦</text>
+<text x="100" y="113" font-size="3.5" fill="rgba(255,225,145,.68)" style="animation:trail-drift 8s ease-out -5.5s infinite;--tx:4px;--ty:-13px;--tx2:7px;--ty2:-27px;--tx3:10px;--ty3:-42px">✧</text>
+<text x="79"  y="87"  font-size="3"   fill="rgba(215,185,255,.62)" style="animation:trail-drift 10s ease-out -7s infinite;--tx:-3px;--ty:-12px;--tx2:-6px;--ty2:-25px;--tx3:-9px;--ty3:-39px">✦</text>
+<text x="323" y="136" font-size="3.5" fill="rgba(255,225,145,.70)" style="animation:trail-drift 7.5s ease-out -2s infinite;--tx:3px;--ty:-14px;--tx2:6px;--ty2:-28px;--tx3:9px;--ty3:-44px">✦</text>
+<text x="300" y="111" font-size="3"   fill="rgba(215,185,255,.64)" style="animation:trail-drift 9.5s ease-out -6s infinite;--tx:-3px;--ty:-12px;--tx2:-6px;--ty2:-26px;--tx3:-9px;--ty3:-40px">✧</text>
+<text x="199" y="46"  font-size="3.5" fill="rgba(215,185,255,.68)" style="animation:trail-drift 9s ease-out -8s infinite;--tx:2px;--ty:-13px;--tx2:4px;--ty2:-26px;--tx3:6px;--ty3:-40px">✦</text>
+<text x="134" y="48"  font-size="3"   fill="rgba(255,225,145,.65)" style="animation:trail-drift 11s ease-out -4s infinite;--tx:-2px;--ty:-12px;--tx2:-4px;--ty2:-24px;--tx3:-6px;--ty3:-38px">·</text>
+<text x="268" y="48"  font-size="3"   fill="rgba(255,225,145,.63)" style="animation:trail-drift 10s ease-out -13s infinite;--tx:3px;--ty:-12px;--tx2:5px;--ty2:-24px;--tx3:8px;--ty3:-38px">✧</text>
+
+<!-- ═══ NEAREST VINES — left and right of bench, densest ═══ -->
+
+<!-- LEFT nearest vine post (x≈55) -->
+<g filter="url(#wc)">
+  <line x1="55" y1="138" x2="55" y2="165" stroke="rgba(98,72,38,.85)" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="55" y1="148" x2="-5" y2="148" stroke="rgba(118,92,55,.60)" stroke-width="1.5"/>
+</g>
+<!-- left dense foliage -->
+<g style="transform-box:fill-box;transform-origin:55px 148px;animation:leaf-sway 20s ease-in-out 0s infinite;--lsw:2.5deg;--lox:55px" filter="url(#wc)">
+  <ellipse cx="38"  cy="150" rx="42" ry="16" fill="rgba(58,85,38,.82)"/>
+  <ellipse cx="28"  cy="146" rx="32" ry="12" fill="rgba(88,125,58,.80)"/>
+  <ellipse cx="45"  cy="143" rx="24" ry="9"  fill="rgba(98,138,65,.78)"/>
+  <ellipse cx="18"  cy="152" rx="20" ry="8"  fill="rgba(82,118,55,.72)"/>
+  <!-- amber tips harvest -->
+  <ellipse cx="8"   cy="148" rx="14" ry="5"  fill="rgba(205,155,65,.45)"/>
+  <ellipse cx="55"  cy="142" rx="12" ry="4"  fill="rgba(195,145,58,.40)"/>
+</g>
+<!-- left grape cluster — clickable -->
+<g id="grapeL" data-grape="true" style="cursor:pointer" filter="url(#wc)">
+  <circle cx="18" cy="160" r="4.5" fill="rgba(42,25,68,.78)"/>
+  <circle cx="26" cy="157" r="4"   fill="rgba(48,30,78,.75)"/>
+  <circle cx="12" cy="156" r="3.5" fill="rgba(45,28,72,.72)"/>
+  <circle cx="22" cy="164" r="4"   fill="rgba(42,25,68,.75)"/>
+  <circle cx="30" cy="162" r="3.5" fill="rgba(50,32,80,.70)"/>
+  <circle cx="14" cy="163" r="3"   fill="rgba(45,28,72,.68)"/>
+  <circle cx="24" cy="152" r="3"   fill="rgba(52,35,82,.65)"/>
+  <path d="M20 150 Q22 146 25 144" fill="none" stroke="rgba(88,65,35,.60)" stroke-width="1.2" stroke-linecap="round"/>
+  <ellipse cx="15" cy="154" rx="2.5" ry="1.5" fill="rgba(145,108,185,.28)" transform="rotate(-20 15 154)"/>
+</g>
+
+<!-- RIGHT nearest vine post (x≈345) -->
+<g filter="url(#wc)">
+  <line x1="345" y1="138" x2="345" y2="165" stroke="rgba(98,72,38,.85)" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="345" y1="148" x2="405" y2="148" stroke="rgba(118,92,55,.60)" stroke-width="1.5"/>
+</g>
+<!-- right dense foliage -->
+<g style="transform-box:fill-box;transform-origin:345px 148px;animation:leaf-sway 24s ease-in-out 6s infinite;--lsw:-2.2deg;--lox:345px" filter="url(#wc)">
+  <ellipse cx="362" cy="150" rx="42" ry="16" fill="rgba(58,85,38,.82)"/>
+  <ellipse cx="372" cy="146" rx="32" ry="12" fill="rgba(88,125,58,.80)"/>
+  <ellipse cx="355" cy="143" rx="24" ry="9"  fill="rgba(98,138,65,.78)"/>
+  <ellipse cx="382" cy="152" rx="20" ry="8"  fill="rgba(82,118,55,.72)"/>
+  <ellipse cx="392" cy="148" rx="14" ry="5"  fill="rgba(205,155,65,.45)"/>
+  <ellipse cx="345" cy="142" rx="12" ry="4"  fill="rgba(195,145,58,.40)"/>
+</g>
+<!-- right grape cluster — clickable -->
+<g id="grapeR" data-grape="true" style="cursor:pointer" filter="url(#wc)">
+  <circle cx="382" cy="160" r="4.5" fill="rgba(42,25,68,.78)"/>
+  <circle cx="374" cy="157" r="4"   fill="rgba(48,30,78,.75)"/>
+  <circle cx="388" cy="156" r="3.5" fill="rgba(45,28,72,.72)"/>
+  <circle cx="378" cy="164" r="4"   fill="rgba(42,25,68,.75)"/>
+  <circle cx="370" cy="162" r="3.5" fill="rgba(50,32,80,.70)"/>
+  <circle cx="386" cy="163" r="3"   fill="rgba(45,28,72,.68)"/>
+  <path d="M380 150 Q378 146 375 144" fill="none" stroke="rgba(88,65,35,.60)" stroke-width="1.2" stroke-linecap="round"/>
+  <ellipse cx="385" cy="154" rx="2.5" ry="1.5" fill="rgba(145,108,185,.28)" transform="rotate(20 385 154)"/>
+</g>
+
+<!-- LOOSE LEAVES on ground -->
+<g filter="url(#wc)">
+  <ellipse cx="72"  cy="162" rx="5.5" ry="3" fill="rgba(88,118,55,.65)" transform="rotate(-22 72 162)"/>
+  <ellipse cx="48"  cy="168" rx="4.5" ry="2.5" fill="rgba(185,138,52,.58)" transform="rotate(15 48 168)"/>
+  <ellipse cx="328" cy="163" rx="5"   ry="2.8" fill="rgba(88,118,55,.62)" transform="rotate(20 328 163)"/>
+  <ellipse cx="355" cy="168" rx="4.5" ry="2.5" fill="rgba(182,135,50,.56)" transform="rotate(-18 355 168)"/>
+</g>
+
+<!-- warm golden glow low across rows — late sun -->
+<ellipse cx="200" cy="148" rx="240" ry="18" fill="rgba(215,165,55,.10)"
+  style="animation:vine-glow 15s ease-in-out infinite"/>
+
+
+<!-- warm afternoon light pooling at bench zone -->
+<ellipse cx="200" cy="162" rx="95" ry="18" fill="rgba(235,195,105,.22)"
+  style="animation:vine-shimmer 12s ease-in-out infinite"/>
+<ellipse cx="200" cy="166" rx="82" ry="12" fill="rgba(248,215,125,.16)"
+  style="animation:vine-shimmer 15s ease-in-out 4s infinite"/>
+
+
+</g><!-- /clip -->
+
+<!-- fx container and hit rects OUTSIDE clip -->
+<g id="grapeFx"></g>
+<g id="vineFx"></g>
+<g id="magicFx"></g>
+<rect id="hitVineL" x="68" y="55" width="50" height="115" fill="transparent" style="cursor:pointer"/>
+<rect id="hitVineR" x="285" y="55" width="50" height="115" fill="transparent" style="cursor:pointer"/>
+<rect id="hitVineBeam" x="88" y="25" width="232" height="40" fill="transparent" style="cursor:pointer"/>
+<rect id="hitGrapeL" x="0"   y="140" width="115" height="45" fill="transparent" style="cursor:pointer"/>
+<rect id="hitGrapeR" x="285" y="140" width="115" height="45" fill="transparent" style="cursor:pointer"/>
+
+</svg>
+</div>
+
+<script>
+(function() {
+  const fx = document.getElementById('grapeFx');
+  const ns = 'http://www.w3.org/2000/svg';
+  let active = 0;
+  const MAX  = 10;
+
+  const GRAPE_COLS = [
+    'rgba(45,28,72,.82)',  'rgba(55,35,88,.78)',
+    'rgba(65,42,98,.75)',  'rgba(38,22,62,.80)',
+    'rgba(72,48,108,.72)'
+  ];
+
+  function spawnGrapes(cx, cy) {
+    const canSpawn = Math.max(0, MAX - active);
+    if (canSpawn === 0) return;
+    const n = Math.min(canSpawn, 8 + Math.floor(Math.random()*5));
+
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const el  = document.createElementNS(ns, 'circle');
+        const r   = 1.8 + Math.random()*1.8;
+        const ex  = cx + (Math.random()-.5)*18;
+        const ey  = cy + (Math.random()-.5)*10;
+        // Drift direction — up, sideways, occasional downward
+        const angle   = (Math.random()*260 - 40) * Math.PI/180; // mostly upward arc
+        const dist    = 18 + Math.random()*32;
+        const dx      = Math.cos(angle)*dist;
+        const dy      = -Math.abs(Math.sin(angle)*dist) * (Math.random()>.85 ? -1 : 1);
+        const dur     = 2800 + Math.random()*1800;
+
+        el.setAttribute('cx', ex); el.setAttribute('cy', ey);
+        el.setAttribute('r',  r.toFixed(1));
+        el.setAttribute('fill', GRAPE_COLS[i % GRAPE_COLS.length]);
+        el.style.pointerEvents = 'none';
+        fx.appendChild(el);
+        active++;
+
+        el.animate([
+          {opacity:0,   transform:'translate(0,0) scale(0)'},
+          {opacity:.85, transform:`translate(${dx*.08}px,${dy*.08}px) scale(1.1)`,  offset:.06},
+          {opacity:.80, transform:`translate(${dx*.28}px,${dy*.28}px) scale(1)`,    offset:.22},
+          {opacity:.72, transform:`translate(${dx*.52}px,${dy*.52}px) scale(.92)`,  offset:.45},
+          {opacity:.52, transform:`translate(${dx*.72}px,${dy*.72}px) scale(.80)`,  offset:.65},
+          {opacity:.25, transform:`translate(${dx*.88}px,${dy*.88}px) scale(.62)`,  offset:.82},
+          {opacity:0,   transform:`translate(${dx}px,${dy}px) scale(.38)`}
+        ], {duration:dur, easing:'ease-out', delay:i*55, fill:'forwards'})
+        .onfinish = () => { active--; el.remove(); };
+      }, i*50);
+    }
+  }
+
+  function getSvgCoords(e) {
+    const svg = e.target.closest('svg'), vb = svg.viewBox.baseVal;
+    const r   = e.target.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+    return {
+      cx: (r.left + r.width/2  - sr.left) / sr.width  * vb.width,
+      cy: (r.top  + r.height/2 - sr.top)  / sr.height * vb.height
+    };
+  }
+
+
+  });
+
+
+  // ── Pergola vine click: tiny grapes + leaf flecks jostle off ──
+  const vineFx = document.getElementById('vineFx');
+  let vineActive = 0;
+  const VINE_MAX = 12;
+  const VINE_GRAPE_COLS = ['rgba(46,28,74,.82)','rgba(52,34,82,.78)','rgba(42,25,70,.80)','rgba(58,38,88,.74)'];
+  const VINE_LEAF_COLS  = ['rgba(88,135,58,.72)','rgba(105,158,70,.68)','rgba(82,128,52,.70)','rgba(115,165,75,.65)'];
+
+  function spawnVineParticles(cx, cy) {
+    const canSpawn = Math.max(0, VINE_MAX - vineActive);
+    if (canSpawn === 0) return;
+    const n = Math.min(canSpawn, 5 + Math.floor(Math.random()*4));
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const isGrape = Math.random() > .35;
+        const el = document.createElementNS(ns, isGrape ? 'circle' : 'ellipse');
+        const ex = cx + (Math.random()-.5)*22, ey = cy + (Math.random()-.5)*14;
+        if (isGrape) {
+          el.setAttribute('cx',ex); el.setAttribute('cy',ey);
+          el.setAttribute('r',(1.4+Math.random()*1.5).toFixed(1));
+          el.setAttribute('fill',VINE_GRAPE_COLS[i%VINE_GRAPE_COLS.length]);
+        } else {
+          el.setAttribute('cx',ex); el.setAttribute('cy',ey);
+          el.setAttribute('rx',(2.5+Math.random()*1.5).toFixed(1));
+          el.setAttribute('ry',(1.2+Math.random()*.8).toFixed(1));
+          el.setAttribute('fill',VINE_LEAF_COLS[i%VINE_LEAF_COLS.length]);
+          el.setAttribute('transform',`rotate(${(Math.random()-.5)*40} ${ex} ${ey})`);
+        }
+        el.style.pointerEvents = 'none';
+        vineFx.appendChild(el); vineActive++;
+        const angle = (Math.random()*280-50)*Math.PI/180;
+        const dist  = 15+Math.random()*28;
+        const dx = Math.cos(angle)*dist;
+        const dy = -(Math.abs(Math.sin(angle))*dist*(Math.random()>.8?.4:1));
+        el.animate([
+          {opacity:0,   transform:'translate(0,0) scale(0)'},
+          {opacity:.85, transform:`translate(${dx*.08}px,${dy*.08}px) scale(1.1)`, offset:.07},
+          {opacity:.75, transform:`translate(${dx*.3}px,${dy*.3}px) scale(1)`,     offset:.28},
+          {opacity:.55, transform:`translate(${dx*.58}px,${dy*.58}px) scale(.85)`, offset:.54},
+          {opacity:.25, transform:`translate(${dx*.82}px,${dy*.82}px) scale(.62)`, offset:.78},
+          {opacity:0,   transform:`translate(${dx}px,${dy}px) scale(.3)`}
+        ],{duration:2500+Math.random()*2000,easing:'ease-out',delay:i*55,fill:'forwards'})
+        .onfinish = () => { vineActive--; el.remove(); };
+      }, i*48);
+    }
+  }
+
+  ['hitVineL','hitVineR','hitVineBeam'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      const svg = el.closest('svg'), vb = svg.viewBox.baseVal;
+      const r = el.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      const cx = (r.left+r.width/2-sr.left)/sr.width*vb.width;
+      const cy = (r.top+r.height/3-sr.top)/sr.height*vb.height;
+      spawnVineParticles(cx, cy);
+      spawnMagic(cx, cy, 5);
+    });
+  });
+
+
+  // ── Magic sparkle burst — called from grape + vine clicks ──
+  const magicFx = document.getElementById('magicFx');
+  const MAGIC_SYMS  = ['✦','✧','·','✦','✧','·','✦'];
+  const MAGIC_COLS  = [
+    'rgba(255,228,145,.90)', 'rgba(215,185,255,.88)',
+    'rgba(175,228,195,.85)', 'rgba(255,205,165,.85)',
+    'rgba(195,168,255,.88)', 'rgba(255,248,185,.90)'
+  ];
+
+  function spawnMagic(cx, cy, n) {
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const el  = document.createElementNS(ns, 'text');
+        el.textContent = MAGIC_SYMS[i % MAGIC_SYMS.length];
+        const sz  = 3.5 + Math.random() * 4;
+        const col = MAGIC_COLS[i % MAGIC_COLS.length];
+        el.setAttribute('x', (cx + (Math.random()-.5)*30).toFixed(1));
+        el.setAttribute('y', (cy + (Math.random()-.5)*16).toFixed(1));
+        el.setAttribute('font-size', sz.toFixed(1));
+        el.setAttribute('text-anchor', 'middle');
+        el.setAttribute('fill', col);
+        el.style.pointerEvents = 'none';
+        magicFx.appendChild(el);
+
+        const angle = (Math.random() * 320 - 20) * Math.PI / 180;
+        const dist  = 18 + Math.random() * 42;
+        const dx    = Math.cos(angle) * dist;
+        const dy    = -Math.abs(Math.sin(angle) * dist * (Math.random() > .7 ? .3 : 1));
+        const spin  = (Math.random() - .5) * 80;
+        const dur   = 1800 + Math.random() * 2200;
+
+        el.animate([
+          {opacity:0,   transform:`translate(0,0) scale(0) rotate(0deg)`},
+          {opacity:.95, transform:`translate(${dx*.06}px,${dy*.06}px) scale(1.3) rotate(${spin*.1}deg)`, offset:.08},
+          {opacity:.88, transform:`translate(${dx*.25}px,${dy*.25}px) scale(1) rotate(${spin*.3}deg)`,   offset:.25},
+          {opacity:.75, transform:`translate(${dx*.52}px,${dy*.52}px) scale(.88) rotate(${spin*.55}deg)`,offset:.52},
+          {opacity:.42, transform:`translate(${dx*.78}px,${dy*.78}px) scale(.65) rotate(${spin*.78}deg)`,offset:.78},
+          {opacity:0,   transform:`translate(${dx}px,${dy}px) scale(.25) rotate(${spin}deg)`}
+        ], {duration:dur, easing:'ease-out', delay:i*45, fill:'forwards'})
+        .onfinish = () => el.remove();
+      }, i*40);
+    }
+  }
+
+  document.getElementById('hitGrapeL').addEventListener('click', e => {
+    e.stopPropagation();
+    const {cx, cy} = getSvgCoords(e);
+    spawnGrapes(22, 158);
+      spawnMagic(22, 148, 7);
+  });
+  document.getElementById('hitGrapeR').addEventListener('click', e => {
+    e.stopPropagation();
+    spawnGrapes(380, 158);
+      spawnMagic(380, 148, 7);
+  });
+})();
+</script>
+</body>
+</html>

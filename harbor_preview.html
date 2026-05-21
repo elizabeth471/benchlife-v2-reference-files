@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes hbr-water { 0%,100%{transform:scaleX(1) translateY(0)} 50%{transform:scaleX(1.02) translateY(1.5px)} }
+@keyframes hbr-mist  { 0%,100%{opacity:.18;transform:scaleX(1) translateX(0)} 50%{opacity:.32;transform:scaleX(1.06) translateX(4px)} }
+@keyframes hbr-post  { 0%,100%{opacity:.55} 50%{opacity:.72} }
+@keyframes hbr-glow  { 0%,100%{opacity:.38;r:5} 50%{opacity:.65;r:7} }
+@keyframes hbr-ripple{ 0%{r:2;opacity:.5} 100%{r:18;opacity:0} }
+
+    @keyframes hbr-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--hbr-mop, 0.45); }
+      50%  { transform: translate(var(--hbr-mx, 8px), var(--hbr-my, -35px)) scale(1.1); opacity: var(--hbr-mop, 0.35); }
+      88%  { opacity: var(--hbr-mop, 0.2); }
+      100% { transform: translate(var(--hbr-mx2, -4px), var(--hbr-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes hbr-breathe {
+      0%,100% { opacity: var(--hbr-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--hbr-bb, 0.48); transform: scale(1.02); }
+    }
+    .hbr-mote {
+      animation: hbr-mote-drift var(--hbr-md, 12s) ease-in-out var(--hbr-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-harbor-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="31"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="44"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <linearGradient id="hbr-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(205,178,148,0.85)"/>
+    <stop offset="45%"  stop-color="rgba(222,198,168,0.6)"/>
+    <stop offset="100%" stop-color="rgba(232,205,175,0.45)"/>
+  </linearGradient>
+  <linearGradient id="hbr-sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(140,165,185,0.72)"/>
+    <stop offset="100%" stop-color="rgba(100,130,158,0.88)"/>
+  </linearGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Sky -->
+  <rect width="400" height="200" fill="rgba(195,210,225,0.6)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#hbr-sky)" filter="url(#wcl)"/>
+
+  <!-- Distant horizon glow — dusk warmth -->
+  <ellipse cx="200" cy="118" rx="220" ry="28" fill="rgba(215,175,140,0.28)" filter="url(#blur4)" style="animation:hbr-mist 22.0s ease-in-out infinite"/>
+
+  <!-- Far shore / headland -->
+  <path d="M0 115 Q60 105 130 110 Q200 115 260 108 Q330 102 400 110 L400 130 L0 130Z" fill="rgba(130,150,140,0.32)" filter="url(#wc)" style="animation:hbr-mist 28.0s ease-in-out 4s infinite"/>
+  <path d="M0 118 Q80 112 160 116 Q240 120 320 114 Q370 110 400 115 L400 132 L0 132Z" fill="rgba(115,135,125,0.22)" filter="url(#wcl)"/>
+
+  <!-- Lighthouse silhouette — distant right -->
+  <rect x="338" y="88" width="6" height="30" fill="rgba(145,130,115,0.55)" filter="url(#wcl)"/>
+  <polygon points="335,88 344,88 341,80" fill="rgba(145,130,115,0.55)"/>
+  <circle cx="340.5" cy="80" r="4" fill="rgba(220,190,140,0.0)" id="hbr-light"/>
+  <circle cx="340.5" cy="80" r="6" fill="rgba(220,190,140,0.42)" filter="url(#blur2)" style="animation:hbr-glow 4s ease-in-out infinite"/>
+
+  <!-- Sea surface -->
+  <rect x="0" y="130" width="400" height="70" fill="url(#hbr-sea)" filter="url(#wc)" style="animation:hbr-water 27.9s ease-in-out infinite"/>
+
+  <!-- Water shimmer lines -->
+  <path d="M20 140 Q100 138 180 141 Q260 144 380 140" stroke="rgba(220,235,245,0.22)" stroke-width="1.5" fill="none" style="animation:hbr-water 21.7s ease-in-out 2s infinite"/>
+  <path d="M0 152 Q90 149 200 153 Q310 157 400 152" stroke="rgba(220,235,245,0.18)" stroke-width="1.2" fill="none" style="animation:hbr-water 24.8s ease-in-out 5s infinite"/>
+  <path d="M30 163 Q120 161 220 164 Q300 167 390 163" stroke="rgba(220,235,245,0.14)" stroke-width="1" fill="none" style="animation:hbr-water 20.0s ease-in-out 8s infinite"/>
+
+  <!-- Dock posts — left side -->
+  <rect x="28" y="118" width="5" height="52" fill="rgba(100,80,60,0.62)" filter="url(#wcl)" style="animation:hbr-post 18.6s ease-in-out infinite"/>
+  <rect x="48" y="122" width="4" height="48" fill="rgba(100,80,60,0.55)" filter="url(#wcl)" style="animation:hbr-post 21.7s ease-in-out 3s infinite"/>
+  <rect x="66" y="120" width="4" height="50" fill="rgba(100,80,60,0.48)" filter="url(#wcl)" style="animation:hbr-post 24.8s ease-in-out 6s infinite"/>
+
+  <!-- Dock posts — right side -->
+  <rect x="320" y="119" width="5" height="51" fill="rgba(100,80,60,0.55)" filter="url(#wcl)" style="animation:hbr-post 20.2s ease-in-out 2s infinite"/>
+  <rect x="340" y="123" width="4" height="47" fill="rgba(100,80,60,0.48)" filter="url(#wcl)" style="animation:hbr-post 23.2s ease-in-out 5s infinite"/>
+
+  <!-- Dock rope lines -->
+  <path d="M28 124 Q47 126 48 127" stroke="rgba(140,115,90,0.38)" stroke-width="1" fill="none"/>
+  <path d="M320 125 Q330 127 340 128" stroke="rgba(140,115,90,0.35)" stroke-width="1" fill="none"/>
+
+  <!-- Mist layers -->
+  <path d="M0 128 Q100 122 200 126 Q300 130 400 126 L400 138 L0 138Z" fill="rgba(215,220,225,0.14)" filter="url(#blur4)" style="animation:hbr-mist 26.0s ease-in-out 9s infinite"/>
+
+  <!-- Ground/dock planks — foreground -->
+  <rect x="0" y="162" width="400" height="38" fill="rgba(155,135,108,0.42)" filter="url(#wc)"/>
+  <rect x="0" y="168" width="400" height="32" fill="rgba(140,120,95,0.35)" filter="url(#wcl)"/>
+
+  <!-- Plank lines -->
+  <line x1="0" y1="172" x2="400" y2="172" stroke="rgba(110,90,70,0.18)" stroke-width="1"/>
+  <line x1="0" y1="178" x2="400" y2="178" stroke="rgba(110,90,70,0.14)" stroke-width="1"/>
+  <line x1="0" y1="184" x2="400" y2="184" stroke="rgba(110,90,70,0.12)" stroke-width="1"/>
+
+  <!-- Vertical plank dividers -->
+  <line x1="60" y1="162" x2="62" y2="200" stroke="rgba(110,90,70,0.1)" stroke-width="1.5"/>
+  <line x1="150" y1="162" x2="152" y2="200" stroke="rgba(110,90,70,0.1)" stroke-width="1.5"/>
+  <line x1="240" y1="162" x2="242" y2="200" stroke="rgba(110,90,70,0.1)" stroke-width="1.5"/>
+  <line x1="330" y1="162" x2="332" y2="200" stroke="rgba(110,90,70,0.1)" stroke-width="1.5"/>
+
+  <!-- Rope coil detail -->
+  <circle cx="85" cy="168" r="5" fill="none" stroke="rgba(140,115,90,0.35)" stroke-width="1.5"/>
+  <circle cx="85" cy="168" r="3" fill="none" stroke="rgba(140,115,90,0.25)" stroke-width="1"/>
+
+  <!-- Ripple hit area (click) -->
+  <rect id="hbr-hit" x="0" y="130" width="400" height="70" fill="transparent" cursor="pointer"/>
+  <g id="hbr-ripples"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:hbr-breathe 8.5s ease-in-out infinite;
+           --hbr-ba:0.10;--hbr-bb:0.22;pointer-events:none"/>
+
+  <!-- warm amber dock glow — breathes at 5.5s -->
+  <ellipse cx="200" cy="140" rx="200" ry="28" fill="rgba(215,175,115,0.14)"
+    style="animation:hbr-mist 5.5s ease-in-out infinite;pointer-events:none"/>
+  <!-- slow sea mist wisps -->
+  <rect x="0" y="125" width="400" height="18" fill="rgba(235,228,218,0.18)"
+    style="animation:hbr-mist 38s ease-in-out 6s infinite;pointer-events:none"/>
+  <rect x="0" y="135" width="400" height="12" fill="rgba(230,222,210,0.14)"
+    style="animation:hbr-mist 44s ease-in-out 14s infinite;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(218,198,165,0.42)"
+    style="--hbr-mx:6px;--hbr-my:-28px;--hbr-mx2:-3px;--hbr-my2:-55px;
+           --hbr-mop:0.42;--hbr-md:14s;--hbr-mdel:0s;
+           animation:hbr-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(218,198,165,0.38)"
+    style="--hbr-mx:-5px;--hbr-my:-32px;--hbr-mx2:8px;--hbr-my2:-60px;
+           --hbr-mop:0.38;--hbr-md:16s;--hbr-mdel:2.2s;
+           animation:hbr-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(218,198,165,0.35)"
+    style="--hbr-mx:9px;--hbr-my:-25px;--hbr-mx2:-7px;--hbr-my2:-48px;
+           --hbr-mop:0.35;--hbr-md:13s;--hbr-mdel:4.8s;
+           animation:hbr-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(218,198,165,0.4)"
+    style="--hbr-mx:-8px;--hbr-my:-30px;--hbr-mx2:6px;--hbr-my2:-58px;
+           --hbr-mop:0.4;--hbr-md:15s;--hbr-mdel:1.5s;
+           animation:hbr-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(218,198,165,0.36)"
+    style="--hbr-mx:5px;--hbr-my:-28px;--hbr-mx2:-4px;--hbr-my2:-52px;
+           --hbr-mop:0.36;--hbr-md:18s;--hbr-mdel:3.6s;
+           animation:hbr-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(218,198,165,0.32)"
+    style="--hbr-mx:-6px;--hbr-my:-22px;--hbr-mx2:9px;--hbr-my2:-45px;
+           --hbr-mop:0.32;--hbr-md:12s;--hbr-mdel:6.1s;
+           animation:hbr-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(218,198,165,0.38)"
+    style="--hbr-mx:7px;--hbr-my:-35px;--hbr-mx2:-5px;--hbr-my2:-65px;
+           --hbr-mop:0.38;--hbr-md:14s;--hbr-mdel:7.4s;
+           animation:hbr-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(218,198,165,0.33)"
+    style="--hbr-mx:-9px;--hbr-my:-26px;--hbr-mx2:4px;--hbr-my2:-50px;
+           --hbr-mop:0.33;--hbr-md:16s;--hbr-mdel:5.2s;
+           animation:hbr-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: weathered stone pier ── -->
+  <!-- clear bench zone: soft warm sky fade covers any busy sea in bench zone -->
+  <rect x="62" y="115" width="276" height="42"
+    fill="rgba(205,185,158,0.18)" rx="2"
+    style="pointer-events:none"/>
+  <!-- stone platform -->
+  <path d="M95 158 Q140 154 200 156 Q260 158 305 154 L308 172 Q260 170 200 168 Q140 166 92 170Z"
+    fill="rgba(172,155,130,0.62)" filter="url(#wc)"/>
+  <path d="M100 162 Q150 158 200 160 Q250 162 302 158 L304 168 Q250 166 200 164 Q150 162 98 166Z"
+    fill="rgba(185,168,142,0.45)" filter="url(#wcl)"/>
+  <!-- mortar lines -->
+  <path d="M110 163 Q155 161 200 163 Q245 165 292 162" stroke="rgba(145,125,105,0.22)" stroke-width="1" fill="none"/>
+  <path d="M120 168 Q160 166 200 167 Q240 168 285 166" stroke="rgba(145,125,105,0.18)" stroke-width="1" fill="none"/>
+
+</g>
+</svg>
+</div>
+<script>
+document.getElementById('hbr-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-harbor-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', cx + (Math.random()-0.5)*10);
+      c.setAttribute('cy', cy + (Math.random()-0.5)*6);
+      c.setAttribute('r', '2');
+      c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', 'rgba(180,210,230,0.7)');
+      c.setAttribute('stroke-width', '1.2');
+      c.style.animation = 'hbr-ripple 4.3s ease-out forwards';
+      c.addEventListener('animationend', () => c.remove());
+      document.getElementById('hbr-ripples').appendChild(c);
+    }, i * 180);
+  }
+});
+</script>
+</body>
+</html>

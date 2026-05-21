@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes rt-mist  { 0%,100%{opacity:.22;transform:scaleX(1) translateX(0)} 50%{opacity:.38;transform:scaleX(1.05) translateX(6px)} }
+@keyframes rt-water { 0%,100%{opacity:.45;transform:scaleX(1)} 50%{opacity:.62;transform:scaleX(1.015)} }
+@keyframes rt-reed  { 0%,100%{transform:rotate(0)} 50%{transform:rotate(1.5deg)} }
+@keyframes rt-drop  { 0%{r:1;opacity:.7} 100%{r:10;opacity:0} }
+
+    @keyframes rt-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--rt-mop, 0.45); }
+      50%  { transform: translate(var(--rt-mx, 8px), var(--rt-my, -35px)) scale(1.1); opacity: var(--rt-mop, 0.35); }
+      88%  { opacity: var(--rt-mop, 0.2); }
+      100% { transform: translate(var(--rt-mx2, -4px), var(--rt-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes rt-breathe {
+      0%,100% { opacity: var(--rt-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--rt-bb, 0.48); transform: scale(1.02); }
+    }
+    .rt-mote {
+      animation: rt-mote-drift var(--rt-md, 12s) ease-in-out var(--rt-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-rt-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="22"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="37"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <linearGradient id="rt-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(205,215,205,0.82)"/>
+    <stop offset="50%"  stop-color="rgba(215,218,200,0.65)"/>
+    <stop offset="100%" stop-color="rgba(205,215,195,0.55)"/>
+  </linearGradient>
+  <linearGradient id="rt-water-grad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(175,200,215,0.65)"/>
+    <stop offset="100%" stop-color="rgba(155,185,200,0.45)"/>
+  </linearGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Misty sky -->
+  <rect width="400" height="200" fill="rgba(205,220,215,0.7)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#rt-sky)" filter="url(#wcl)"/>
+
+  <!-- Far mountain suggestion -->
+  <path d="M0 90 Q80 68 160 82 Q240 96 320 75 Q370 65 400 78 L400 108 L0 108Z" fill="rgba(160,185,175,0.28)" filter="url(#wc)"/>
+  <path d="M0 98 Q100 82 200 92 Q300 102 400 88 L400 112 L0 112Z" fill="rgba(145,170,158,0.22)" filter="url(#wcl)"/>
+
+  <!-- Mist bands -->
+  <path d="M0 95 Q200 88 400 94" stroke="none" fill="none"/>
+  <rect x="0" y="88" width="400" height="18" fill="rgba(225,232,228,0.32)" filter="url(#blur5)" style="animation:rt-mist 24.0s ease-in-out infinite"/>
+  <rect x="0" y="102" width="400" height="12" fill="rgba(215,228,222,0.22)" filter="url(#blur5)" style="animation:rt-mist 30.0s ease-in-out 8s infinite"/>
+
+  <!-- Terraced paddy layers — cascading stepped water fields -->
+  <!-- Terrace 5 (highest/farthest) -->
+  <path d="M0 108 Q100 105 200 107 Q300 109 400 106 L400 115 Q300 117 200 115 Q100 113 0 115Z" fill="rgba(165,195,185,0.48)" filter="url(#wc)" style="animation:rt-water 20.0s ease-in-out 2s infinite"/>
+
+  <!-- Terrace 4 -->
+  <path d="M0 118 Q80 115 160 118 Q240 121 320 117 Q370 115 400 118 L400 126 Q300 128 200 126 Q100 124 0 126Z" fill="rgba(155,188,178,0.55)" filter="url(#wc)" style="animation:rt-water 22.0s ease-in-out 4s infinite"/>
+  <!-- Water sheen -->
+  <path d="M10 121 Q80 119 160 121 Q240 123 320 120 Q370 118 395 121" stroke="rgba(200,225,235,0.3)" stroke-width="1.2" fill="none"/>
+
+  <!-- Terrace 3 -->
+  <path d="M0 129 Q100 126 200 129 Q300 132 400 128 L400 138 Q300 140 200 138 Q100 136 0 138Z" fill="rgba(145,180,168,0.62)" filter="url(#wc)" style="animation:rt-water 27.9s ease-in-out 6s infinite"/>
+  <path d="M5 133 Q100 131 200 133 Q300 135 395 132" stroke="rgba(195,222,232,0.28)" stroke-width="1" fill="none"/>
+
+  <!-- Terrace 2 -->
+  <path d="M0 141 Q80 138 160 142 Q240 146 320 141 Q370 138 400 142 L400 152 Q280 154 200 152 Q100 150 0 152Z" fill="rgba(135,172,158,0.68)" filter="url(#wc)" style="animation:rt-water 24.8s ease-in-out 3s infinite"/>
+  <path d="M5 146 Q100 144 200 146 Q300 148 395 145" stroke="rgba(190,218,228,0.32)" stroke-width="1.2" fill="none"/>
+
+  <!-- Terrace 1 (lowest, closest) -->
+  <path d="M0 155 Q100 151 200 155 Q300 159 400 154 L400 166 Q300 168 200 166 Q100 164 0 166Z" fill="rgba(125,165,148,0.72)" filter="url(#wc)" style="animation:rt-water 21.7s ease-in-out 5s infinite"/>
+  <path d="M0 160 Q100 158 200 160 Q300 162 400 159" stroke="rgba(185,215,225,0.35)" stroke-width="1.2" fill="none"/>
+
+  <!-- Terrace walls / edges -->
+  <path d="M0 115 Q100 113 200 115 Q300 117 400 114 L400 118 Q300 120 200 118 Q100 116 0 118Z" fill="rgba(115,145,125,0.42)"/>
+  <path d="M0 126 Q100 124 200 126 Q300 128 400 125 L400 129 Q300 131 200 129 Q100 127 0 129Z" fill="rgba(110,140,120,0.45)"/>
+  <path d="M0 138 Q100 136 200 138 Q300 140 400 137 L400 141 Q300 143 200 141 Q100 139 0 141Z" fill="rgba(105,135,115,0.48)"/>
+  <path d="M0 152 Q100 150 200 152 Q300 154 400 151 L400 155 Q300 157 200 155 Q100 153 0 155Z" fill="rgba(100,130,110,0.52)"/>
+
+  <!-- Reed / grass framing -->
+  <g style="animation:rt-reed 27.9s ease-in-out infinite; transform-origin:18px 170px; transform-box:fill-box">
+    <line x1="12" y1="170" x2="8"  y2="142" stroke="rgba(100,130,80,0.65)" stroke-width="1.5"/>
+    <line x1="18" y1="170" x2="14" y2="138" stroke="rgba(100,130,80,0.58)" stroke-width="1.5"/>
+    <line x1="24" y1="170" x2="22" y2="145" stroke="rgba(100,130,80,0.52)" stroke-width="1.5"/>
+    <line x1="30" y1="170" x2="28" y2="150" stroke="rgba(100,130,80,0.48)" stroke-width="1.2"/>
+    <ellipse cx="8"  cy="140" rx="4" ry="2.5" fill="rgba(120,148,85,0.55)"/>
+    <ellipse cx="14" cy="136" rx="3.5" ry="2"  fill="rgba(120,148,85,0.5)"/>
+    <ellipse cx="22" cy="143" rx="3"  ry="1.8" fill="rgba(120,148,85,0.45)"/>
+  </g>
+  <g style="animation:rt-reed 20.0s ease-in-out 5s infinite; transform-origin:375px 168px; transform-box:fill-box">
+    <line x1="368" y1="168" x2="372" y2="140" stroke="rgba(100,130,80,0.62)" stroke-width="1.5"/>
+    <line x1="374" y1="168" x2="378" y2="144" stroke="rgba(100,130,80,0.55)" stroke-width="1.5"/>
+    <line x1="380" y1="168" x2="382" y2="148" stroke="rgba(100,130,80,0.48)" stroke-width="1.2"/>
+    <ellipse cx="372" cy="138" rx="4" ry="2.5" fill="rgba(120,148,85,0.52)"/>
+    <ellipse cx="378" cy="142" rx="3.5" ry="2"  fill="rgba(120,148,85,0.45)"/>
+  </g>
+
+  <!-- Foreground soil -->
+  <rect x="0" y="168" width="400" height="32" fill="rgba(118,148,125,0.58)" filter="url(#wc)"/>
+  <rect x="0" y="178" width="400" height="22" fill="rgba(105,135,112,0.52)" filter="url(#wcl)"/>
+
+  <!-- Ripple hit area -->
+  <rect id="rt-hit" x="0" y="108" width="400" height="70" fill="transparent" cursor="pointer"/>
+  <g id="rt-drops"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:rt-breathe 8.5s ease-in-out infinite;
+           --rt-ba:0.10;--rt-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(195,210,158,0.42)"
+    style="--rt-mx:6px;--rt-my:-28px;--rt-mx2:-3px;--rt-my2:-55px;
+           --rt-mop:0.42;--rt-md:14s;--rt-mdel:0s;
+           animation:rt-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(195,210,158,0.38)"
+    style="--rt-mx:-5px;--rt-my:-32px;--rt-mx2:8px;--rt-my2:-60px;
+           --rt-mop:0.38;--rt-md:16s;--rt-mdel:2.2s;
+           animation:rt-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(195,210,158,0.35)"
+    style="--rt-mx:9px;--rt-my:-25px;--rt-mx2:-7px;--rt-my2:-48px;
+           --rt-mop:0.35;--rt-md:13s;--rt-mdel:4.8s;
+           animation:rt-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(195,210,158,0.4)"
+    style="--rt-mx:-8px;--rt-my:-30px;--rt-mx2:6px;--rt-my2:-58px;
+           --rt-mop:0.4;--rt-md:15s;--rt-mdel:1.5s;
+           animation:rt-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(195,210,158,0.36)"
+    style="--rt-mx:5px;--rt-my:-28px;--rt-mx2:-4px;--rt-my2:-52px;
+           --rt-mop:0.36;--rt-md:18s;--rt-mdel:3.6s;
+           animation:rt-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(195,210,158,0.32)"
+    style="--rt-mx:-6px;--rt-my:-22px;--rt-mx2:9px;--rt-my2:-45px;
+           --rt-mop:0.32;--rt-md:12s;--rt-mdel:6.1s;
+           animation:rt-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(195,210,158,0.38)"
+    style="--rt-mx:7px;--rt-my:-35px;--rt-mx2:-5px;--rt-my2:-65px;
+           --rt-mop:0.38;--rt-md:14s;--rt-mdel:7.4s;
+           animation:rt-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(195,210,158,0.33)"
+    style="--rt-mx:-9px;--rt-my:-26px;--rt-mx2:4px;--rt-my2:-50px;
+           --rt-mop:0.33;--rt-md:16s;--rt-mdel:5.2s;
+           animation:rt-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: stone terrace ledge ── -->
+  <!-- warm mid-ground to separate bench zone from water terrace -->
+  <rect x="88" y="118" width="224" height="42"
+    fill="rgba(185,175,148,0.18)" rx="2"
+    style="pointer-events:none"/>
+  <!-- mossy stone ledge -->
+  <path d="M82 156 Q140 151 200 153 Q260 155 318 151 L320 170 Q260 168 200 166 Q140 164 80 168Z"
+    fill="rgba(142,158,125,0.68)" filter="url(#wc)"/>
+  <path d="M90 161 Q145 157 200 159 Q255 161 312 157 L314 167 Q255 165 200 163 Q145 161 88 165Z"
+    fill="rgba(155,172,138,0.52)" filter="url(#wcl)"/>
+  <!-- moss texture -->
+  <path d="M100 163 Q148 161 200 162 Q252 163 305 161" stroke="rgba(118,142,105,0.28)" stroke-width="1.5" fill="none"/>
+  <path d="M108 167 Q155 165 200 166 Q245 167 298 165" stroke="rgba(118,142,105,0.22)" stroke-width="1" fill="none"/>
+  <!-- water shimmer edge at platform front -->
+  <ellipse cx="200" cy="156" rx="112" ry="3"
+    fill="rgba(175,210,225,0.18)"
+    style="pointer-events:none"/>
+
+</g>
+</svg>
+</div>
+<script>
+document.getElementById('rt-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-rt-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', cx + (Math.random()-0.5)*12);
+      c.setAttribute('cy', cy + (Math.random()-0.5)*8);
+      c.setAttribute('r', '1'); c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', 'rgba(175,210,225,0.7)'); c.setAttribute('stroke-width','1');
+      c.style.animation = 'rt-drop 3.7s ease-out forwards';
+      c.addEventListener('animationend', () => c.remove());
+      document.getElementById('rt-drops').appendChild(c);
+    }, i * 150);
+  }
+});
+</script>
+</body>
+</html>

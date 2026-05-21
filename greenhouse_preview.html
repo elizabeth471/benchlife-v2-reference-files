@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenhouse — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(18,52,28,.14),0 0 0 .5px rgba(18,52,28,.07); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+@keyframes gh-shimmer  { 0%,100%{opacity:.28} 50%{opacity:.55} }
+@keyframes gh-glow     { 0%,100%{opacity:.18} 50%{opacity:.35} }
+@keyframes leaf-unfurl {
+  0%,100%{ transform:rotate(0deg) scaleX(1); transform-origin:var(--lox,50%) var(--loy,100%); }
+  38%    { transform:rotate(var(--luw,2deg)) scaleX(1.012); transform-origin:var(--lox,50%) var(--loy,100%); }
+  72%    { transform:rotate(calc(var(--luw,2deg)*-.65)) scaleX(.988); transform-origin:var(--lox,50%) var(--loy,100%); }
+}
+@keyframes frond-sway {
+  0%,100%{ transform:rotate(0deg); transform-origin:var(--fox,50%) var(--foy,100%); }
+  45%    { transform:rotate(var(--fsw,3deg)); transform-origin:var(--fox,50%) var(--foy,100%); }
+  80%    { transform:rotate(calc(var(--fsw,3deg)*-.55)); transform-origin:var(--fox,50%) var(--foy,100%); }
+}
+@keyframes dust-float {
+  0%   { opacity:0; transform:translate(0,0); }
+  8%   { opacity:.62; }
+  50%  { opacity:.55; transform:translate(var(--dfx,4px),var(--dfy,-22px)); }
+  88%  { opacity:.18; transform:translate(var(--dfx2,8px),var(--dfy2,-48px)); }
+  100% { opacity:0;   transform:translate(var(--dfx3,10px),var(--dfy3,-65px)); }
+}
+@keyframes pane-shimmer {
+  0%,100%{ opacity:.08 } 50%{ opacity:.18 }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="38"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(188,178,225)" stop-opacity=".80"/>
+    <stop offset="45%"  stop-color="rgb(225,215,235)" stop-opacity=".50"/>
+    <stop offset="100%" stop-color="rgb(245,232,215)"  stop-opacity=".72"/>
+  </linearGradient>
+  <linearGradient id="insideg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(235,228,212)" stop-opacity="0"/>
+    <stop offset="60%"  stop-color="rgb(242,228,198)" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="rgb(248,232,195)"  stop-opacity=".80"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- OUTSIDE WORLD through glass — blush-lavender gradient -->
+<rect width="400" height="200" fill="rgb(232,224,215)"/>
+<rect width="400" height="200" fill="url(#skyg)"/>
+
+<!-- warm inside atmosphere overlay -->
+<rect width="400" height="200" fill="url(#insideg)"/>
+
+<!-- cool glass-filtered tint at top -->
+<rect width="400" height="85" fill="rgba(185,195,228,.18)"/>
+
+<!-- DUSK GLINTS through glass — 3 faint stars -->
+<text x="88"  y="22" font-size="5" fill="rgba(215,205,248,.60)" style="animation:gh-shimmer 20s ease-in-out -3s infinite">✦</text>
+<text x="245" y="16" font-size="4" fill="rgba(215,205,248,.52)" style="animation:gh-shimmer 26s ease-in-out -11s infinite">✧</text>
+<text x="338" y="28" font-size="4.5" fill="rgba(215,205,248,.55)" style="animation:gh-shimmer 18s ease-in-out -7s infinite">✦</text>
+
+<!-- GLASS STRUCTURE LINES — iron frame suggestion -->
+<!-- ridge beam at top centre -->
+<line x1="0" y1="12" x2="400" y2="12" stroke="rgba(55,72,52,.28)" stroke-width="1.5"/>
+<!-- angled roof lines from centre ridge -->
+<line x1="200" y1="12" x2="0"   y2="75" stroke="rgba(55,72,52,.18)" stroke-width="1"/>
+<line x1="200" y1="12" x2="400" y2="75" stroke="rgba(55,72,52,.18)" stroke-width="1"/>
+<line x1="200" y1="12" x2="60"  y2="85" stroke="rgba(55,72,52,.14)" stroke-width=".8"/>
+<line x1="200" y1="12" x2="340" y2="85" stroke="rgba(55,72,52,.14)" stroke-width=".8"/>
+<!-- horizontal pane dividers -->
+<line x1="0" y1="42" x2="400" y2="42" stroke="rgba(55,72,52,.12)" stroke-width=".8"/>
+<line x1="0" y1="68" x2="400" y2="68" stroke="rgba(55,72,52,.10)" stroke-width=".8"/>
+<!-- left pillar -->
+<rect x="22" y="12" width="5" height="175" rx="2.5" fill="rgba(52,68,48,.42)"/>
+<rect x="23" y="12" width="2" height="175" rx="1.5" fill="rgba(88,112,72,.22)"/>
+<!-- right pillar -->
+<rect x="373" y="12" width="5" height="175" rx="2.5" fill="rgba(52,68,48,.40)"/>
+<rect x="374" y="12" width="2" height="175" rx="1.5" fill="rgba(88,112,72,.20)"/>
+
+<!-- glass pane shimmer bands — cool light from outside -->
+<rect x="0" y="42" width="400" height="8"  fill="rgba(195,210,238,.12)" style="animation:pane-shimmer 18s ease-in-out 0s infinite"/>
+<rect x="0" y="62" width="400" height="6"  fill="rgba(195,210,238,.10)" style="animation:pane-shimmer 22s ease-in-out 7s infinite"/>
+<rect x="0" y="80" width="400" height="5"  fill="rgba(215,225,242,.08)" style="animation:pane-shimmer 15s ease-in-out 13s infinite"/>
+
+<!-- BACKGROUND FOLIAGE — behind bench zone, pale depth -->
+<g filter="url(#wc)" style="animation:gh-shimmer 28s ease-in-out 0s infinite">
+  <ellipse cx="200" cy="105" rx="85" ry="28" fill="rgba(78,118,65,.28)"/>
+  <ellipse cx="185" cy="95"  rx="55" ry="18" fill="rgba(88,132,72,.22)"/>
+  <ellipse cx="218" cy="98"  rx="48" ry="15" fill="rgba(82,125,68,.20)"/>
+</g>
+
+<!-- ═══ LEFT PLANT CLUSTER — large tropical leaves ═══ -->
+<g id="plantL" data-plant="true" style="cursor:pointer">
+
+  <!-- main stem / stalk -->
+  <g filter="url(#wc)">
+    <path d="M42 175 Q40 152 44 128 Q46 108 42 85 Q40 68 44 48"
+          fill="none" stroke="rgba(52,88,38,.72)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M42 175 Q40 152 44 128 Q46 108 42 85 Q40 68 44 48"
+          fill="none" stroke="rgba(88,138,62,.35)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- LARGE LEAF 1 — sweeping left, large banana-leaf style -->
+  <g style="transform-box:fill-box;transform-origin:42px 138px;animation:leaf-unfurl 22s ease-in-out 0s infinite;--luw:2.5deg;--lox:42px;--loy:138px" filter="url(#wc)">
+    <ellipse cx="18"  cy="122" rx="52" ry="18" fill="rgba(55,95,42,.78)" transform="rotate(-22 18 122)"/>
+    <ellipse cx="16"  cy="120" rx="38" ry="11" fill="rgba(72,118,55,.82)" transform="rotate(-22 16 120)"/>
+    <path d="M42 138 Q20 125 -5 118" fill="none" stroke="rgba(42,75,32,.45)" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- LARGE LEAF 2 — sweeping right-upward -->
+  <g style="transform-box:fill-box;transform-origin:44px 108px;animation:leaf-unfurl 26s ease-in-out 6s infinite;--luw:-2deg;--lox:44px;--loy:108px" filter="url(#wc)">
+    <ellipse cx="72"  cy="92"  rx="48" ry="16" fill="rgba(58,98,45,.75)" transform="rotate(18 72 92)"/>
+    <ellipse cx="74"  cy="90"  rx="34" ry="10" fill="rgba(75,122,58,.80)" transform="rotate(18 74 90)"/>
+    <path d="M44 108 Q62 96 88 85" fill="none" stroke="rgba(42,75,32,.42)" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 3 — tall upright -->
+  <g style="transform-box:fill-box;transform-origin:40px 68px;animation:leaf-unfurl 18s ease-in-out 12s infinite;--luw:3deg;--lox:40px;--loy:68px" filter="url(#wc)">
+    <ellipse cx="32"  cy="55"  rx="22" ry="8"  fill="rgba(62,105,48,.70)" transform="rotate(-12 32 55)"/>
+    <ellipse cx="30"  cy="53"  rx="15" ry="5"  fill="rgba(78,128,62,.76)" transform="rotate(-12 30 53)"/>
+  </g>
+
+  <!-- BLOSSOMS — blush and pale violet -->
+  <g filter="url(#wc)" style="animation:gh-shimmer 14s ease-in-out 0s infinite">
+    <!-- blush blossom cluster -->
+    <circle cx="52"  cy="78"  r="6"   fill="rgba(222,178,185,.82)"/>
+    <circle cx="48"  cy="74"  r="5"   fill="rgba(238,198,205,.88)"/>
+    <circle cx="58"  cy="72"  r="4.5" fill="rgba(225,185,192,.80)"/>
+    <circle cx="52"  cy="70"  r="3"   fill="rgba(255,235,238,.92)"/>
+    <!-- pale violet accent -->
+    <circle cx="35"  cy="88"  r="5"   fill="rgba(192,172,218,.78)"/>
+    <circle cx="30"  cy="85"  r="4"   fill="rgba(208,192,232,.84)"/>
+    <circle cx="32"  cy="80"  r="2.8" fill="rgba(242,232,255,.90)"/>
+    <!-- centres -->
+    <circle cx="52"  cy="74"  r="2"   fill="rgba(245,215,145,.90)"/>
+    <circle cx="33"  cy="84"  r="1.8" fill="rgba(245,215,145,.88)"/>
+  </g>
+
+  <!-- small potted plant near left platform edge -->
+  <g filter="url(#wc)">
+    <!-- pot -->
+    <path d="M95 176 Q92 168 94 162 Q96 158 100 158 Q104 158 106 162 Q108 168 105 176Z" fill="rgba(168,115,72,.78)"/>
+    <path d="M94 162 Q100 160 106 162" fill="none" stroke="rgba(188,138,92,.55)" stroke-width="1.2"/>
+    <!-- plant in pot -->
+    <ellipse cx="100" cy="154" rx="10" ry="6"  fill="rgba(65,108,48,.72)"/>
+    <ellipse cx="100" cy="151" rx="7"  ry="4"  fill="rgba(82,128,62,.78)"/>
+    <ellipse cx="96"  cy="148" rx="5"  ry="3.5" fill="rgba(72,115,55,.70)" transform="rotate(-20 96 148)"/>
+    <ellipse cx="104" cy="148" rx="5"  ry="3.5" fill="rgba(72,115,55,.68)" transform="rotate(20 104 148)"/>
+  </g>
+</g><!-- /plantL -->
+
+<!-- ═══ RIGHT PLANT — trailing vine + fern fronds on pillar ═══ -->
+<g filter="url(#wc)">
+  <!-- climbing vine stem up the pillar -->
+  <path d="M373 175 Q375 155 372 135 Q370 115 374 95 Q376 75 372 55 Q370 38 373 18"
+        fill="none" stroke="rgba(55,92,40,.65)" stroke-width="2" stroke-linecap="round"/>
+  <!-- tendrils wrapping pillar -->
+  <path d="M373 155 Q382 152 386 148" fill="none" stroke="rgba(58,95,42,.50)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M372 128 Q363 124 360 119" fill="none" stroke="rgba(55,92,40,.48)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M374 100 Q383 97 387 92"   fill="none" stroke="rgba(58,95,42,.46)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M372 72  Q363 68 360 62"   fill="none" stroke="rgba(55,92,40,.44)" stroke-width="1.2" stroke-linecap="round"/>
+</g>
+
+<!-- fern fronds right — layered fans -->
+<g style="transform-box:fill-box;transform-origin:373px 148px;animation:frond-sway 24s ease-in-out 0s infinite;--fsw:2.5deg;--fox:373px;--foy:148px" filter="url(#wc)">
+  <ellipse cx="358" cy="138" rx="32" ry="11" fill="rgba(62,108,48,.72)" transform="rotate(-18 358 138)"/>
+  <ellipse cx="356" cy="135" rx="22" ry="7"  fill="rgba(78,128,62,.78)" transform="rotate(-22 356 135)"/>
+  <ellipse cx="388" cy="142" rx="22" ry="8"  fill="rgba(65,112,50,.68)" transform="rotate(12 388 142)"/>
+  <ellipse cx="390" cy="139" rx="15" ry="5"  fill="rgba(80,130,64,.74)" transform="rotate(15 390 139)"/>
+</g>
+<g style="transform-box:fill-box;transform-origin:372px 115px;animation:frond-sway 28s ease-in-out 8s infinite;--fsw:-2deg;--fox:372px;--foy:115px" filter="url(#wc)">
+  <ellipse cx="358" cy="106" rx="28" ry="9"  fill="rgba(60,105,46,.68)" transform="rotate(-16 358 106)"/>
+  <ellipse cx="356" cy="103" rx="18" ry="6"  fill="rgba(76,125,58,.75)" transform="rotate(-20 356 103)"/>
+  <ellipse cx="386" cy="110" rx="20" ry="7"  fill="rgba(62,108,48,.65)" transform="rotate(10 386 110)"/>
+</g>
+<g style="transform-box:fill-box;transform-origin:374px 85px;animation:frond-sway 20s ease-in-out 16s infinite;--fsw:3deg;--fox:374px;--foy:85px" filter="url(#wc)">
+  <ellipse cx="360" cy="76"  rx="24" ry="8"  fill="rgba(58,102,44,.65)" transform="rotate(-14 360 76)"/>
+  <ellipse cx="358" cy="73"  rx="15" ry="5"  fill="rgba(74,122,56,.72)" transform="rotate(-18 358 73)"/>
+  <ellipse cx="384" cy="80"  rx="18" ry="6"  fill="rgba(60,105,46,.62)" transform="rotate(12 384 80)"/>
+</g>
+<!-- right side blossom — dusty coral -->
+<g filter="url(#wc)" style="animation:gh-shimmer 16s ease-in-out 5s infinite">
+  <circle cx="363" cy="118" r="5"   fill="rgba(215,158,135,.80)"/>
+  <circle cx="358" cy="114" r="4.5" fill="rgba(228,175,152,.86)"/>
+  <circle cx="362" cy="110" r="3"   fill="rgba(248,208,195,.90)"/>
+  <circle cx="362" cy="114" r="1.8" fill="rgba(245,215,145,.88)"/>
+</g>
+
+<g filter="url(#wc)">
+  <path d="M-5 165 Q80 156 188 164 Q295 172 405 158 L405 200 L-5 200Z"
+        fill="rgba(88,122,65,.58)"/>
+</g>
+<g filter="url(#wc)">
+  <path d="M-5 172 Q80 164 188 172 Q295 180 405 166 L405 200 L-5 200Z"
+        fill="rgba(68,98,48,.72)"/>
+</g>
+
+<!-- WARM AMBER GLOW — pooling low, especially near bench -->
+<ellipse cx="200" cy="162" rx="145" ry="22" fill="rgba(245,205,125,.22)"
+  style="animation:gh-glow 12s ease-in-out infinite" filter="url(#soft)"/>
+<ellipse cx="200" cy="168" rx="105" ry="14" fill="rgba(248,215,135,.18)"
+  style="animation:gh-glow 15s ease-in-out 5s infinite"/>
+
+<!-- FALLEN PETALS on ground -->
+<g filter="url(#wc)">
+  <ellipse cx="105" cy="168" rx="4.5" ry="2.5" fill="rgba(225,182,192,.72)" transform="rotate(-25 105 168)"/>
+  <ellipse cx="312" cy="165" rx="4"   ry="2.2" fill="rgba(218,178,185,.70)" transform="rotate(22 312 165)"/>
+</g>
+
+<!-- DUST MOTES — tiny floating particles in warm air -->
+<circle cx="148" cy="118" r="1.2" fill="rgba(248,232,185,.72)"
+  style="animation:dust-float 22s ease-out -4s infinite;--dfx:-3px;--dfy:-24px;--dfx2:-6px;--dfy2:-52px;--dfx3:-8px;--dfy3:-75px"/>
+<circle cx="255" cy="105" r="1"   fill="rgba(245,228,178,.68)"
+  style="animation:dust-float 28s ease-out -12s infinite;--dfx:4px;--dfy:-20px;--dfx2:8px;--dfy2:-46px;--dfx3:11px;--dfy3:-68px"/>
+<circle cx="188" cy="132" r="1.2" fill="rgba(248,232,185,.65)"
+  style="animation:dust-float 18s ease-out -20s infinite;--dfx:2px;--dfy:-22px;--dfx2:5px;--dfy2:-48px;--dfx3:7px;--dfy3:-72px"/>
+
+
+</g><!-- /clip -->
+
+<!-- FX CONTAINERS + HIT RECTS — outside clip -->
+<g id="petalFx"></g>
+<rect id="hitPlantL" x="0" y="45" width="120" height="140" fill="transparent" style="cursor:pointer"/>
+
+</svg>
+</div>
+
+<script>
+(function() {
+  const fx  = document.getElementById('petalFx');
+  const ns  = 'http://www.w3.org/2000/svg';
+  let active = 0;
+  const MAX  = 12;
+
+  const PETAL_COLS = [
+    'rgba(225,182,192,.88)', 'rgba(212,195,228,.85)',
+    'rgba(238,208,215,.82)', 'rgba(195,172,218,.80)',
+    'rgba(248,232,235,.90)', 'rgba(215,182,192,.84)'
+  ];
+  const MAGIC_COLS = [
+    'rgba(248,215,125,.90)', 'rgba(235,205,145,.85)', 'rgba(255,235,165,.88)'
+  ];
+
+  document.getElementById('hitPlantL').addEventListener('click', e => {
+    e.stopPropagation();
+    const canSpawn = Math.max(0, MAX - active);
+    if (canSpawn === 0) return;
+    const n = Math.min(canSpawn, 6 + Math.floor(Math.random()*4));
+
+    // Petals
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const el  = document.createElementNS(ns, 'ellipse');
+        const cx  = 30 + Math.random()*80, cy = 70 + Math.random()*50;
+        const rx  = 2.8 + Math.random()*2.2, ry = 1.4 + Math.random()*1.2;
+        const rot = (Math.random()-.5)*55;
+        el.setAttribute('cx', cx); el.setAttribute('cy', cy);
+        el.setAttribute('rx', rx); el.setAttribute('ry', ry);
+        el.setAttribute('fill', PETAL_COLS[i % PETAL_COLS.length]);
+        el.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`);
+        el.style.pointerEvents = 'none';
+        fx.appendChild(el); active++;
+
+        // Slow gentle rise with side sway
+        const sway = (Math.random()-.5)*22;
+        const rise = 35 + Math.random()*30;
+        const dur  = 3200 + Math.random()*2000;
+        el.animate([
+          {opacity:0,   transform:`translate(0,0) scale(0) rotate(${rot}deg)`},
+          {opacity:.88, transform:`translate(${sway*.1}px,${-rise*.1}px) scale(1.1) rotate(${rot*.4}deg)`, offset:.08},
+          {opacity:.80, transform:`translate(${sway*.35}px,${-rise*.35}px) scale(1) rotate(${rot*.65}deg)`, offset:.32},
+          {opacity:.68, transform:`translate(${sway*.65}px,${-rise*.65}px) scale(.88) rotate(${rot*.85}deg)`, offset:.62},
+          {opacity:.30, transform:`translate(${sway*.88}px,${-rise*.88}px) scale(.68) rotate(${rot}deg)`, offset:.85},
+          {opacity:0,   transform:`translate(${sway}px,${-rise}px) scale(.35) rotate(${rot*1.1}deg)`}
+        ], {duration:dur, easing:'ease-out', delay:i*80, fill:'forwards'})
+        .onfinish = () => { active--; el.remove(); };
+      }, i*72);
+    }
+
+    // 2–3 magic sparkles
+    for (let j = 0; j < 3; j++) {
+      setTimeout(() => {
+        const sp  = document.createElementNS(ns, 'text');
+        sp.textContent = j === 1 ? '✧' : '✦';
+        sp.setAttribute('x', 25 + Math.random()*70);
+        sp.setAttribute('y', 85 + Math.random()*40);
+        sp.setAttribute('font-size', (4 + Math.random()*3.5).toFixed(1));
+        sp.setAttribute('text-anchor', 'middle');
+        sp.setAttribute('fill', MAGIC_COLS[j % MAGIC_COLS.length]);
+        sp.style.pointerEvents = 'none';
+        fx.appendChild(sp);
+        const dx = (Math.random()-.5)*28, dy = -(20+Math.random()*30), spin = (Math.random()-.5)*55;
+        sp.animate([
+          {opacity:0,   transform:`translate(0,0) scale(0) rotate(0deg)`},
+          {opacity:.92, transform:`translate(${dx*.08}px,${dy*.08}px) scale(1.2) rotate(${spin*.1}deg)`, offset:.07},
+          {opacity:.80, transform:`translate(${dx*.38}px,${dy*.38}px) scale(1) rotate(${spin*.4}deg)`, offset:.38},
+          {opacity:.42, transform:`translate(${dx*.72}px,${dy*.72}px) scale(.72) rotate(${spin*.72}deg)`, offset:.72},
+          {opacity:0,   transform:`translate(${dx}px,${dy}px) scale(.25) rotate(${spin}deg)`}
+        ], {duration:2800+Math.random()*1400, easing:'ease-out', delay:j*95, fill:'forwards'})
+        .onfinish = () => sp.remove();
+      }, j*85);
+    }
+  });
+})();
+</script>
+</body>
+</html>

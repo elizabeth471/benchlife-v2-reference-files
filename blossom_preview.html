@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cherry Blossom — Benchlife</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: rgb(238,228,218);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+.wrap {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 48px rgba(72,38,28,.14), 0 0 0 .5px rgba(72,38,28,.07);
+}
+.wrap svg { display: block; width: 100%; height: auto; }
+
+@keyframes branch-l {
+  0%,100% { transform: rotate(0deg); }
+  28%     { transform: rotate(-1.8deg) translateX(-.5px); }
+  62%     { transform: rotate(1.1deg)  translateX(.3px); }
+}
+@keyframes branch-r {
+  0%,100% { transform: rotate(0deg); }
+  33%     { transform: rotate(1.6deg)  translateX(.5px); }
+  70%     { transform: rotate(-1.3deg) translateX(-.3px); }
+}
+@keyframes petal-drift {
+  0%   { transform: translate(0,0) rotate(var(--r0)) scale(1);    opacity:.88; }
+  12%  { opacity:.96; }
+  78%  { opacity:.52; }
+  100% { transform: translate(var(--px),var(--py)) rotate(var(--r1)) scale(.65); opacity:0; }
+}
+@keyframes breathe {
+  0%,100% { transform: scale(1);    opacity:.80; }
+  50%     { transform: scale(1.08); opacity:1;   }
+}
+@keyframes shimmer {
+  0%,100% { opacity:.40; }
+  50%     { opacity:.82; }
+}
+@keyframes float-petal {
+  0%   { transform: translateY(0)    rotate(var(--fr,0deg));             opacity:.88; }
+  100% { transform: translateY(-30px) rotate(calc(var(--fr,0deg)+26deg)); opacity:0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="9"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+</defs>
+
+<!-- SKY -->
+<rect width="400" height="200" fill="rgb(252,228,242)"/>
+<ellipse cx="200" cy="-5"  rx="260" ry="115" fill="rgba(248,212,232,.38)"/>
+<ellipse cx="200" cy="32"  rx="220" ry="68"  fill="rgba(255,228,240,.22)"/>
+<ellipse cx="200" cy="165" rx="260" ry="52"  fill="rgba(252,235,218,.36)"/>
+<ellipse cx="200" cy="182" rx="260" ry="32"  fill="rgba(248,228,210,.42)"/>
+
+<!-- ═══ LEFT BRANCH — gnarled, angular, brittle ═══════════ -->
+<g style="transform-box:fill-box;transform-origin:0px 88px;animation:branch-l 22s ease-in-out infinite">
+  <g filter="url(#wc)">
+
+    <!-- MAIN TRUNK — angular polyline feel via many short Q segments -->
+    <!-- thick outer ink stroke -->
+    <path d="M-8 122
+             Q8 108 18 98
+             Q24 90 30 82
+             Q38 72 50 68
+             Q58 65 65 58
+             Q72 51 78 44
+             Q84 37 94 33"
+          fill="none" stroke="rgba(72,42,22,.72)" stroke-width="6.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- inner lighter line for depth -->
+    <path d="M-8 122
+             Q8 108 18 98
+             Q24 90 30 82
+             Q38 72 50 68
+             Q58 65 65 58
+             Q72 51 78 44
+             Q84 37 94 33"
+          fill="none" stroke="rgba(105,65,32,.38)" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LEFT SUB-BRANCH A — kinks at 45→up right -->
+    <path d="M50 68
+             Q48 60 44 52
+             Q40 44 42 36
+             Q44 28 52 22
+             Q56 18 62 14"
+          fill="none" stroke="rgba(72,42,22,.62)" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 68
+             Q48 60 44 52
+             Q40 44 42 36
+             Q44 28 52 22
+             Q56 18 62 14"
+          fill="none" stroke="rgba(105,65,32,.32)" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LEFT SUB-BRANCH B — wiggles up from mid-trunk -->
+    <path d="M78 44
+             Q82 36 88 30
+             Q96 22 98 14
+             Q100 8 106 4"
+          fill="none" stroke="rgba(72,42,22,.58)" stroke-width="3.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LEFT SUB-BRANCH C — shoots right then kinks up -->
+    <path d="M94 33
+             Q102 30 112 28
+             Q120 26 128 22
+             Q134 18 140 12"
+          fill="none" stroke="rgba(72,42,22,.52)" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LEFT TWIG D — short twig off sub-A -->
+    <path d="M44 52
+             Q38 46 30 42
+             Q24 38 18 36"
+          fill="none" stroke="rgba(72,42,22,.46)" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- LEFT TWIG E — sprigs off sub-B -->
+    <path d="M98 14
+             Q104 8 110 4"
+          fill="none" stroke="rgba(82,50,26,.40)" stroke-width="2"
+          stroke-linecap="round"/>
+    <path d="M106 4
+             Q114 0 120 -4"
+          fill="none" stroke="rgba(82,50,26,.36)" stroke-width="1.6"
+          stroke-linecap="round"/>
+
+    <!-- LEFT TWIG F — off sub-C tip -->
+    <path d="M128 22
+             Q132 14 136 8"
+          fill="none" stroke="rgba(82,50,26,.38)" stroke-width="1.8"
+          stroke-linecap="round"/>
+    <path d="M140 12
+             Q146 6 150 0"
+          fill="none" stroke="rgba(82,50,26,.34)" stroke-width="1.5"
+          stroke-linecap="round"/>
+
+    <!-- LEFT TWIG G — off trunk near base -->
+    <path d="M30 82
+             Q22 78 12 76"
+          fill="none" stroke="rgba(72,42,22,.44)" stroke-width="2.5"
+          stroke-linecap="round"/>
+
+  </g>
+
+  <!-- BLOOM CLUSTERS — fluffy, breathing independently -->
+  <!-- cluster on sub-A tip -->
+  <g filter="url(#wc)" style="animation:breathe 5.5s ease-in-out 0s infinite">
+    <ellipse cx="60"  cy="14" rx="20" ry="14" fill="rgba(248,168,198,.32)"/>
+    <ellipse cx="60"  cy="13" rx="15" ry="10" fill="rgba(252,182,208,.56)"/>
+    <ellipse cx="60"  cy="12" rx="10" ry="7"  fill="rgba(255,196,216,.78)"/>
+    <ellipse cx="60"  cy="11" rx="6.5" ry="4.5" fill="rgba(255,212,224,.96)"/>
+  </g>
+  <ellipse cx="56" cy="6" rx="5" ry="3" fill="rgba(255,240,250,.55)" transform="rotate(-22 56 6)"/>
+
+  <!-- cluster on main trunk bend -->
+  <g filter="url(#wc)" style="animation:breathe 6.2s ease-in-out 1.2s infinite">
+    <ellipse cx="84"  cy="56" rx="24" ry="16" fill="rgba(248,168,198,.30)"/>
+    <ellipse cx="84"  cy="55" rx="18" ry="12" fill="rgba(252,182,208,.54)"/>
+    <ellipse cx="84"  cy="54" rx="13" ry="9"  fill="rgba(255,196,216,.76)"/>
+    <ellipse cx="84"  cy="53" rx="8"  ry="6"  fill="rgba(255,212,224,.94)"/>
+  </g>
+  <ellipse cx="79" cy="48" rx="5.5" ry="3.2" fill="rgba(255,240,250,.52)" transform="rotate(-20 79 48)"/>
+
+  <!-- cluster on sub-B mid -->
+  <g filter="url(#wc)" style="animation:breathe 4.8s ease-in-out 2.5s infinite">
+    <ellipse cx="100" cy="10" rx="18" ry="12" fill="rgba(245,162,192,.28)"/>
+    <ellipse cx="100" cy="9"  rx="13" ry="9"  fill="rgba(252,178,208,.52)"/>
+    <ellipse cx="100" cy="8"  rx="9"  ry="6"  fill="rgba(255,194,216,.76)"/>
+    <ellipse cx="100" cy="7"  rx="6"  ry="4"  fill="rgba(255,210,226,.96)"/>
+  </g>
+
+  <!-- cluster on sub-C -->
+  <g filter="url(#wc)" style="animation:breathe 5.8s ease-in-out 0.8s infinite">
+    <ellipse cx="136" cy="12" rx="18" ry="11" fill="rgba(248,165,195,.27)"/>
+    <ellipse cx="136" cy="11" rx="13" ry="8"  fill="rgba(252,180,208,.51)"/>
+    <ellipse cx="136" cy="10" rx="9"  ry="5.5" fill="rgba(255,196,218,.74)"/>
+    <ellipse cx="136" cy="9"  rx="5.5" ry="3.5" fill="rgba(255,214,228,.94)"/>
+  </g>
+
+  <!-- cluster on twig D tip -->
+  <g filter="url(#wc)" style="animation:breathe 6.8s ease-in-out 3.2s infinite">
+    <ellipse cx="18"  cy="36" rx="16" ry="10" fill="rgba(248,165,195,.26)"/>
+    <ellipse cx="18"  cy="35" rx="11" ry="7"  fill="rgba(252,178,208,.50)"/>
+    <ellipse cx="18"  cy="34" rx="7"  ry="5"  fill="rgba(255,194,218,.73)"/>
+  </g>
+
+  <!-- small accent on sub-A kink -->
+  <g filter="url(#wc)" style="animation:breathe 5.2s ease-in-out 4s infinite">
+    <ellipse cx="42"  cy="36" rx="14" ry="9"  fill="rgba(248,162,195,.25)"/>
+    <ellipse cx="42"  cy="35" rx="10" ry="7"  fill="rgba(252,175,208,.50)"/>
+    <ellipse cx="42"  cy="34" rx="7"  ry="5"  fill="rgba(255,192,218,.75)"/>
+  </g>
+
+</g><!-- end left branch -->
+
+
+<!-- ═══ RIGHT BRANCH — gnarled, angular, brittle ═══════════ -->
+<g style="transform-box:fill-box;transform-origin:400px 82px;animation:branch-r 26s ease-in-out 3.5s infinite">
+  <g filter="url(#wc)">
+
+    <!-- MAIN TRUNK right -->
+    <path d="M408 118
+             Q392 104 382 94
+             Q374 86 366 78
+             Q358 70 348 64
+             Q340 58 332 52
+             Q324 46 316 40
+             Q308 34 300 28"
+          fill="none" stroke="rgba(72,42,22,.70)" stroke-width="6.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M408 118
+             Q392 104 382 94
+             Q374 86 366 78
+             Q358 70 348 64
+             Q340 58 332 52
+             Q324 46 316 40
+             Q308 34 300 28"
+          fill="none" stroke="rgba(105,65,32,.36)" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- RIGHT SUB-BRANCH A — kinks then reaches left -->
+    <path d="M348 64
+             Q352 56 356 48
+             Q360 40 356 32
+             Q352 24 344 18
+             Q338 14 330 10"
+          fill="none" stroke="rgba(72,42,22,.60)" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M348 64
+             Q352 56 356 48
+             Q360 40 356 32
+             Q352 24 344 18
+             Q338 14 330 10"
+          fill="none" stroke="rgba(105,65,32,.30)" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- RIGHT SUB-BRANCH B -->
+    <path d="M316 40
+             Q308 32 304 24
+             Q300 16 296 8
+             Q292 2 290 -2"
+          fill="none" stroke="rgba(72,42,22,.56)" stroke-width="3.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- RIGHT SUB-BRANCH C — reaches far left -->
+    <path d="M300 28
+             Q290 26 278 24
+             Q268 22 258 18
+             Q250 14 244 8"
+          fill="none" stroke="rgba(72,42,22,.50)" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- RIGHT TWIG D -->
+    <path d="M356 48
+             Q364 42 374 38
+             Q380 34 388 32"
+          fill="none" stroke="rgba(72,42,22,.44)" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- RIGHT TWIG E — off sub-B -->
+    <path d="M296 8
+             Q290 2 284 -2"
+          fill="none" stroke="rgba(82,50,26,.38)" stroke-width="2"
+          stroke-linecap="round"/>
+    <path d="M290 -2
+             Q282 -6 276 -10"
+          fill="none" stroke="rgba(82,50,26,.34)" stroke-width="1.6"
+          stroke-linecap="round"/>
+
+    <!-- RIGHT TWIG F — off sub-C tip -->
+    <path d="M270 24
+             Q266 16 262 8"
+          fill="none" stroke="rgba(82,50,26,.36)" stroke-width="1.8"
+          stroke-linecap="round"/>
+    <path d="M244 8
+             Q238 2 234 -4"
+          fill="none" stroke="rgba(82,50,26,.32)" stroke-width="1.5"
+          stroke-linecap="round"/>
+
+    <!-- RIGHT TWIG G — off main trunk mid -->
+    <path d="M366 78
+             Q374 74 386 72"
+          fill="none" stroke="rgba(72,42,22,.42)" stroke-width="2.5"
+          stroke-linecap="round"/>
+
+  </g>
+
+  <!-- BLOOM CLUSTERS right -->
+  <g filter="url(#wc)" style="animation:breathe 5.8s ease-in-out 0.8s infinite">
+    <ellipse cx="330" cy="10" rx="20" ry="13" fill="rgba(248,168,198,.30)"/>
+    <ellipse cx="330" cy="9"  rx="15" ry="9"  fill="rgba(252,182,208,.54)"/>
+    <ellipse cx="330" cy="8"  rx="10" ry="6"  fill="rgba(255,196,216,.76)"/>
+    <ellipse cx="330" cy="7"  rx="6.5" ry="4" fill="rgba(255,212,224,.94)"/>
+  </g>
+  <ellipse cx="334" cy="3" rx="5" ry="3" fill="rgba(255,240,250,.52)" transform="rotate(22 334 3)"/>
+
+  <g filter="url(#wc)" style="animation:breathe 6.5s ease-in-out 2s infinite">
+    <ellipse cx="312" cy="52" rx="24" ry="16" fill="rgba(248,168,198,.29)"/>
+    <ellipse cx="312" cy="51" rx="18" ry="12" fill="rgba(252,182,208,.53)"/>
+    <ellipse cx="312" cy="50" rx="13" ry="9"  fill="rgba(255,196,216,.75)"/>
+    <ellipse cx="312" cy="49" rx="8"  ry="6"  fill="rgba(255,212,224,.93)"/>
+  </g>
+  <ellipse cx="316" cy="44" rx="5.5" ry="3.2" fill="rgba(255,240,250,.50)" transform="rotate(20 316 44)"/>
+
+  <g filter="url(#wc)" style="animation:breathe 5s ease-in-out 3.5s infinite">
+    <ellipse cx="291" cy="-2" rx="18" ry="11" fill="rgba(245,162,192,.26)"/>
+    <ellipse cx="291" cy="-3" rx="13" ry="8"  fill="rgba(252,178,208,.50)"/>
+    <ellipse cx="291" cy="-4" rx="9"  ry="5.5" fill="rgba(255,194,216,.74)"/>
+    <ellipse cx="291" cy="-5" rx="6"  ry="3.5" fill="rgba(255,212,226,.94)"/>
+  </g>
+
+  <g filter="url(#wc)" style="animation:breathe 6.2s ease-in-out 1.5s infinite">
+    <ellipse cx="246" cy="8"  rx="18" ry="11" fill="rgba(248,165,195,.26)"/>
+    <ellipse cx="246" cy="7"  rx="13" ry="8"  fill="rgba(252,180,208,.50)"/>
+    <ellipse cx="246" cy="6"  rx="9"  ry="5.5" fill="rgba(255,196,218,.73)"/>
+    <ellipse cx="246" cy="5"  rx="5.5" ry="3.5" fill="rgba(255,214,228,.93)"/>
+  </g>
+
+  <g filter="url(#wc)" style="animation:breathe 5.5s ease-in-out 4.5s infinite">
+    <ellipse cx="387" cy="32" rx="15" ry="9"  fill="rgba(248,162,195,.24)"/>
+    <ellipse cx="387" cy="31" rx="10" ry="7"  fill="rgba(252,175,208,.48)"/>
+    <ellipse cx="387" cy="30" rx="7"  ry="5"  fill="rgba(255,192,218,.72)"/>
+  </g>
+
+  <g filter="url(#wc)" style="animation:breathe 7s ease-in-out 5s infinite">
+    <ellipse cx="357" cy="32" rx="16" ry="10" fill="rgba(248,162,195,.25)"/>
+    <ellipse cx="357" cy="31" rx="11" ry="7"  fill="rgba(252,175,208,.49)"/>
+    <ellipse cx="357" cy="30" rx="8"  ry="5"  fill="rgba(255,192,218,.74)"/>
+  </g>
+
+</g><!-- end right branch -->
+
+
+<!-- FALLING PETALS -->
+<ellipse cx="55"  cy="62" rx="4.5" ry="2.8" fill="rgba(255,192,215,.85)" transform="rotate(-25 55 62)"
+  style="animation:petal-drift 8.2s ease-in -0.5s infinite;--px:28px;--py:92px;--r0:-25deg;--r1:155deg"/>
+<ellipse cx="38"  cy="40" rx="4"   ry="2.5" fill="rgba(248,178,208,.80)" transform="rotate(18 38 40)"
+  style="animation:petal-drift 7.5s ease-in -3.8s infinite;--px:36px;--py:110px;--r0:18deg;--r1:-148deg"/>
+<ellipse cx="112" cy="48" rx="4.8" ry="3"   fill="rgba(255,196,218,.82)" transform="rotate(-12 112 48)"
+  style="animation:petal-drift 9.0s ease-in -1.5s infinite;--px:-24px;--py:105px;--r0:-12deg;--r1:172deg"/>
+<ellipse cx="148" cy="30" rx="4"   ry="2.5" fill="rgba(248,175,205,.78)" transform="rotate(22 148 30)"
+  style="animation:petal-drift 8.8s ease-in -6.2s infinite;--px:20px;--py:118px;--r0:22deg;--r1:-165deg"/>
+<ellipse cx="130" cy="68" rx="3.8" ry="2.3" fill="rgba(255,188,212,.75)" transform="rotate(-8 130 68)"
+  style="animation:petal-drift 7.2s ease-in -4.5s infinite;--px:-18px;--py:88px;--r0:-8deg;--r1:180deg"/>
+<ellipse cx="190" cy="45" rx="4.5" ry="2.8" fill="rgba(252,182,210,.82)" transform="rotate(14 190 45)"
+  style="animation:petal-drift 9.5s ease-in -2.8s infinite;--px:22px;--py:108px;--r0:14deg;--r1:-155deg"/>
+<ellipse cx="208" cy="22" rx="4"   ry="2.5" fill="rgba(255,196,218,.78)" transform="rotate(-18 208 22)"
+  style="animation:petal-drift 8.0s ease-in -7.5s infinite;--px:-20px;--py:130px;--r0:-18deg;--r1:170deg"/>
+<ellipse cx="260" cy="50" rx="4.5" ry="2.8" fill="rgba(248,175,205,.80)" transform="rotate(10 260 50)"
+  style="animation:petal-drift 8.5s ease-in -1.2s infinite;--px:-26px;--py:100px;--r0:10deg;--r1:-162deg"/>
+<ellipse cx="275" cy="30" rx="4"   ry="2.5" fill="rgba(255,192,215,.76)" transform="rotate(-20 275 30)"
+  style="animation:petal-drift 7.8s ease-in -5.5s infinite;--px:18px;--py:118px;--r0:-20deg;--r1:175deg"/>
+<ellipse cx="248" cy="68" rx="3.8" ry="2.3" fill="rgba(252,180,210,.74)" transform="rotate(16 248 68)"
+  style="animation:petal-drift 10s ease-in -3.2s infinite;--px:-14px;--py:85px;--r0:16deg;--r1:-158deg"/>
+<ellipse cx="340" cy="55" rx="4.5" ry="2.8" fill="rgba(248,175,205,.80)" transform="rotate(-15 340 55)"
+  style="animation:petal-drift 8.8s ease-in -2.2s infinite;--px:-28px;--py:96px;--r0:-15deg;--r1:168deg"/>
+<ellipse cx="358" cy="35" rx="4"   ry="2.5" fill="rgba(255,192,215,.75)" transform="rotate(20 358 35)"
+  style="animation:petal-drift 7.6s ease-in -8.5s infinite;--px:-22px;--py:114px;--r0:20deg;--r1:-152deg"/>
+
+<!-- ambient petal above bench -->
+<ellipse cx="200" cy="108" rx="4.2" ry="2.6" fill="rgba(255,192,215,.82)" transform="rotate(12 200 108)"
+  style="animation:float-petal 5s ease-out -2s infinite;--fr:12deg"/>
+
+<!-- SHIMMER HAZE -->
+<ellipse cx="200" cy="152" rx="248" ry="20" fill="rgba(235,200,218,.28)" filter="url(#wc)"
+  style="animation:shimmer 12s ease-in-out infinite"/>
+<ellipse cx="200" cy="163" rx="238" ry="13" fill="rgba(248,218,205,.24)"
+  style="animation:shimmer 10s ease-in-out 4s infinite"/>
+
+<!-- STONE PATH -->
+<g filter="url(#wc)">
+  <path d="M135 182 Q200 176 265 182 L268 200 L132 200Z" fill="rgba(182,165,148,.62)"/>
+</g>
+<ellipse cx="162" cy="184" rx="11" ry="4.5" fill="rgba(168,150,132,.42)"/>
+<ellipse cx="200" cy="186" rx="14" ry="5"   fill="rgba(168,150,132,.38)"/>
+<ellipse cx="238" cy="184" rx="11" ry="4.5" fill="rgba(168,150,132,.42)"/>
+<ellipse cx="180" cy="190" rx="9"  ry="4"   fill="rgba(158,140,122,.35)"/>
+<ellipse cx="220" cy="191" rx="10" ry="4"   fill="rgba(158,140,122,.35)"/>
+<ellipse cx="148" cy="183" rx="4.5" ry="2.8" fill="rgba(255,192,215,.80)" transform="rotate(-18 148 183)"/>
+<ellipse cx="172" cy="188" rx="4"   ry="2.5" fill="rgba(248,175,205,.72)" transform="rotate(14 172 188)"/>
+<ellipse cx="200" cy="185" rx="4.2" ry="2.6" fill="rgba(255,188,212,.78)" transform="rotate(-8 200 185)"/>
+<ellipse cx="228" cy="190" rx="3.8" ry="2.3" fill="rgba(248,178,208,.70)" transform="rotate(20 228 190)"/>
+<ellipse cx="250" cy="184" rx="4.5" ry="2.8" fill="rgba(255,192,215,.75)" transform="rotate(-12 250 184)"/>
+
+<!-- GROUND -->
+<path d="M-5 172 Q80 164 200 170 Q320 176 405 165 L405 200 L-5 200Z"
+      fill="rgba(205,178,152,.72)" filter="url(#wc)"/>
+<ellipse cx="68"  cy="178" rx="4"   ry="2.5" fill="rgba(255,188,212,.65)" transform="rotate(-22 68 178)"/>
+<ellipse cx="90"  cy="182" rx="3.8" ry="2.3" fill="rgba(248,175,205,.60)" transform="rotate(10 90 182)"/>
+<ellipse cx="312" cy="176" rx="4"   ry="2.5" fill="rgba(255,188,212,.62)" transform="rotate(18 312 176)"/>
+<ellipse cx="345" cy="180" rx="3.8" ry="2.3" fill="rgba(248,178,208,.58)" transform="rotate(-8 345 180)"/>
+
+<!-- BENCH SHADOW -->
+<ellipse cx="200" cy="181" rx="90" ry="5" fill="rgba(72,42,22,.09)" filter="url(#wcl)"/>
+
+<!-- BENCH -->
+<g filter="url(#wcl)">
+  <rect x="148" y="175" width="7"  height="20" rx="2.5" fill="rgba(138,95,48,.78)"/>
+  <rect x="245" y="175" width="7"  height="20" rx="2.5" fill="rgba(138,95,48,.78)"/>
+  <rect x="160" y="175" width="7"  height="20" rx="2.5" fill="rgba(155,108,58,.82)"/>
+  <rect x="233" y="175" width="7"  height="20" rx="2.5" fill="rgba(155,108,58,.82)"/>
+  <rect x="135" y="148" width="13" height="30" rx="5"   fill="rgba(165,122,62,.88)"/>
+  <rect x="252" y="148" width="13" height="30" rx="5"   fill="rgba(165,122,62,.88)"/>
+  <rect x="135" y="153" width="130" height="7"  rx="2.5" fill="rgba(188,148,85,.95)"/>
+  <rect x="135" y="161" width="130" height="5.5" rx="2"  fill="rgba(175,138,78,.88)"/>
+  <rect x="135" y="167" width="130" height="5"  rx="2"   fill="rgba(162,128,72,.82)"/>
+  <rect x="135" y="132" width="130" height="7"  rx="2.5" fill="rgba(182,145,82,.92)"/>
+  <rect x="135" y="140" width="130" height="5.5" rx="2"  fill="rgba(168,135,75,.86)"/>
+  <rect x="162" y="148" width="4"  height="28" rx="2"   fill="rgba(138,105,55,.62)"/>
+  <rect x="234" y="148" width="4"  height="28" rx="2"   fill="rgba(138,105,55,.62)"/>
+</g>
+
+<!-- OAKLEY -->
+<g transform="translate(115,158)" filter="url(#wcl)">
+  <ellipse cx="0"  cy="15" rx="14" ry="10" fill="rgba(178,142,95,.24)"/>
+  <ellipse cx="0"  cy="15" rx="11" ry="8"  fill="rgba(185,148,100,.46)"/>
+  <ellipse cx="0"  cy="14" rx="8"  ry="6"  fill="rgba(195,158,108,.68)"/>
+  <ellipse cx="0"  cy="13" rx="5.5" ry="4.5" fill="rgba(205,168,115,.90)"/>
+  <ellipse cx="6"  cy="7"  rx="9"  ry="8.5" fill="rgba(185,148,100,.76)"/>
+  <ellipse cx="6"  cy="7"  rx="7"  ry="6.5" fill="rgba(198,162,112,.88)"/>
+  <ellipse cx="6"  cy="6"  rx="5"  ry="5"   fill="rgba(208,172,122,.96)"/>
+  <ellipse cx="9"  cy="3"  rx="2.8" ry="1.8" fill="rgba(232,205,165,.58)" transform="rotate(-18 9 3)"/>
+  <ellipse cx="1"  cy="3"  rx="4"  ry="6"   fill="rgba(165,128,82,.68)" transform="rotate(-18 1 3)"/>
+  <ellipse cx="1"  cy="3"  rx="2.5" ry="4"  fill="rgba(178,142,92,.78)" transform="rotate(-18 1 3)"/>
+</g>
+<ellipse cx="122" cy="156" rx="3.5" ry="2.2" fill="rgba(255,192,215,.80)" transform="rotate(-20 122 156)"/>
+
+<!-- IAN -->
+<g transform="translate(160,110)" filter="url(#wcl)" style="cursor:pointer">
+  <ellipse cx="0"  cy="34" rx="15" ry="21" fill="rgba(85,122,80,.20)"/>
+  <ellipse cx="0"  cy="34" rx="12" ry="17" fill="rgba(88,128,82,.42)"/>
+  <ellipse cx="0"  cy="33" rx="9"  ry="13" fill="rgba(95,138,88,.65)"/>
+  <ellipse cx="0"  cy="31" rx="7"  ry="10" fill="rgba(102,148,95,.88)"/>
+  <ellipse cx="0"  cy="14" rx="12" ry="11" fill="rgba(192,155,120,.24)"/>
+  <ellipse cx="0"  cy="14" rx="9.5" ry="9" fill="rgba(202,165,130,.50)"/>
+  <ellipse cx="0"  cy="13" rx="7"  ry="7"  fill="rgba(212,175,140,.78)"/>
+  <ellipse cx="0"  cy="12" rx="5.5" ry="6" fill="rgba(218,182,148,.96)"/>
+  <ellipse cx="3.5" cy="7" rx="3.2" ry="2" fill="rgba(238,210,178,.62)" transform="rotate(-15 3.5 7)"/>
+  <ellipse cx="0"  cy="7"  rx="6"  ry="4"  fill="rgba(58,38,22,.64)" filter="url(#wcl)"/>
+  <circle cx="0" cy="13" r="5.8" fill="rgba(88,128,82,.90)"/>
+  <text x="0" y="17" font-size="7.5" text-anchor="middle" fill="rgba(255,255,255,.96)" font-family="Georgia,serif" font-weight="bold">I</text>
+</g>
+<ellipse cx="157" cy="140" rx="3.5" ry="2.2" fill="rgba(255,192,215,.76)" transform="rotate(-15 157 140)"/>
+
+<!-- ELI -->
+<g transform="translate(228,110)" filter="url(#wcl)" style="cursor:pointer">
+  <ellipse cx="0"  cy="33" rx="14" ry="19" fill="rgba(218,138,158,.20)"/>
+  <ellipse cx="0"  cy="33" rx="11" ry="16" fill="rgba(222,142,162,.42)"/>
+  <ellipse cx="0"  cy="32" rx="8.5" ry="12" fill="rgba(228,148,168,.65)"/>
+  <ellipse cx="0"  cy="30" rx="6.5" ry="9.5" fill="rgba(235,155,175,.88)"/>
+  <ellipse cx="0"  cy="14" rx="11" ry="10.5" fill="rgba(225,172,142,.24)"/>
+  <ellipse cx="0"  cy="14" rx="8.5" ry="8.5" fill="rgba(232,180,150,.50)"/>
+  <ellipse cx="0"  cy="13" rx="6.5" ry="7"   fill="rgba(238,188,158,.78)"/>
+  <ellipse cx="0"  cy="12" rx="5"   ry="5.5" fill="rgba(242,195,165,.96)"/>
+  <ellipse cx="3"  cy="7"  rx="3"   ry="1.9" fill="rgba(255,220,195,.65)" transform="rotate(-15 3 7)"/>
+  <ellipse cx="0"  cy="7"  rx="7"   ry="4.5" fill="rgba(62,42,22,.57)" filter="url(#wcl)"/>
+  <ellipse cx="-3" cy="10" rx="4"   ry="6"   fill="rgba(62,42,22,.46)" filter="url(#wcl)"/>
+  <circle cx="0" cy="13" r="5.8" fill="rgba(218,138,158,.90)"/>
+  <text x="0" y="17" font-size="7.5" text-anchor="middle" fill="rgba(255,255,255,.96)" font-family="Georgia,serif" font-weight="bold">E</text>
+</g>
+
+</svg>
+</div>
+</body>
+</html>

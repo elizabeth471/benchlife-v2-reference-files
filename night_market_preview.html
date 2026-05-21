@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Market — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(38,18,8,.22); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes nm-star { 0%,100%{opacity:.08;transform:scale(.75)} 50%{opacity:var(--s,.45);transform:scale(1.08)} }
+@keyframes lp { 0%,100%{opacity:var(--lo,.72)} 50%{opacity:calc(var(--lo,.72)+.20)} }
+@keyframes nm-glow  { 0%,100%{opacity:.20} 50%{opacity:.42} }
+@keyframes cob-shim { 0%,100%{opacity:.55} 50%{opacity:.75} }
+@keyframes canopy-b { 0%,100%{opacity:.88} 50%{opacity:.96} }
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="68"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(8,8,28)"/>
+    <stop offset="40%"  stop-color="rgb(20,16,48)"/>
+    <stop offset="72%"  stop-color="rgb(52,35,28)"/>
+    <stop offset="100%" stop-color="rgb(82,55,25)"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — very deep indigo -->
+<rect width="400" height="200" fill="url(#sk)"/>
+<!-- warm upper-building glow -->
+<ellipse cx="200" cy="75" rx="265" ry="30" fill="rgba(205,145,55,.25)" style="animation:nm-glow 18s ease-in-out infinite" filter="url(#glow)"/>
+
+<!-- STARS -->
+<text x="48"  y="11" font-size="3.5" fill="rgba(215,205,188,.46)" style="animation:nm-star 28s ease-in-out -4s  infinite;--s:.46">✦</text>
+<text x="148" y="8"  font-size="3"   fill="rgba(205,195,178,.38)" style="animation:nm-star 36s ease-in-out -12s infinite;--s:.38">✧</text>
+<text x="268" y="13" font-size="3.5" fill="rgba(215,205,188,.42)" style="animation:nm-star 32s ease-in-out -22s infinite;--s:.42">✦</text>
+<text x="362" y="9"  font-size="3"   fill="rgba(205,195,178,.36)" style="animation:nm-star 40s ease-in-out -8s  infinite;--s:.36">·</text>
+<text x="198" y="17" font-size="3"   fill="rgba(215,205,188,.32)" style="animation:nm-star 24s ease-in-out -26s infinite;--s:.32">·</text>
+
+<!-- BUILDINGS — dark flanking walls creating alley feel -->
+<g filter="url(#wc)">
+  <rect x="-5"  y="30" width="130" height="175" fill="rgba(35,25,15,.92)"/>
+  <rect x="275" y="35" width="130" height="170" fill="rgba(30,22,12,.92)"/>
+  <!-- roofline details -->
+  <path d="M-5 30 L125 30 L125 35 L-5 35Z" fill="rgba(52,38,22,.88)"/>
+  <path d="M275 35 L405 35 L405 40 L275 40Z" fill="rgba(52,38,22,.88)"/>
+  <!-- windows — warm amber -->
+  <rect x="8"   y="52"  width="20" height="13" rx="2.5" fill="rgba(255,192,78,.42)" style="animation:nm-glow 10s ease-in-out 0s infinite"/>
+  <rect x="34"  y="58"  width="16" height="11" rx="2"   fill="rgba(255,180,65,.36)" style="animation:nm-glow 13s ease-in-out 3s infinite"/>
+  <rect x="12"  y="78"  width="22" height="13" rx="2.5" fill="rgba(255,192,78,.38)" style="animation:nm-glow 9s  ease-in-out 6s infinite"/>
+  <rect x="55"  y="48"  width="18" height="12" rx="2"   fill="rgba(255,180,65,.34)" style="animation:nm-glow 12s ease-in-out 9s infinite"/>
+  <rect x="350" y="55"  width="20" height="13" rx="2.5" fill="rgba(255,192,78,.40)" style="animation:nm-glow 11s ease-in-out 1s infinite"/>
+  <rect x="375" y="62"  width="16" height="11" rx="2"   fill="rgba(255,180,65,.35)" style="animation:nm-glow 14s ease-in-out 4s infinite"/>
+  <rect x="345" y="78"  width="22" height="13" rx="2.5" fill="rgba(255,192,78,.38)" style="animation:nm-glow 8s  ease-in-out 7s infinite"/>
+  <rect x="318" y="50"  width="18" height="12" rx="2"   fill="rgba(255,180,65,.32)" style="animation:nm-glow 15s ease-in-out 10s infinite"/>
+</g>
+
+<!-- LEFT STALL — deep teal ──────────────────────────────────── -->
+<g id="stallL" data-stall="true" style="cursor:pointer">
+  <g filter="url(#wc)">
+    <!-- dark wood frame -->
+    <rect x="-5"  y="100" width="10" height="52" fill="rgba(42,28,12,.88)"/>
+    <rect x="115" y="100" width="10" height="52" fill="rgba(42,28,12,.88)"/>
+    <!-- canopy — rich teal, single solid field -->
+    <path d="M-8 100 L122 100 L125 107 L120 116 L-5 116 L-8 107 Z"
+          fill="rgba(25,98,90,.90)" style="animation:canopy-b 18s ease-in-out infinite"/>
+    <!-- canopy highlight -->
+    <path d="M-8 100 L122 100 L122 105 L-8 105 Z" fill="rgba(35,125,115,.75)"/>
+    <!-- scalloped fringe -->
+    <path d="M-5 116 Q1 123 7 116 Q13 123 19 116 Q25 123 31 116 Q37 123 43 116 Q49 123 55 116 Q61 123 67 116 Q73 123 79 116 Q85 123 91 116 Q97 123 103 116 Q109 123 115 116 Q119 122 122 116"
+          fill="rgba(18,88,80,.80)" stroke="rgba(15,80,72,.68)" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- counter -->
+    <rect x="-5"  y="134" width="124" height="16" rx="2" fill="rgba(38,26,12,.85)"/>
+    <rect x="-3"  y="132" width="120" height="6"  rx="2" fill="rgba(55,38,18,.78)"/>
+    <!-- goods — rich blobs -->
+    <ellipse cx="15"  cy="130" rx="8"  ry="5.5" fill="rgba(205,82,55,.78)"/>
+    <ellipse cx="36"  cy="129" rx="7"  ry="5"   fill="rgba(215,168,42,.80)"/>
+    <ellipse cx="57"  cy="130" rx="8"  ry="5.5" fill="rgba(42,142,108,.74)"/>
+    <ellipse cx="78"  cy="129" rx="7"  ry="5"   fill="rgba(188,52,128,.68)"/>
+    <ellipse cx="99"  cy="130" rx="7.5" ry="5"  fill="rgba(215,168,42,.75)"/>
+    <!-- interior glow -->
+    <ellipse cx="58" cy="140" rx="58" ry="12" fill="rgba(255,178,55,.22)" style="animation:nm-glow 11s ease-in-out 0s infinite"/>
+    <!-- hanging lantern in stall -->
+    <ellipse cx="58" cy="92" rx="10" ry="13" fill="rgba(162,88,28,.85)" style="animation:lp 13s ease-in-out -2s infinite;--lo:.85"/>
+    <ellipse cx="58" cy="92" rx="6"  ry="8"  fill="rgba(255,185,72,.72)" style="animation:lp 13s ease-in-out -2.5s infinite;--lo:.72"/>
+    <rect x="52" y="80" width="12" height="4" rx="2" fill="rgba(112,62,18,.88)"/>
+    <rect x="52" y="100" width="12" height="4" rx="2" fill="rgba(112,62,18,.88)"/>
+    <line x1="58" y1="104" x2="58" y2="110" stroke="rgba(112,62,18,.55)" stroke-width="1.2"/>
+    <line x1="58" y1="80"  x2="58" y2="74"  stroke="rgba(55,35,12,.45)"  stroke-width=".8"/>
+  </g>
+</g>
+
+<!-- RIGHT STALL — warm saffron ─────────────────────────────── -->
+<g id="stallR" data-stall="true" style="cursor:pointer">
+  <g filter="url(#wc)">
+    <rect x="275" y="103" width="10" height="50" fill="rgba(42,28,12,.88)"/>
+    <rect x="398" y="103" width="10" height="50" fill="rgba(42,28,12,.88)"/>
+    <path d="M272 103 L405 103 L407 110 L402 119 L274 119 L270 110 Z"
+          fill="rgba(185,112,22,.90)" style="animation:canopy-b 22s ease-in-out 4s infinite"/>
+    <path d="M272 103 L405 103 L405 108 L272 108 Z" fill="rgba(215,138,35,.76)"/>
+    <path d="M274 119 Q280 126 286 119 Q292 126 298 119 Q304 126 310 119 Q316 126 322 119 Q328 126 334 119 Q340 126 346 119 Q352 126 358 119 Q364 126 370 119 Q376 126 382 119 Q388 126 394 119 Q400 124 404 119"
+          fill="rgba(168,98,15,.82)" stroke="rgba(155,88,12,.70)" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="274" y="134" width="124" height="16" rx="2" fill="rgba(38,26,12,.85)"/>
+    <rect x="276" y="132" width="120" height="6"  rx="2" fill="rgba(55,38,18,.78)"/>
+    <ellipse cx="293" cy="130" rx="7.5" ry="5"   fill="rgba(42,142,108,.75)"/>
+    <ellipse cx="314" cy="129" rx="8"   ry="5.5" fill="rgba(205,82,55,.78)"/>
+    <ellipse cx="335" cy="130" rx="7"   ry="5"   fill="rgba(215,168,42,.80)"/>
+    <ellipse cx="356" cy="129" rx="8"   ry="5.5" fill="rgba(42,142,108,.72)"/>
+    <ellipse cx="377" cy="130" rx="7.5" ry="5"   fill="rgba(188,52,128,.68)"/>
+    <ellipse cx="340" cy="140" rx="58"  ry="12"  fill="rgba(255,168,45,.20)" style="animation:nm-glow 13s ease-in-out 4s infinite"/>
+    <!-- hanging lantern right stall -->
+    <ellipse cx="338" cy="94" rx="11" ry="14" fill="rgba(155,38,28,.84)" style="animation:lp 15s ease-in-out -5s infinite;--lo:.84"/>
+    <ellipse cx="338" cy="94" rx="7"  ry="9"  fill="rgba(242,105,78,.70)" style="animation:lp 15s ease-in-out -5.5s infinite;--lo:.70"/>
+    <rect x="332" y="81" width="12" height="4" rx="2" fill="rgba(108,25,18,.88)"/>
+    <rect x="332" y="103" width="12" height="4" rx="2" fill="rgba(108,25,18,.88)"/>
+    <line x1="338" y1="107" x2="338" y2="113" stroke="rgba(108,25,18,.52)" stroke-width="1.2"/>
+    <line x1="338" y1="81"  x2="338" y2="74"  stroke="rgba(55,35,12,.42)"  stroke-width=".8"/>
+  </g>
+</g>
+
+<!-- LANTERN WIRES + LANTERNS ─────────────────────────────────── -->
+<line x1="10"  y1="82" x2="200" y2="90" stroke="rgba(28,18,8,.50)" stroke-width=".9"/>
+<line x1="200" y1="90" x2="390" y2="85" stroke="rgba(28,18,8,.48)" stroke-width=".9"/>
+<line x1="10"  y1="82" x2="115" y2="74" stroke="rgba(28,18,8,.40)" stroke-width=".7"/>
+<line x1="285" y1="85" x2="390" y2="85" stroke="rgba(28,18,8,.40)" stroke-width=".7"/>
+
+<!-- lantern A — big amber, centre-left -->
+<g id="lanternArea" filter="url(#wc)">
+  <ellipse cx="128" cy="72" rx="16" ry="22" fill="rgba(172,105,30,.84)" style="animation:lp 14s ease-in-out -0s infinite;--lo:.84"/>
+  <ellipse cx="128" cy="72" rx="11" ry="15" fill="rgba(255,192,78,.75)" style="animation:lp 14s ease-in-out -.5s infinite;--lo:.75"/>
+  <ellipse cx="128" cy="72" rx="6"  ry="8"  fill="rgba(255,220,140,.92)" style="animation:lp 14s ease-in-out -1s infinite;--lo:.92"/>
+  <rect x="119" y="51"  width="18" height="5" rx="2.5" fill="rgba(112,65,15,.90)"/>
+  <rect x="119" y="91" width="18" height="5" rx="2.5" fill="rgba(112,65,15,.90)"/>
+  <line x1="128" y1="96" x2="128" y2="104" stroke="rgba(112,65,15,.58)" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="128" cy="106" rx="5" ry="2.5" fill="rgba(138,80,18,.65)"/>
+
+  <!-- lantern B — red, higher right -->
+  <ellipse cx="175" cy="52"  rx="12" ry="16" fill="rgba(168,38,28,.82)" style="animation:lp 16s ease-in-out -4s infinite;--lo:.82"/>
+  <ellipse cx="175" cy="52"  rx="8"  ry="11" fill="rgba(238,105,78,.70)" style="animation:lp 16s ease-in-out -4.5s infinite;--lo:.70"/>
+  <ellipse cx="175" cy="52"  rx="4.5" ry="6" fill="rgba(255,168,138,.88)" style="animation:lp 16s ease-in-out -5s infinite;--lo:.88"/>
+  <rect x="168" y="37"  width="14" height="4" rx="2" fill="rgba(115,25,18,.90)"/>
+  <rect x="168" y="66"  width="14" height="4" rx="2" fill="rgba(115,25,18,.90)"/>
+  <line x1="175" y1="70"  x2="175" y2="78" stroke="rgba(115,25,18,.55)" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="175" cy="80" rx="4" ry="2" fill="rgba(135,30,20,.60)"/>
+
+  <!-- lantern C — pale gold, centre -->
+  <ellipse cx="200" cy="66"  rx="14" ry="19" fill="rgba(188,152,45,.84)" style="animation:lp 12s ease-in-out -7s infinite;--lo:.84"/>
+  <ellipse cx="200" cy="66"  rx="9"  ry="13" fill="rgba(255,212,98,.74)" style="animation:lp 12s ease-in-out -7.5s infinite;--lo:.74"/>
+  <ellipse cx="200" cy="66"  rx="5"  ry="7"  fill="rgba(255,235,168,.94)" style="animation:lp 12s ease-in-out -8s infinite;--lo:.94"/>
+  <rect x="192" y="48"  width="16" height="5" rx="2.5" fill="rgba(132,95,22,.90)"/>
+  <rect x="192" y="83" width="16" height="5" rx="2.5" fill="rgba(132,95,22,.90)"/>
+  <line x1="200" y1="88" x2="200" y2="96" stroke="rgba(132,95,22,.55)" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="200" cy="98" rx="4.5" ry="2.2" fill="rgba(152,108,28,.62)"/>
+
+  <!-- lantern D — amber, right -->
+  <ellipse cx="245" cy="56"  rx="11" ry="15" fill="rgba(175,102,28,.80)" style="animation:lp 17s ease-in-out -10s infinite;--lo:.80"/>
+  <ellipse cx="245" cy="56"  rx="7"  ry="10" fill="rgba(255,185,72,.68)" style="animation:lp 17s ease-in-out -10.5s infinite;--lo:.68"/>
+  <ellipse cx="245" cy="56"  rx="4"  ry="5.5" fill="rgba(255,215,128,.88)" style="animation:lp 17s ease-in-out -11s infinite;--lo:.88"/>
+  <rect x="238" y="42"  width="14" height="4" rx="2" fill="rgba(118,65,15,.90)"/>
+  <rect x="238" y="69"  width="14" height="4" rx="2" fill="rgba(118,65,15,.90)"/>
+  <line x1="245" y1="73" x2="245" y2="80" stroke="rgba(118,65,15,.52)" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="245" cy="82" rx="4" ry="2" fill="rgba(138,75,18,.58)"/>
+
+  <!-- lantern E — deep red, far right -->
+  <ellipse cx="305" cy="62"  rx="13" ry="17" fill="rgba(158,35,25,.82)" style="animation:lp 13s ease-in-out -13s infinite;--lo:.82"/>
+  <ellipse cx="305" cy="62"  rx="8"  ry="11" fill="rgba(235,98,70,.70)" style="animation:lp 13s ease-in-out -13.5s infinite;--lo:.70"/>
+  <ellipse cx="305" cy="62"  rx="5"  ry="7"  fill="rgba(255,158,118,.88)" style="animation:lp 13s ease-in-out -14s infinite;--lo:.88"/>
+  <rect x="298" y="46"  width="14" height="5" rx="2" fill="rgba(108,22,15,.90)"/>
+  <rect x="298" y="76" width="14" height="5" rx="2" fill="rgba(108,22,15,.90)"/>
+  <line x1="305" y1="81" x2="305" y2="88" stroke="rgba(108,22,15,.52)" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="305" cy="90" rx="4" ry="2" fill="rgba(128,28,18,.58)"/>
+</g>
+
+<!-- LANTERN GLOW POOLS on cobblestones -->
+<ellipse cx="128" cy="138" rx="28" ry="8" fill="rgba(255,185,62,.20)" style="animation:nm-glow 14s ease-in-out 0s infinite" filter="url(#glow)"/>
+<ellipse cx="175" cy="130" rx="20" ry="7"  fill="rgba(238,105,78,.15)" style="animation:nm-glow 16s ease-in-out 4s infinite"/>
+<ellipse cx="200" cy="136" rx="26" ry="8"  fill="rgba(255,212,98,.22)" style="animation:nm-glow 12s ease-in-out 7s infinite" filter="url(#glow)"/>
+<ellipse cx="245" cy="132" rx="20" ry="7"  fill="rgba(255,185,72,.16)" style="animation:nm-glow 17s ease-in-out 10s infinite"/>
+<ellipse cx="305" cy="134" rx="23" ry="7"  fill="rgba(235,98,70,.14)"  style="animation:nm-glow 13s ease-in-out 13s infinite"/>
+
+<!-- cobble stones -->
+<g filter="url(#wc)" style="animation:cob-shim 22s ease-in-out infinite">
+  <ellipse cx="32"  cy="152" rx="13" ry="6"   fill="rgba(132,102,62,.65)" transform="rotate(-8  32 152)"/>
+  <ellipse cx="70"  cy="158" rx="12" ry="5.5" fill="rgba(122,94,55,.60)"  transform="rotate(6   70 158)"/>
+  <ellipse cx="105" cy="152" rx="14" ry="6"   fill="rgba(138,108,68,.62)" transform="rotate(-12 105 152)"/>
+  <ellipse cx="158" cy="161" rx="12" ry="5.5" fill="rgba(128,98,58,.58)"  transform="rotate(9  158 161)"/>
+  <ellipse cx="252" cy="160" rx="13" ry="6"   fill="rgba(132,102,62,.60)" transform="rotate(-6  252 160)"/>
+  <ellipse cx="298" cy="154" rx="12" ry="5.5" fill="rgba(122,94,55,.56)"  transform="rotate(11  298 154)"/>
+  <ellipse cx="345" cy="162" rx="14" ry="6"   fill="rgba(138,108,68,.58)" transform="rotate(-9  345 162)"/>
+  <ellipse cx="382" cy="155" rx="11" ry="5"   fill="rgba(128,98,58,.54)"  transform="rotate(7   382 155)"/>
+</g>
+
+
+</g><!-- /clip -->
+<g id="lFx"></g>
+<g id="sFx"></g>
+<rect id="hitLanterns" x="115" y="34"  width="205" height="72" fill="transparent" style="cursor:pointer"/>
+<rect id="hitStallL"   x="0"   y="100" width="125" height="52" fill="transparent" style="cursor:pointer"/>
+<rect id="hitStallR"   x="275" y="103" width="125" height="52" fill="transparent" style="cursor:pointer"/>
+</svg>
+</div>
+
+<script>
+(function(){
+  const ns='http://www.w3.org/2000/svg';
+  const lFx=document.getElementById('lFx');
+  const sFx=document.getElementById('sFx');
+  let lAct=0; const LMAX=10;
+  const LSYMS=['✦','·','✧','·','✦'];
+  const LCOLS=['rgba(255,205,82,.92)','rgba(255,220,130,.88)','rgba(255,178,68,.86)','rgba(248,215,122,.90)','rgba(255,235,162,.85)'];
+  const CCOLS=['rgba(212,172,58,.80)','rgba(255,212,82,.78)','rgba(208,88,52,.75)','rgba(38,135,102,.72)'];
+
+  document.getElementById('hitLanterns').addEventListener('click',e=>{
+    e.stopPropagation();
+    const can=Math.max(0,LMAX-lAct); if(!can)return;
+    const svg=e.target.closest('svg'),vb=svg.viewBox.baseVal,sr=svg.getBoundingClientRect();
+    const cx=(e.clientX-sr.left)/sr.width*vb.width;
+    const cy=(e.clientY-sr.top)/sr.height*vb.height;
+    const n=Math.min(can,5+Math.floor(Math.random()*3));
+    for(let i=0;i<n;i++) setTimeout(()=>{
+      const el=document.createElementNS(ns,'text');
+      el.textContent=LSYMS[i%LSYMS.length];
+      el.setAttribute('x',(cx+(Math.random()-.5)*42).toFixed(1));
+      el.setAttribute('y',(cy+(Math.random()-.5)*16).toFixed(1));
+      el.setAttribute('font-size',(3.5+Math.random()*4.5).toFixed(1));
+      el.setAttribute('text-anchor','middle');
+      el.setAttribute('fill',LCOLS[i%LCOLS.length]);
+      el.style.pointerEvents='none';
+      lFx.appendChild(el);lAct++;
+      const dx=(Math.random()-.5)*20,dy=-(16+Math.random()*22),spin=(Math.random()-.5)*42;
+      el.animate([
+        {opacity:0,transform:'translate(0,0) scale(0) rotate(0deg)'},
+        {opacity:.92,transform:`translate(${dx*.07}px,${dy*.07}px) scale(1.22) rotate(${spin*.08}deg)`,offset:.08},
+        {opacity:.82,transform:`translate(${dx*.36}px,${dy*.36}px) scale(1) rotate(${spin*.36}deg)`,offset:.35},
+        {opacity:.45,transform:`translate(${dx*.74}px,${dy*.74}px) scale(.74) rotate(${spin*.74}deg)`,offset:.72},
+        {opacity:0, transform:`translate(${dx}px,${dy}px) scale(.26) rotate(${spin}deg)`}
+      ],{duration:3500+Math.random()*2000,easing:'ease-out',delay:i*60,fill:'forwards'})
+      .onfinish=()=>{lAct--;el.remove();};
+    },i*54);
+  });
+
+  function spawnConfetti(cx){
+    for(let i=0;i<4;i++) setTimeout(()=>{
+      const el=document.createElementNS(ns,'ellipse');
+      el.setAttribute('cx',(cx+(Math.random()-.5)*44).toFixed(1));
+      el.setAttribute('cy',(125+Math.random()*8).toFixed(1));
+      el.setAttribute('rx',(2.8+Math.random()*2).toFixed(1));
+      el.setAttribute('ry',(1.3+Math.random()*.9).toFixed(1));
+      el.setAttribute('fill',CCOLS[i%CCOLS.length]);
+      el.setAttribute('transform',`rotate(${(Math.random()-.5)*55} ${cx} 125)`);
+      el.style.pointerEvents='none';
+      sFx.appendChild(el);
+      const dx=(Math.random()-.5)*24,dy=20+Math.random()*22;
+      el.animate([
+        {opacity:0,  transform:'translate(0,0) scale(0)'},
+        {opacity:.82,transform:`translate(${dx*.18}px,${dy*.18}px) scale(1)`,offset:.12},
+        {opacity:.58,transform:`translate(${dx*.62}px,${dy*.62}px) scale(.86)`,offset:.56},
+        {opacity:0,  transform:`translate(${dx}px,${dy}px) scale(.42)`}
+      ],{duration:2500+Math.random()*1200,easing:'ease-in',delay:i*78,fill:'forwards'})
+      .onfinish=()=>el.remove();
+    },i*72);
+  }
+  document.getElementById('hitStallL').addEventListener('click',e=>{e.stopPropagation();spawnConfetti(58);});
+  document.getElementById('hitStallR').addEventListener('click',e=>{e.stopPropagation();spawnConfetti(338);});
+})();
+</script>
+</body>
+</html>

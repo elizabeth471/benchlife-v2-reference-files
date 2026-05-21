@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santorini — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(18,48,98,.20); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes st-star   { 0%,100%{opacity:.08} 50%{opacity:var(--s,.45)} }
+@keyframes st-sea    { 0%,100%{opacity:.22} 50%{opacity:.42} }
+@keyframes st-glow   { 0%,100%{opacity:.28} 50%{opacity:.52} }
+@keyframes st-ripple { 0%{transform:scale(.12);opacity:.72} 100%{transform:scale(1);opacity:0} }
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="89"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="97"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(205,122,78)"/>
+    <stop offset="40%"  stop-color="rgb(228,162,98)"/>
+    <stop offset="75%"  stop-color="rgb(242,195,128)"/>
+    <stop offset="100%" stop-color="rgb(248,222,172)"/>
+  </linearGradient>
+  <linearGradient id="seag" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(18,52,145)"/>
+    <stop offset="55%"  stop-color="rgb(25,75,172)"/>
+    <stop offset="100%" stop-color="rgb(35,95,188)"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#scene)">
+
+<!-- SKY — warm rose-gold golden hour -->
+<rect width="400" height="200" fill="url(#skyg)"/>
+<!-- cloud wisps -->
+<g filter="url(#wc)" style="animation:st-glow 26s ease-in-out 6s infinite">
+  <ellipse cx="210" cy="18" rx="88" ry="6"  fill="rgba(255,245,225,.52)"/>
+  <ellipse cx="185" cy="22" rx="55" ry="4"  fill="rgba(255,240,215,.42)"/>
+</g>
+<g filter="url(#wc)" style="animation:st-glow 20s ease-in-out 16s infinite">
+  <ellipse cx="298" cy="28" rx="68" ry="5"  fill="rgba(255,245,225,.44)"/>
+</g>
+<!-- faint stars appearing -->
+<text x="248" y="14" font-size="3.5" fill="rgba(215,195,165,.42)" style="animation:st-star 32s ease-in-out -5s  infinite;--s:.42">✦</text>
+<text x="348" y="20" font-size="3"   fill="rgba(205,185,155,.36)" style="animation:st-star 40s ease-in-out -14s infinite;--s:.36">✧</text>
+<text x="198" y="18" font-size="3"   fill="rgba(215,195,165,.32)" style="animation:st-star 28s ease-in-out -22s infinite;--s:.32">·</text>
+
+<!-- AEGEAN SEA — deep cobalt, y=72-140 -->
+<g filter="url(#wc)">
+  <rect x="-5" y="72" width="410" height="72" fill="url(#seag)"/>
+</g>
+<!-- sea shimmer bands -->
+<ellipse cx="200" cy="82"  rx="265" ry="5"  fill="rgba(105,155,228,.28)" style="animation:st-sea 18s ease-in-out 0s  infinite"/>
+<ellipse cx="200" cy="95"  rx="248" ry="4"  fill="rgba(88,138,215,.22)"  style="animation:st-sea 22s ease-in-out 6s  infinite"/>
+<ellipse cx="200" cy="108" rx="230" ry="3.5" fill="rgba(105,155,228,.18)" style="animation:st-sea 16s ease-in-out 12s infinite"/>
+<!-- horizon glow reflection on sea -->
+<ellipse cx="200" cy="76" rx="262" ry="8" fill="rgba(245,185,105,.22)" style="animation:st-glow 14s ease-in-out infinite"/>
+
+<!-- LEFT CLIFF + BUILDINGS ─────────────────────────────────── -->
+<g filter="url(#wc)">
+  <!-- cliff face — warm ochre rock -->
+  <path d="M-5 82 Q28 75 55 80 Q72 84 82 96 Q88 108 82 142 L-5 142Z"
+        fill="rgba(175,138,72,.92)"/>
+  <path d="M-5 82 Q28 75 55 80 Q72 84 82 96 Q88 108 82 142 L-5 142Z"
+        fill="rgba(215,178,118,.55)" filter="url(#soft)"/>
+  <!-- building 1 — tall, white -->
+  <rect x="-5"  y="82"  width="62"  height="62" rx="2" fill="rgba(255,252,244,.98)"/>
+  <!-- golden shadow on left face -->
+  <rect x="-5"  y="82"  width="12"  height="62" rx="2" fill="rgba(215,155,55,.52)"/>
+  <!-- building 2 — lower, behind -->
+  <rect x="55"  y="95"  width="38"  height="49" rx="2" fill="rgba(252,246,235,.96)"/>
+  <rect x="55"  y="95"  width="10"  height="49" rx="1" fill="rgba(205,145,45,.48)"/>
+  <!-- building 3 — small step -->
+  <rect x="85"  y="108" width="30"  height="36" rx="2" fill="rgba(255,252,244,.96)"/>
+  <!-- windows — warm amber glow -->
+  <rect x="8"   y="96"  width="12" height="9" rx="2"   fill="rgba(255,195,85,.62)" style="animation:st-glow 10s ease-in-out 0s infinite"/>
+  <rect x="25"  y="100" width="10" height="8" rx="1.5" fill="rgba(255,185,72,.55)" style="animation:st-glow 13s ease-in-out 3s infinite"/>
+  <rect x="8"   y="116" width="12" height="9" rx="2"   fill="rgba(255,195,85,.58)" style="animation:st-glow 9s  ease-in-out 6s infinite"/>
+  <rect x="60"  y="104" width="10" height="8" rx="1.5" fill="rgba(255,185,72,.52)" style="animation:st-glow 12s ease-in-out 9s infinite"/>
+  <rect x="88"  y="116" width="10" height="7" rx="1.5" fill="rgba(255,195,85,.55)" style="animation:st-glow 11s ease-in-out 4s infinite"/>
+  <!-- low white parapet / terrace wall -->
+  <rect x="-5"  y="140" width="122" height="6" rx="2" fill="rgba(248,242,232,.92)"/>
+  <rect x="-5"  y="138" width="122" height="3" rx="1" fill="rgba(255,252,245,.75)"/>
+</g>
+
+<!-- BLUE DOME — iconic Santorini ───────────────────────────── -->
+<g filter="url(#wc)">
+  <!-- dome cylinder base -->
+  <rect x="28" y="80" width="28" height="12" rx="3" fill="rgba(22,65,188,.96)"/>
+  <!-- dome semi-circle -->
+  <path d="M26 82 Q42 62 58 82Z" fill="rgba(22,65,188,.98)"/>
+  <path d="M28 80 Q42 65 56 80" fill="rgba(42,98,215,.78)"/>
+  <!-- dome finial -->
+  <rect x="40" y="60" width="4" height="6" rx="2" fill="rgba(18,55,165,.95)"/>
+  <ellipse cx="42" cy="60" rx="4" ry="2.5" fill="rgba(22,65,188,.96)"/>
+</g>
+
+<!-- RIGHT BUILDINGS ─────────────────────────────────────────── -->
+<g filter="url(#wc)">
+  <!-- cliff right -->
+  <path d="M405 90 Q375 82 348 88 Q328 92 318 106 Q312 118 316 142 L405 142Z"
+        fill="rgba(175,138,72,.88)"/>
+  <!-- building right 1 — tall white -->
+  <rect x="318" y="88"  width="87"  height="56" rx="2" fill="rgba(255,252,244,.98)"/>
+  <rect x="388" y="88"  width="17"  height="56" rx="1" fill="rgba(212,152,45,.52)"/>
+  <!-- building right 2 -->
+  <rect x="288" y="102" width="34"  height="42" rx="2" fill="rgba(238,230,218,.86)"/>
+  <!-- bell tower suggestion -->
+  <rect x="355" y="76"  width="18"  height="14" rx="2" fill="rgba(248,242,232,.94)"/>
+  <rect x="358" y="70"  width="12"  height="8"  rx="2" fill="rgba(245,238,228,.88)"/>
+  <ellipse cx="364" cy="70" rx="7" ry="4" fill="rgba(255,252,244,.96)"/>
+  <!-- windows right — amber glow -->
+  <rect x="326" y="98"  width="12" height="9" rx="2"   fill="rgba(255,195,85,.62)" style="animation:st-glow 11s ease-in-out 1s infinite"/>
+  <rect x="346" y="104" width="10" height="8" rx="1.5" fill="rgba(255,185,72,.52)" style="animation:st-glow 14s ease-in-out 5s infinite"/>
+  <rect x="365" y="98"  width="12" height="9" rx="2"   fill="rgba(255,195,85,.60)" style="animation:st-glow 9s  ease-in-out 8s infinite"/>
+  <rect x="292" y="110" width="10" height="7" rx="1.5" fill="rgba(255,185,72,.50)" style="animation:st-glow 13s ease-in-out 2s infinite"/>
+  <!-- terracotta shadows on right walls -->
+  <rect x="318" y="88"  width="10"  height="56" rx="1" fill="rgba(195,125,35,.42)"/>
+  <!-- parapet right -->
+  <rect x="280" y="140" width="125" height="6" rx="2" fill="rgba(248,242,232,.90)"/>
+  <rect x="280" y="138" width="125" height="3" rx="1" fill="rgba(255,252,245,.72)"/>
+</g>
+
+<!-- TERRACE SURFACE — cream warm stone ─────────────────────── -->
+<g filter="url(#wc)">
+  <rect x="-5"  y="142" width="410" height="62" fill="rgba(248,240,220,.95)"/>
+  <rect x="-5"  y="142" width="410" height="5"  fill="rgba(255,250,235,.88)"/>
+  <!-- subtle terrace flagstone lines -->
+  <line x1="0"   y1="156" x2="400" y2="156" stroke="rgba(185,172,148,.22)" stroke-width=".8"/>
+  <line x1="0"   y1="168" x2="400" y2="168" stroke="rgba(185,172,148,.18)" stroke-width=".8"/>
+</g>
+
+<!-- STONE PLATFORM — last inside clip, on top of everything -->
+<g filter="url(#wc)">
+  <rect x="118" y="164" width="164" height="12" rx="4" fill="rgba(148,138,122,.82)"/>
+  <rect x="120" y="165" width="160" height="9"  rx="3" fill="rgba(168,158,140,.88)"/>
+  <line x1="172" y1="165" x2="172" y2="174" stroke="rgba(118,108,92,.40)" stroke-width="1"/>
+  <line x1="230" y1="165" x2="230" y2="174" stroke="rgba(118,108,92,.36)" stroke-width="1"/>
+  <rect x="118" y="164" width="164" height="2" rx="1" fill="rgba(195,185,165,.62)"/>
+  <ellipse cx="200" cy="178" rx="82" ry="4" fill="rgba(55,42,28,.14)"/>
+</g>
+
+</g><!-- /clip -->
+
+<g id="seaFx"></g>
+<rect id="hitSea" x="0" y="70" width="400" height="72" fill="transparent" style="cursor:pointer"/>
+</svg>
+</div>
+
+<script>
+(function () {
+  const ns  = 'http://www.w3.org/2000/svg';
+  const sFx = document.getElementById('seaFx');
+  const GCOLS = ['rgba(255,205,88,.88)','rgba(255,220,125,.84)','rgba(245,195,72,.80)'];
+
+  document.getElementById('hitSea').addEventListener('click', e => {
+    e.stopPropagation();
+    const svg = e.target.closest('svg'), vb = svg.viewBox.baseVal, sr = svg.getBoundingClientRect();
+    const cx = (e.clientX - sr.left) / sr.width  * vb.width;
+    const cy = (e.clientY - sr.top)  / sr.height * vb.height;
+    if (cy < 72 || cy > 140) return;
+
+    // Ripple ellipses
+    for (let i = 0; i < 4; i++) setTimeout(() => {
+      const el = document.createElementNS(ns, 'ellipse');
+      el.setAttribute('cx', cx); el.setAttribute('cy', cy);
+      el.setAttribute('rx', 6 + i * 15); el.setAttribute('ry', Math.round((6 + i * 15) * .32));
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', 'rgba(155,195,238,.58)');
+      el.setAttribute('stroke-width', '.9');
+      el.style.pointerEvents = 'none';
+      sFx.appendChild(el);
+      el.animate([
+        { transform: 'scale(0)', opacity: .70 },
+        { transform: 'scale(1)', opacity: .32, offset: .65 },
+        { transform: 'scale(1)', opacity: 0 }
+      ], { duration: 2400 + i * 380, easing: 'ease-out', fill: 'forwards' })
+        .onfinish = () => el.remove();
+    }, i * 300);
+
+    // Golden light motes
+    for (let j = 0; j < 3; j++) setTimeout(() => {
+      const el = document.createElementNS(ns, 'text');
+      el.textContent = j % 2 === 0 ? '✦' : '·';
+      el.setAttribute('x', (cx + (Math.random() - .5) * 40).toFixed(1));
+      el.setAttribute('y', (cy + (Math.random() - .5) * 12).toFixed(1));
+      el.setAttribute('font-size', (3 + Math.random() * 3.5).toFixed(1));
+      el.setAttribute('text-anchor', 'middle');
+      el.setAttribute('fill', GCOLS[j % GCOLS.length]);
+      el.style.pointerEvents = 'none';
+      sFx.appendChild(el);
+      const dx = (Math.random() - .5) * 18, dy = -(12 + Math.random() * 18);
+      el.animate([
+        { opacity: 0,   transform: 'translate(0,0) scale(0)' },
+        { opacity: .88, transform: `translate(${dx*.1}px,${dy*.1}px) scale(1.15)`, offset: .09 },
+        { opacity: .62, transform: `translate(${dx*.52}px,${dy*.52}px) scale(.88)`, offset: .52 },
+        { opacity: 0,   transform: `translate(${dx}px,${dy}px) scale(.28)` }
+      ], { duration: 2600 + Math.random() * 1200, easing: 'ease-out', delay: j * 90, fill: 'forwards' })
+        .onfinish = () => el.remove();
+    }, j * 85);
+  });
+})();
+</script>
+</body>
+</html>

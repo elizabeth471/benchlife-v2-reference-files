@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Garden — Benchlife</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden;
+  box-shadow:0 8px 48px rgba(28,18,38,.15); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes jg-pulse   { 0%,100%{opacity:.30} 50%{opacity:.58} }
+@keyframes jg-star    { 0%,100%{opacity:.08} 50%{opacity:var(--s,.50)} }
+@keyframes jg-ripple  { 0%{transform:scale(.15);opacity:.70} 100%{transform:scale(1);opacity:0} }
+@keyframes jg-toro    { 0%,100%{opacity:.48} 50%{opacity:.82} }
+@keyframes jg-petal   {
+  0%  {opacity:0;  transform:translate(var(--x0,0px),  -10px) rotate(var(--r0,0deg))}
+  7%  {opacity:.84}
+  48% {opacity:.76;transform:translate(var(--x1,10px), var(--y1,28px)) rotate(var(--r1,32deg))}
+  82% {opacity:.28;transform:translate(var(--x2,18px), var(--y2,65px)) rotate(var(--r2,58deg))}
+  100%{opacity:0;  transform:translate(var(--x3,22px), var(--y3,90px)) rotate(var(--r3,78deg))}
+}
+@keyframes jg-bamboo  {
+  0%,100%{transform:rotate(0deg)   transform-origin:var(--bx,310px) 178px}
+  42%    {transform:rotate(var(--bd,2deg))  transform-origin:var(--bx,310px) 178px}
+  78%    {transform:rotate(calc(var(--bd,2deg)*-.6)) transform-origin:var(--bx,310px) 178px}
+}
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="61"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="bl"><feGaussianBlur stdDeviation="4.5"/></filter>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgb(162,128,175)"/>
+    <stop offset="38%"  stop-color="rgb(202,172,205)"/>
+    <stop offset="68%"  stop-color="rgb(225,202,215)"/>
+    <stop offset="100%" stop-color="rgb(245,228,212)"/>
+  </linearGradient>
+</defs>
+
+<g clip-path="url(#scene)">
+
+<!-- SKY -->
+<rect width="400" height="200" fill="url(#sk)"/>
+<ellipse cx="200" cy="88" rx="262" ry="18" fill="rgba(215,178,182,.32)" style="animation:jg-pulse 18s ease-in-out infinite"/>
+<!-- cloud wisps -->
+<g filter="url(#wc)">
+  <ellipse cx="108" cy="20" rx="88" ry="6.5" fill="rgba(255,232,240,.52)" style="animation:jg-pulse 26s ease-in-out 7s infinite"/>
+  <ellipse cx="82"  cy="24" rx="54" ry="4.5" fill="rgba(255,225,235,.44)" style="animation:jg-pulse 22s ease-in-out 17s infinite"/>
+</g>
+<g filter="url(#wc)">
+  <ellipse cx="318" cy="26" rx="70" ry="5.5" fill="rgba(255,228,238,.46)" style="animation:jg-pulse 20s ease-in-out 12s infinite"/>
+</g>
+<!-- stars -->
+<text x="58"  y="16" font-size="4"   fill="rgba(195,172,212,.54)" style="animation:jg-star 30s ease-in-out -4s  infinite;--s:.54">✦</text>
+<text x="185" y="12" font-size="3"   fill="rgba(185,162,205,.44)" style="animation:jg-star 38s ease-in-out -15s infinite;--s:.44">✧</text>
+<text x="308" y="19" font-size="3.5" fill="rgba(195,172,212,.48)" style="animation:jg-star 42s ease-in-out -25s infinite;--s:.48">✦</text>
+<text x="365" y="13" font-size="3"   fill="rgba(185,162,205,.40)" style="animation:jg-star 28s ease-in-out -9s  infinite;--s:.40">·</text>
+
+<!-- POND — upper right, y=68-104, well above bench figures ──── -->
+<g filter="url(#wc)">
+  <!-- stone surround -->
+  <path d="M242 70 Q282 62 332 67 Q372 71 385 88 Q378 108 350 113 Q316 119 278 113 Q248 107 236 92 Q234 81 242 70Z"
+        fill="rgba(115,105,85,.65)"/>
+  <!-- dark water -->
+  <path d="M246 73 Q284 66 330 70 Q368 74 380 90 Q374 107 348 111 Q316 117 280 111 Q251 105 240 90 Q238 82 246 73Z"
+        fill="rgba(18,28,38,.92)"/>
+  <!-- sky reflection -->
+  <path d="M246 73 Q284 66 330 70 Q368 74 380 90 Q374 107 348 111 Q316 117 280 111 Q251 105 240 90 Q238 82 246 73Z"
+        fill="rgba(175,140,168,.28)" filter="url(#bl)"/>
+  <!-- water shimmer -->
+  <ellipse cx="308" cy="90" rx="48" ry="7.5" fill="none" stroke="rgba(135,168,182,.28)" stroke-width=".9" style="animation:jg-pulse 20s ease-in-out 0s infinite"/>
+  <ellipse cx="306" cy="96" rx="30" ry="4.5" fill="none" stroke="rgba(135,168,182,.20)" stroke-width=".8" style="animation:jg-pulse 26s ease-in-out 8s infinite"/>
+  <!-- lily pads -->
+  <ellipse cx="272" cy="104" rx="9.5" ry="5.5" fill="rgba(42,78,38,.80)" transform="rotate(-20 272 104)"/>
+  <ellipse cx="335" cy="98"  rx="8.5" ry="5"   fill="rgba(38,72,34,.74)" transform="rotate(14 335 98)"/>
+  <ellipse cx="314" cy="108" rx="7"   ry="4.2" fill="rgba(42,78,38,.70)" transform="rotate(-8 314 108)"/>
+  <!-- lily blossom -->
+  <ellipse cx="273" cy="102" rx="4.2" ry="3"   fill="rgba(232,185,205,.88)"/>
+  <ellipse cx="273" cy="101" rx="2.8" ry="2"   fill="rgba(248,212,228,.94)"/>
+  <circle  cx="273" cy="100" r="1.1"            fill="rgba(242,215,125,.90)"/>
+  <!-- stone edge -->
+  <path d="M242 70 Q282 62 332 67 Q372 71 385 88"
+        fill="none" stroke="rgba(135,122,96,.46)" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+
+<!-- CHERRY BLOSSOM TREE — left ──────────────────────────────── -->
+<!-- Trunk and branches: plain filter groups, no transform-box -->
+<g filter="url(#wc)">
+  <path d="M38 182 Q35 158 38 136 Q42 112 34 90 Q28 70 36 50 Q40 36 33 18"
+        fill="none" stroke="rgba(42,28,15,.92)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M38 182 Q35 158 38 136 Q42 112 34 90 Q28 70 36 50 Q40 36 33 18"
+        fill="none" stroke="rgba(72,48,22,.42)" stroke-width="5" stroke-linecap="round"/>
+  <!-- main branch right -->
+  <path d="M36 88 Q68 70 105 55 Q138 42 175 36"
+        fill="none" stroke="rgba(42,28,15,.85)" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- branch left -->
+  <path d="M34 114 Q16 100 4 88"
+        fill="none" stroke="rgba(42,28,15,.76)" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- upper branch -->
+  <path d="M35 58 Q62 43 95 34 Q128 25 160 22"
+        fill="none" stroke="rgba(42,28,15,.80)" stroke-width="6" stroke-linecap="round"/>
+  <!-- far right branch -->
+  <path d="M105 55 Q138 46 165 42 Q188 38 210 44"
+        fill="none" stroke="rgba(42,28,15,.70)" stroke-width="5" stroke-linecap="round"/>
+  <!-- sub-branches -->
+  <path d="M128 48 Q142 40 152 34" fill="none" stroke="rgba(42,28,15,.62)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M160 22 Q170 15 178 12" fill="none" stroke="rgba(42,28,15,.56)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M14 80  Q-8 62 -12 48"  fill="none" stroke="rgba(42,28,15,.65)" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+
+<!-- BLOSSOM MASSES — simple groups, plain animation, no transform-box -->
+<!-- Cluster A: main branch junction -->
+<g filter="url(#wc)">
+  <ellipse cx="102" cy="52" rx="36" ry="22" fill="rgba(225,185,208,.82)" style="animation:jg-pulse 22s ease-in-out 0s infinite"/>
+  <ellipse cx="94"  cy="45" rx="28" ry="17" fill="rgba(245,215,230,.88)" transform="rotate(-28 94 45)"/>
+  <ellipse cx="112" cy="48" rx="24" ry="15" fill="rgba(205,148,175,.78)" transform="rotate(22 112 48)"/>
+  <ellipse cx="88"  cy="56" rx="19" ry="12" fill="rgba(250,225,238,.90)" transform="rotate(-10 88 56)"/>
+  <ellipse cx="118" cy="54" rx="16" ry="10" fill="rgba(225,185,208,.84)" transform="rotate(38 118 54)"/>
+  <ellipse cx="80"  cy="50" rx="15" ry="9"  fill="rgba(210,152,178,.76)" transform="rotate(-20 80 50)"/>
+  <ellipse cx="96"  cy="42" rx="12" ry="8"  fill="rgba(245,215,230,.85)" transform="rotate(12 96 42)"/>
+</g>
+<!-- Cluster B: far right branch -->
+<g filter="url(#wc)">
+  <ellipse cx="170" cy="34" rx="44" ry="20" fill="rgba(225,185,208,.80)" style="animation:jg-pulse 28s ease-in-out 5s infinite"/>
+  <ellipse cx="160" cy="27" rx="32" ry="15" fill="rgba(245,215,230,.86)" transform="rotate(24 160 27)"/>
+  <ellipse cx="182" cy="31" rx="28" ry="14" fill="rgba(205,148,175,.74)" transform="rotate(-20 182 31)"/>
+  <ellipse cx="190" cy="40" rx="22" ry="12" fill="rgba(250,225,238,.88)" transform="rotate(10 190 40)"/>
+  <ellipse cx="152" cy="32" rx="18" ry="11" fill="rgba(225,185,208,.80)" transform="rotate(-32 152 32)"/>
+  <ellipse cx="198" cy="46" rx="24" ry="12" fill="rgba(245,215,230,.75)" transform="rotate(15 198 46)"/>
+  <ellipse cx="210" cy="50" rx="18" ry="10" fill="rgba(205,148,175,.70)" transform="rotate(-5 210 50)"/>
+</g>
+<!-- Cluster C: upper trunk -->
+<g filter="url(#wc)">
+  <ellipse cx="34"  cy="22" rx="28" ry="17" fill="rgba(245,215,230,.82)" style="animation:jg-pulse 18s ease-in-out 11s infinite"/>
+  <ellipse cx="28"  cy="16" rx="20" ry="13" fill="rgba(225,185,208,.88)" transform="rotate(-20 28 16)"/>
+  <ellipse cx="44"  cy="20" rx="17" ry="12" fill="rgba(205,148,175,.76)" transform="rotate(24 44 20)"/>
+  <ellipse cx="24"  cy="28" rx="15" ry="10" fill="rgba(250,225,238,.84)"/>
+  <ellipse cx="52"  cy="25" rx="13" ry="8"  fill="rgba(225,185,208,.80)"/>
+</g>
+<!-- Cluster D: left overflow -->
+<g filter="url(#wc)">
+  <ellipse cx="-8"  cy="74" rx="36" ry="28" fill="rgba(225,185,208,.72)" style="animation:jg-pulse 24s ease-in-out 15s infinite"/>
+  <ellipse cx="6"   cy="62" rx="28" ry="20" fill="rgba(205,148,175,.68)" transform="rotate(10 6 62)"/>
+  <ellipse cx="-4"  cy="85" rx="22" ry="16" fill="rgba(245,215,230,.65)" transform="rotate(-8 -4 85)"/>
+</g>
+
+<!-- FALLING PETALS — continuous loops, start at y=0 -->
+<ellipse cx="72"  cy="0" rx="4.5" ry="2.5" fill="rgba(225,185,208,.84)" transform="rotate(22 72 0)"
+  style="animation:jg-petal 18s ease-out -1s  infinite;--x0:0px;--x1:12px;--y1:28px;--r1:42deg;--x2:22px;--y2:66px;--r2:68deg;--x3:28px;--y3:92px;--r3:85deg"/>
+<ellipse cx="98"  cy="0" rx="4.2" ry="2.3" fill="rgba(245,215,230,.80)" transform="rotate(-12 98 0)"
+  style="animation:jg-petal 22s ease-out -7s  infinite;--x0:0px;--x1:-14px;--y1:25px;--r1:-24deg;--x2:-24px;--y2:62px;--r2:-46deg;--x3:-30px;--y3:88px;--r3:-62deg"/>
+<ellipse cx="120" cy="0" rx="4"   ry="2.2" fill="rgba(205,148,175,.77)" transform="rotate(36 120 0)"
+  style="animation:jg-petal 20s ease-out -14s infinite;--x0:0px;--x1:9px;--y1:30px;--r1:55deg;--x2:16px;--y2:72px;--r2:78deg;--x3:20px;--y3:100px;--r3:96deg"/>
+<ellipse cx="86"  cy="0" rx="4.2" ry="2.5" fill="rgba(250,225,238,.82)"
+  style="animation:jg-petal 25s ease-out -19s infinite;--x0:0px;--x1:-11px;--y1:26px;--r1:-18deg;--x2:-19px;--y2:63px;--r2:-38deg;--x3:-24px;--y3:88px;--r3:-55deg"/>
+<ellipse cx="110" cy="0" rx="3.8" ry="2.1" fill="rgba(225,185,208,.75)"
+  style="animation:jg-petal 16s ease-out -4s  infinite;--x0:0px;--x1:15px;--y1:22px;--r1:28deg;--x2:26px;--y2:56px;--r2:50deg;--x3:32px;--y3:78px;--r3:68deg"/>
+
+<!-- STONE LANTERN (tōrō) — right side ──────────────────────── -->
+<g filter="url(#wc)">
+  <rect x="340" y="162" width="36" height="8"  rx="3"   fill="rgba(108,98,78,.88)"/>
+  <rect x="342" y="159" width="32" height="5"  rx="2.5" fill="rgba(125,115,92,.82)"/>
+  <rect x="353" y="130" width="10" height="32" rx="4.5" fill="rgba(105,95,75,.85)"/>
+  <path d="M339 122 Q339 109 358 109 Q377 109 377 122 Q377 135 358 135 Q339 135 339 122Z"
+        fill="rgba(118,108,86,.84)"/>
+  <path d="M341 122 Q341 112 358 112 Q375 112 375 122 Q375 132 358 132 Q341 132 341 122Z"
+        fill="rgba(132,122,100,.78)"/>
+  <!-- glowing window -->
+  <ellipse cx="358" cy="122" rx="11" ry="9"   fill="rgba(255,195,85,.68)" style="animation:jg-toro 5.5s ease-in-out 0s infinite"/>
+  <ellipse cx="358" cy="122" rx="7.5" ry="6"  fill="rgba(255,218,130,.82)" style="animation:jg-toro 5.5s ease-in-out .7s infinite"/>
+  <!-- roof -->
+  <path d="M332 109 Q358 98 384 109 Q378 115 358 117 Q338 115 332 109Z"
+        fill="rgba(100,90,70,.92)"/>
+  <path d="M329 110 Q358 103 387 110" fill="none" stroke="rgba(85,75,55,.40)" stroke-width="1.2"/>
+  <!-- finial -->
+  <ellipse cx="358" cy="98" rx="7"   ry="4"   fill="rgba(94,84,64,.94)"/>
+  <ellipse cx="358" cy="95" rx="4"   ry="2.8" fill="rgba(110,100,78,.88)"/>
+  <!-- glow on ground -->
+  <ellipse cx="358" cy="170" rx="26" ry="7"   fill="rgba(255,188,70,.22)" style="animation:jg-pulse 9s ease-in-out infinite"/>
+</g>
+
+<!-- BAMBOO STALKS — right ───────────────────────────────────── -->
+<g filter="url(#wc)" style="animation:jg-bamboo 22s ease-in-out 0s infinite;--bd:2.5deg;--bx:307px">
+  <rect x="304" y="84" width="6" height="95" rx="3" fill="rgba(80,118,50,.85)"/>
+  <rect x="305" y="84" width="3" height="95" rx="2" fill="rgba(118,158,74,.45)"/>
+  <line x1="304" y1="102" x2="310" y2="102" stroke="rgba(60,90,36,.58)" stroke-width="1.2"/>
+  <line x1="304" y1="122" x2="310" y2="122" stroke="rgba(60,90,36,.52)" stroke-width="1.2"/>
+  <line x1="304" y1="144" x2="310" y2="144" stroke="rgba(60,90,36,.48)" stroke-width="1.2"/>
+  <line x1="304" y1="164" x2="310" y2="164" stroke="rgba(60,90,36,.44)" stroke-width="1.2"/>
+</g>
+<g filter="url(#wc)" style="animation:jg-bamboo 27s ease-in-out 5s infinite;--bd:-1.8deg;--bx:319px">
+  <rect x="316" y="68" width="6" height="112" rx="3" fill="rgba(74,112,44,.82)"/>
+  <rect x="317" y="68" width="3" height="112" rx="2" fill="rgba(108,150,66,.42)"/>
+  <line x1="316" y1="87"  x2="322" y2="87"  stroke="rgba(54,84,32,.54)" stroke-width="1.2"/>
+  <line x1="316" y1="108" x2="322" y2="108" stroke="rgba(54,84,32,.50)" stroke-width="1.2"/>
+  <line x1="316" y1="130" x2="322" y2="130" stroke="rgba(54,84,32,.46)" stroke-width="1.2"/>
+  <line x1="316" y1="152" x2="322" y2="152" stroke="rgba(54,84,32,.42)" stroke-width="1.2"/>
+  <line x1="316" y1="168" x2="322" y2="168" stroke="rgba(54,84,32,.38)" stroke-width="1.2"/>
+</g>
+<g filter="url(#wc)" style="animation:jg-bamboo 18s ease-in-out 9s infinite;--bd:1.5deg;--bx:292px">
+  <rect x="289" y="96" width="5" height="84" rx="2.5" fill="rgba(86,126,54,.78)"/>
+  <rect x="290" y="96" width="2.5" height="84" rx="1.5" fill="rgba(115,160,76,.38)"/>
+  <line x1="289" y1="114" x2="294" y2="114" stroke="rgba(64,100,42,.50)" stroke-width="1"/>
+  <line x1="289" y1="135" x2="294" y2="135" stroke="rgba(64,100,42,.46)" stroke-width="1"/>
+  <line x1="289" y1="158" x2="294" y2="158" stroke="rgba(64,100,42,.42)" stroke-width="1"/>
+</g>
+
+<!-- GROUND — darker so platform reads clearly ──────────────── -->
+<g filter="url(#wc)">
+  <path d="M-5 154 Q80 146 200 154 Q320 162 405 148 L405 200 L-5 200Z"
+        fill="rgba(108,90,62,.88)"/>
+  <path d="M-5 164 Q80 157 200 164 Q320 171 405 158 L405 200 L-5 200Z"
+        fill="rgba(92,75,48,.94)"/>
+</g>
+
+<!-- STONE PLATFORM — drawn last so it's always on top -->
+<g filter="url(#wc)">
+  <rect x="118" y="164" width="164" height="12" rx="4" fill="rgba(148,138,122,.82)"/>
+  <rect x="120" y="165" width="160" height="9"  rx="3" fill="rgba(168,158,140,.88)"/>
+  <line x1="172" y1="165" x2="172" y2="174" stroke="rgba(118,108,92,.40)" stroke-width="1"/>
+  <line x1="230" y1="165" x2="230" y2="174" stroke="rgba(118,108,92,.36)" stroke-width="1"/>
+  <rect x="118" y="164" width="164" height="2" rx="1" fill="rgba(195,185,165,.62)"/>
+  <ellipse cx="200" cy="178" rx="82" ry="4" fill="rgba(55,42,28,.14)"/>
+</g>
+
+</g><!-- /clip -->
+
+<!-- ALL FX + HIT RECTS OUTSIDE CLIP -->
+<g id="petalFx"></g>
+<g id="pondFx"></g>
+<g id="toroFx"></g>
+<rect id="hitTree"    x="0"   y="15"  width="220" height="160" fill="transparent" style="cursor:pointer"/>
+<rect id="hitPond"    x="232" y="62"  width="158" height="54"  fill="transparent" style="cursor:pointer"/>
+<rect id="hitLantern" x="330" y="94"  width="62"  height="75"  fill="transparent" style="cursor:pointer"/>
+</svg>
+</div>
+
+<script>
+(function () {
+  const ns = 'http://www.w3.org/2000/svg';
+  const pFx = document.getElementById('petalFx');
+  const rFx = document.getElementById('pondFx');
+  const tFx = document.getElementById('toroFx');
+  let pAct = 0;
+
+  const PC = ['rgba(225,185,208,.88)','rgba(245,215,230,.84)','rgba(205,148,175,.80)','rgba(250,225,238,.90)'];
+  const SC = ['rgba(220,162,192,.84)','rgba(205,135,175,.80)','rgba(240,200,218,.82)'];
+  const TC = ['rgba(255,205,88,.92)','rgba(255,218,128,.88)','rgba(255,185,72,.86)'];
+
+  // Tree → petals scatter
+  document.getElementById('hitTree').addEventListener('click', e => {
+    e.stopPropagation();
+    const can = Math.max(0, 12 - pAct); if (!can) return;
+    const n = Math.min(can, 6 + Math.floor(Math.random() * 4));
+    for (let i = 0; i < n; i++) setTimeout(() => {
+      const el = document.createElementNS(ns, 'ellipse');
+      const cx = 18 + Math.random() * 150, cy = 18 + Math.random() * 70;
+      const rx = 3.5 + Math.random() * 2.2, ry = 1.8 + Math.random() * 1.3;
+      const rot = (Math.random() - .5) * 65;
+      el.setAttribute('cx', cx); el.setAttribute('cy', cy);
+      el.setAttribute('rx', rx); el.setAttribute('ry', ry);
+      el.setAttribute('fill', PC[i % PC.length]);
+      el.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`);
+      el.style.pointerEvents = 'none';
+      pFx.appendChild(el); pAct++;
+      const sw = (Math.random() - .5) * 32, fa = 40 + Math.random() * 42;
+      const r2 = rot + (Math.random() - .5) * 35, r3 = r2 + (Math.random() - .5) * 30;
+      el.animate([
+        { opacity: 0,   transform: `translate(0,0) scale(0) rotate(${rot}deg)` },
+        { opacity: .85, transform: `translate(${sw*.07}px,${fa*.06}px) scale(1.12) rotate(${rot*.5}deg)`, offset: .07 },
+        { opacity: .74, transform: `translate(${sw*.34}px,${fa*.32}px) scale(1) rotate(${r2*.6}deg)`,     offset: .30 },
+        { opacity: .48, transform: `translate(${sw*.65}px,${fa*.62}px) scale(.84) rotate(${r2*.9}deg)`,   offset: .58 },
+        { opacity: .16, transform: `translate(${sw*.86}px,${fa*.83}px) scale(.58) rotate(${r3}deg)`,      offset: .84 },
+        { opacity: 0,   transform: `translate(${sw}px,${fa}px) scale(.25) rotate(${r3}deg)` }
+      ], { duration: 3500 + Math.random() * 1500, easing: 'ease-in', delay: i * 72, fill: 'forwards' })
+        .onfinish = () => { pAct--; el.remove(); };
+
+      if (i < 3) {
+        const sp = document.createElementNS(ns, 'text');
+        sp.textContent = '✦';
+        sp.setAttribute('x', (22 + Math.random() * 130).toFixed(1));
+        sp.setAttribute('y', (28 + Math.random() * 60).toFixed(1));
+        sp.setAttribute('font-size', (3.5 + Math.random() * 3.5).toFixed(1));
+        sp.setAttribute('text-anchor', 'middle');
+        sp.setAttribute('fill', SC[i % SC.length]);
+        sp.style.pointerEvents = 'none';
+        pFx.appendChild(sp);
+        const dx = (Math.random() - .5) * 22, dy = -(14 + Math.random() * 22);
+        sp.animate([
+          { opacity: 0,   transform: 'translate(0,0) scale(0)' },
+          { opacity: .90, transform: `translate(${dx*.12}px,${dy*.12}px) scale(1.2)`, offset: .10 },
+          { opacity: .65, transform: `translate(${dx*.55}px,${dy*.55}px) scale(.88)`, offset: .52 },
+          { opacity: 0,   transform: `translate(${dx}px,${dy}px) scale(.28)` }
+        ], { duration: 2800 + Math.random() * 1000, easing: 'ease-out', delay: i * 95 + 65, fill: 'forwards' })
+          .onfinish = () => sp.remove();
+      }
+    }, i * 68);
+  });
+
+  // Pond → ripples
+  document.getElementById('hitPond').addEventListener('click', e => {
+    e.stopPropagation();
+    const svg = e.target.closest('svg'), vb = svg.viewBox.baseVal, sr = svg.getBoundingClientRect();
+    const cx = (e.clientX - sr.left) / sr.width * vb.width;
+    const cy = (e.clientY - sr.top) / sr.height * vb.height;
+    for (let i = 0; i < 3; i++) setTimeout(() => {
+      const el = document.createElementNS(ns, 'ellipse');
+      el.setAttribute('cx', cx); el.setAttribute('cy', cy);
+      el.setAttribute('rx', 7 + i * 16); el.setAttribute('ry', Math.round((7 + i * 16) * .38));
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', 'rgba(145,175,192,.62)');
+      el.setAttribute('stroke-width', '1');
+      el.style.pointerEvents = 'none';
+      rFx.appendChild(el);
+      el.animate([
+        { transform: 'scale(0)', opacity: .68 },
+        { transform: 'scale(1)', opacity: .35, offset: .62 },
+        { transform: 'scale(1)', opacity: 0 }
+      ], { duration: 2300 + i * 380, easing: 'ease-out', fill: 'forwards' })
+        .onfinish = () => el.remove();
+    }, i * 290);
+  });
+
+  // Lantern → warm motes
+  document.getElementById('hitLantern').addEventListener('click', e => {
+    e.stopPropagation();
+    for (let i = 0; i < 5; i++) setTimeout(() => {
+      const el = document.createElementNS(ns, 'text');
+      el.textContent = i % 2 === 0 ? '✦' : '·';
+      el.setAttribute('x', (350 + (Math.random() - .5) * 24).toFixed(1));
+      el.setAttribute('y', (118 + Math.random() * 18).toFixed(1));
+      el.setAttribute('font-size', (3.5 + Math.random() * 4).toFixed(1));
+      el.setAttribute('text-anchor', 'middle');
+      el.setAttribute('fill', TC[i % TC.length]);
+      el.style.pointerEvents = 'none';
+      tFx.appendChild(el);
+      const dx = (Math.random() - .5) * 14, dy = -(14 + Math.random() * 20);
+      el.animate([
+        { opacity: 0,   transform: 'translate(0,0) scale(0)' },
+        { opacity: .92, transform: `translate(${dx*.08}px,${dy*.08}px) scale(1.2)`, offset: .08 },
+        { opacity: .80, transform: `translate(${dx*.4}px,${dy*.4}px) scale(1)`,     offset: .38 },
+        { opacity: .38, transform: `translate(${dx*.78}px,${dy*.78}px) scale(.70)`, offset: .76 },
+        { opacity: 0,   transform: `translate(${dx}px,${dy}px) scale(.24)` }
+      ], { duration: 2800 + Math.random() * 1500, easing: 'ease-out', delay: i * 60, fill: 'forwards' })
+        .onfinish = () => el.remove();
+    }, i * 56);
+  });
+})();
+</script>
+</body>
+</html>

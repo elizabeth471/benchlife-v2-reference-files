@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+@keyframes mc-lamp   { 0%,100%{opacity:.55} 50%{opacity:.82} }
+@keyframes mc-heat   { 0%,100%{opacity:.35;transform:scaleY(1)} 50%{opacity:.18;transform:scaleY(1.08) translateY(-2px)} }
+@keyframes mc-palm   { 0%,100%{transform:rotate(0)} 50%{transform:rotate(1.2deg)} }
+@keyframes mc-spark  { 0%{r:1.5;opacity:.9} 100%{r:9;opacity:0} }
+
+    @keyframes mc-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--mc-mop, 0.45); }
+      50%  { transform: translate(var(--mc-mx, 8px), var(--mc-my, -35px)) scale(1.1); opacity: var(--mc-mop, 0.35); }
+      88%  { opacity: var(--mc-mop, 0.2); }
+      100% { transform: translate(var(--mc-mx2, -4px), var(--mc-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes mc-breathe {
+      0%,100% { opacity: var(--mc-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--mc-bb, 0.48); transform: scale(1.02); }
+    }
+    .mc-mote {
+      animation: mc-mote-drift var(--mc-md, 12s) ease-in-out var(--mc-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-mc-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="19"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="29"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="mc-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(215,155,95,0.85)"/>
+    <stop offset="28%"  stop-color="rgba(225,180,120,0.72)"/>
+    <stop offset="58%"  stop-color="rgba(235,200,155,0.62)"/>
+    <stop offset="100%" stop-color="rgba(215,175,130,0.68)"/>
+  </linearGradient>
+  <radialGradient id="mc-sun-haze" cx="50%" cy="55%" r="45%">
+    <stop offset="0%"   stop-color="rgba(242,195,125,0.45)"/>
+    <stop offset="100%" stop-color="rgba(215,155,95,0)"/>
+  </radialGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Dusk sky -->
+  <rect width="400" height="200" fill="rgba(215,158,100,0.78)" filter="url(#wc)"/>
+  <rect width="400" height="200" fill="url(#mc-sky)" filter="url(#wcl)"/>
+  <ellipse cx="200" cy="115" rx="200" ry="50" fill="url(#mc-sun-haze)" filter="url(#blur6)"/>
+
+  <!-- Distant minarets / city silhouette -->
+  <rect x="55"  y="85" width="8"  height="42" fill="rgba(145,95,62,0.52)" filter="url(#wcl)"/>
+  <ellipse cx="59" cy="85" rx="5" ry="6" fill="rgba(145,95,62,0.52)"/>
+  <rect x="80"  y="92" width="6"  height="35" fill="rgba(145,95,62,0.45)" filter="url(#wcl)"/>
+  <rect x="320" y="88" width="7"  height="39" fill="rgba(145,95,62,0.50)" filter="url(#wcl)"/>
+  <ellipse cx="323" cy="88" rx="4.5" ry="5" fill="rgba(145,95,62,0.50)"/>
+  <rect x="342" y="95" width="5"  height="32" fill="rgba(145,95,62,0.42)" filter="url(#wcl)"/>
+
+  <!-- City walls / low buildings far -->
+  <path d="M0 118 Q100 112 200 116 Q300 120 400 114 L400 130 L0 130Z" fill="rgba(188,138,95,0.52)" filter="url(#wc)"/>
+  <path d="M0 122 Q80 118 160 122 Q240 126 320 120 Q370 118 400 122 L400 134 L0 134Z" fill="rgba(175,128,88,0.45)" filter="url(#wcl)"/>
+
+  <!-- Courtyard arches — architectural framing -->
+  <!-- Left arch -->
+  <path d="M0 100 L0 175 L62 175 L62 128 Q62 100 31 100 Z" fill="rgba(195,155,110,0.55)" filter="url(#wc)"/>
+  <path d="M0 100 Q31 82 62 100" fill="rgba(195,155,110,0.55)" filter="url(#wcl)"/>
+  <!-- Arch cutout (lighter) -->
+  <path d="M6 102 Q31 86 56 102 L56 175 L6 175Z" fill="rgba(220,185,148,0.35)" filter="url(#wcl)"/>
+  <!-- Tile pattern on arch -->
+  <path d="M0 115 L62 115" stroke="rgba(175,128,85,0.28)" stroke-width="1"/>
+  <path d="M0 128 L62 128" stroke="rgba(175,128,85,0.22)" stroke-width="1"/>
+
+  <!-- Right arch -->
+  <path d="M338 100 Q369 82 400 100 L400 175 L338 175 L338 128 Q338 100 369 100Z" fill="rgba(195,155,110,0.55)" filter="url(#wc)"/>
+  <path d="M344 102 Q369 86 394 102 L394 175 L344 175Z" fill="rgba(220,185,148,0.35)" filter="url(#wcl)"/>
+  <path d="M338 115 L400 115" stroke="rgba(175,128,85,0.28)" stroke-width="1"/>
+  <path d="M338 128 L400 128" stroke="rgba(175,128,85,0.22)" stroke-width="1"/>
+
+  <!-- Courtyard floor — intricate tiles suggestion -->
+  <rect x="62" y="155" width="276" height="45" fill="rgba(195,168,135,0.48)" filter="url(#wc)"/>
+  <!-- Tile lines -->
+  <line x1="62" y1="165" x2="338" y2="165" stroke="rgba(165,135,100,0.2)" stroke-width="1"/>
+  <line x1="62" y1="175" x2="338" y2="175" stroke="rgba(165,135,100,0.18)" stroke-width="1"/>
+  <line x1="62" y1="185" x2="338" y2="185" stroke="rgba(165,135,100,0.15)" stroke-width="1"/>
+  <line x1="130" y1="155" x2="130" y2="200" stroke="rgba(165,135,100,0.15)" stroke-width="1"/>
+  <line x1="200" y1="155" x2="200" y2="200" stroke="rgba(165,135,100,0.12)" stroke-width="1"/>
+  <line x1="270" y1="155" x2="270" y2="200" stroke="rgba(165,135,100,0.15)" stroke-width="1"/>
+
+  <!-- Central fountain suggestion -->
+  <ellipse cx="200" cy="150" rx="28" ry="8" fill="rgba(168,192,205,0.35)" filter="url(#wc)"/>
+  <ellipse cx="200" cy="150" rx="20" ry="5.5" fill="rgba(175,200,215,0.28)"/>
+
+  <!-- Lamp glow points -->
+  <circle cx="62"  cy="88" r="5" fill="rgba(240,195,100,0.55)" filter="url(#blur3)" style="animation:mc-lamp 5s ease-in-out infinite"/>
+  <circle cx="338" cy="88" r="5" fill="rgba(240,195,100,0.52)" filter="url(#blur3)" style="animation:mc-lamp 8.5s ease-in-out 1.5s infinite"/>
+  <circle cx="200" cy="102" r="4" fill="rgba(240,195,100,0.45)" filter="url(#blur3)" style="animation:mc-lamp 7.0s ease-in-out 0.8s infinite"/>
+
+  <!-- Heat shimmer above fountain -->
+  <ellipse cx="200" cy="142" rx="22" ry="6" fill="rgba(215,175,125,0.18)" filter="url(#blur3)" style="animation:mc-heat 8s ease-in-out infinite"/>
+
+  <!-- fountain water shimmer — very slow -->
+  <ellipse cx="200" cy="152" rx="18" ry="4" fill="rgba(185,210,228,0.22)"
+    style="animation:mc-heat 32s ease-in-out infinite;pointer-events:none"/>
+
+  <!-- Sparkle / lantern hit area -->
+  <rect id="mc-hit" x="0" y="0" width="400" height="200" fill="transparent" cursor="pointer"/>
+  <g id="mc-sparks"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:mc-breathe 8.5s ease-in-out infinite;
+           --mc-ba:0.10;--mc-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(242,205,138,0.42)"
+    style="--mc-mx:6px;--mc-my:-28px;--mc-mx2:-3px;--mc-my2:-55px;
+           --mc-mop:0.42;--mc-md:14s;--mc-mdel:0s;
+           animation:mc-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(242,205,138,0.38)"
+    style="--mc-mx:-5px;--mc-my:-32px;--mc-mx2:8px;--mc-my2:-60px;
+           --mc-mop:0.38;--mc-md:16s;--mc-mdel:2.2s;
+           animation:mc-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(242,205,138,0.35)"
+    style="--mc-mx:9px;--mc-my:-25px;--mc-mx2:-7px;--mc-my2:-48px;
+           --mc-mop:0.35;--mc-md:13s;--mc-mdel:4.8s;
+           animation:mc-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(242,205,138,0.4)"
+    style="--mc-mx:-8px;--mc-my:-30px;--mc-mx2:6px;--mc-my2:-58px;
+           --mc-mop:0.4;--mc-md:15s;--mc-mdel:1.5s;
+           animation:mc-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(242,205,138,0.36)"
+    style="--mc-mx:5px;--mc-my:-28px;--mc-mx2:-4px;--mc-my2:-52px;
+           --mc-mop:0.36;--mc-md:18s;--mc-mdel:3.6s;
+           animation:mc-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(242,205,138,0.32)"
+    style="--mc-mx:-6px;--mc-my:-22px;--mc-mx2:9px;--mc-my2:-45px;
+           --mc-mop:0.32;--mc-md:12s;--mc-mdel:6.1s;
+           animation:mc-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(242,205,138,0.38)"
+    style="--mc-mx:7px;--mc-my:-35px;--mc-mx2:-5px;--mc-my2:-65px;
+           --mc-mop:0.38;--mc-md:14s;--mc-mdel:7.4s;
+           animation:mc-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(242,205,138,0.33)"
+    style="--mc-mx:-9px;--mc-my:-26px;--mc-mx2:4px;--mc-my2:-50px;
+           --mc-mop:0.33;--mc-md:16s;--mc-mdel:5.2s;
+           animation:mc-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: mosaic tile platform ── -->
+  <!-- warm the bench zone mid area -->
+  <rect x="95" y="118" width="210" height="40"
+    fill="rgba(195,158,115,0.15)" rx="2"
+    style="pointer-events:none"/>
+  <!-- tile platform -->
+  <path d="M85 156 Q140 151 200 153 Q260 155 315 151 L317 172 Q260 169 200 167 Q140 165 82 169Z"
+    fill="rgba(198,168,128,0.68)" filter="url(#wc)"/>
+  <path d="M92 160 Q145 156 200 158 Q255 160 310 156 L312 168 Q255 166 200 164 Q145 162 90 166Z"
+    fill="rgba(210,182,142,0.52)" filter="url(#wcl)"/>
+  <!-- tile grout lines -->
+  <path d="M105 162 Q152 160 200 161 Q248 162 305 160" stroke="rgba(165,132,98,0.28)" stroke-width="1.2" fill="none"/>
+  <path d="M120 167 Q158 165 200 166 Q242 167 290 165" stroke="rgba(165,132,98,0.22)" stroke-width="1" fill="none"/>
+  <line x1="155" y1="157" x2="155" y2="170" stroke="rgba(165,132,98,0.18)" stroke-width="1"/>
+  <line x1="200" y1="157" x2="200" y2="170" stroke="rgba(165,132,98,0.15)" stroke-width="1"/>
+  <line x1="245" y1="157" x2="245" y2="170" stroke="rgba(165,132,98,0.18)" stroke-width="1"/>
+
+</g>
+</svg>
+</div>
+<script>
+document.getElementById('mc-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-mc-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  const cols = ['rgba(242,195,120,0.85)','rgba(220,168,88,0.8)','rgba(255,215,140,0.75)'];
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', cx + (Math.random()-0.5)*20);
+      c.setAttribute('cy', cy + (Math.random()-0.5)*16);
+      c.setAttribute('r', '1.5'); c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', cols[Math.floor(Math.random()*cols.length)]);
+      c.setAttribute('stroke-width','1');
+      c.style.animation = `mc-spark ${1.6+Math.random()*1}s ease-out forwards`;
+      c.addEventListener('animationend', () => c.remove());
+      document.getElementById('mc-sparks').appendChild(c);
+    }, i * 60);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+    @keyframes lf-ember {
+      0%   { transform: translate(0,0) scale(1); opacity: 0; }
+      12%  { opacity: 0.6; }
+      100% { transform: translate(var(--lfe-x, 8px), -80px) scale(0.3); opacity: 0; }
+    }
+
+@keyframes lf-rise-a { 0%,100%{transform:translateY(0) translateX(0)} 50%{transform:translateY(-8px) translateX(3px)} }
+@keyframes lf-rise-b { 0%,100%{transform:translateY(0) translateX(0)} 50%{transform:translateY(-10px) translateX(-4px)} }
+@keyframes lf-rise-c { 0%,100%{transform:translateY(0) translateX(0)} 50%{transform:translateY(-7px) translateX(2px)} }
+@keyframes lf-glow-a { 0%,100%{opacity:.52} 50%{opacity:.82} }
+@keyframes lf-glow-b { 0%,100%{opacity:.45} 50%{opacity:.75} }
+@keyframes lf-spark  { 0%{r:1.5;opacity:.9} 100%{r:10;opacity:0} }
+@keyframes lf-fly    { 0%{transform:translate(0,0);opacity:0} 5%{opacity:.9} 100%{transform:translate(var(--lf-tx,0px),var(--lf-ty,-120px));opacity:0} }
+
+    @keyframes lf-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--lf-mop, 0.45); }
+      50%  { transform: translate(var(--lf-mx, 8px), var(--lf-my, -35px)) scale(1.1); opacity: var(--lf-mop, 0.35); }
+      88%  { opacity: var(--lf-mop, 0.2); }
+      100% { transform: translate(var(--lf-mx2, -4px), var(--lf-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes lf-breathe {
+      0%,100% { opacity: var(--lf-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--lf-bb, 0.48); transform: scale(1.02); }
+    }
+    .lf-mote {
+      animation: lf-mote-drift var(--lf-md, 12s) ease-in-out var(--lf-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-lf-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="43"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="59"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <linearGradient id="lf-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(8,12,38,0.98)"/>
+    <stop offset="35%"  stop-color="rgba(22,18,52,0.94)"/>
+    <stop offset="65%"  stop-color="rgba(42,28,65,0.88)"/>
+    <stop offset="100%" stop-color="rgba(62,38,72,0.85)"/>
+  </linearGradient>
+  <radialGradient id="lf-warm" cx="50%" cy="60%" r="50%">
+    <stop offset="0%"   stop-color="rgba(228,148,55,0.28)"/>
+    <stop offset="100%" stop-color="rgba(195,105,35,0)"/>
+  </radialGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Deep night sky -->
+  <rect width="400" height="200" fill="rgba(8,10,28,0.98)"/>
+  <rect width="400" height="200" fill="url(#lf-sky)" filter="url(#wcl)"/>
+
+  <!-- Warm festival glow from below -->
+  <ellipse cx="200" cy="155" rx="220" ry="60" fill="url(#lf-warm)" filter="url(#blur8)" style="animation:lf-glow-a 15.5s ease-in-out infinite"/>
+
+  <!-- Stars — sparse, just a few -->
+  <circle cx="38"  cy="14" r="0.8" fill="rgba(240,245,255,0.65)" style="animation:lf-glow-b 6.5s ease-in-out infinite"/>
+  <circle cx="88"  cy="8"  r="1"   fill="rgba(240,245,255,0.72)" style="animation:lf-glow-a 5.9s ease-in-out 1.2s infinite"/>
+  <circle cx="165" cy="18" r="0.8" fill="rgba(240,245,255,0.62)" style="animation:lf-glow-b 7.9s ease-in-out 0.7s infinite"/>
+  <circle cx="248" cy="10" r="1"   fill="rgba(240,245,255,0.68)" style="animation:lf-glow-a 7.0s ease-in-out 2.3s infinite"/>
+  <circle cx="335" cy="16" r="0.8" fill="rgba(240,245,255,0.60)" style="animation:lf-glow-b 6.0s ease-in-out 1.8s infinite"/>
+  <circle cx="378" cy="8"  r="0.9" fill="rgba(240,245,255,0.65)" style="animation:lf-glow-a 7.4s ease-in-out 3.1s infinite"/>
+
+  <!-- Floating sky lanterns — the main event -->
+  <!-- Lantern group A -->
+  <g style="animation:lf-rise-a 27.9s ease-in-out infinite">
+    <ellipse cx="68" cy="72" rx="11" ry="16" fill="rgba(228,148,55,0.72)" filter="url(#wc)"/>
+    <ellipse cx="68" cy="72" rx="11" ry="16" fill="rgba(242,188,95,0.28)" filter="url(#blur2)"/>
+    <ellipse cx="68" cy="80" rx="7"  ry="4"  fill="rgba(228,148,55,0.55)"/>
+    <line x1="68" y1="88" x2="66" y2="94" stroke="rgba(195,128,48,0.55)" stroke-width="0.8"/>
+    <line x1="68" y1="88" x2="70" y2="94" stroke="rgba(195,128,48,0.55)" stroke-width="0.8"/>
+    <ellipse cx="68" cy="72" rx="5" ry="6" fill="rgba(252,218,140,0.42)" filter="url(#blur2)" style="animation:lf-glow-a 6s ease-in-out infinite"/>
+  </g>
+  <!-- Lantern glow A -->
+  <ellipse cx="68" cy="74" rx="18" ry="22" fill="rgba(228,148,55,0.18)" filter="url(#blur4)" style="animation:lf-glow-a 7s ease-in-out infinite"/>
+
+  <!-- Lantern group B -->
+  <g style="animation:lf-rise-b 22.0s ease-in-out 4s infinite">
+    <ellipse cx="148" cy="45" rx="9" ry="14" fill="rgba(195,78,78,0.68)" filter="url(#wc)"/>
+    <ellipse cx="148" cy="45" rx="9" ry="14" fill="rgba(225,118,118,0.25)" filter="url(#blur2)"/>
+    <ellipse cx="148" cy="52" rx="6" ry="3.5" fill="rgba(195,78,78,0.52)"/>
+    <line x1="148" y1="59" x2="146" y2="65" stroke="rgba(162,58,58,0.52)" stroke-width="0.8"/>
+    <line x1="148" y1="59" x2="150" y2="65" stroke="rgba(162,58,58,0.52)" stroke-width="0.8"/>
+    <ellipse cx="148" cy="45" rx="4" ry="5" fill="rgba(252,185,185,0.38)" filter="url(#blur2)" style="animation:lf-glow-b 5s ease-in-out 1s infinite"/>
+  </g>
+  <ellipse cx="148" cy="47" rx="15" ry="18" fill="rgba(195,78,78,0.16)" filter="url(#blur4)" style="animation:lf-glow-b 8s ease-in-out 1.5s infinite"/>
+
+  <!-- Lantern group C — larger, gold -->
+  <g style="animation:lf-rise-c 20.0s ease-in-out 8s infinite">
+    <ellipse cx="248" cy="58" rx="13" ry="18" fill="rgba(218,172,58,0.72)" filter="url(#wc)"/>
+    <ellipse cx="248" cy="58" rx="13" ry="18" fill="rgba(242,205,98,0.28)" filter="url(#blur2)"/>
+    <ellipse cx="248" cy="68" rx="8" ry="4.5" fill="rgba(218,172,58,0.55)"/>
+    <line x1="248" y1="76" x2="245" y2="83" stroke="rgba(185,145,45,0.55)" stroke-width="1"/>
+    <line x1="248" y1="76" x2="251" y2="83" stroke="rgba(185,145,45,0.55)" stroke-width="1"/>
+    <ellipse cx="248" cy="58" rx="6" ry="8" fill="rgba(255,228,148,0.42)" filter="url(#blur2)" style="animation:lf-glow-a 7s ease-in-out 2s infinite"/>
+  </g>
+  <ellipse cx="248" cy="60" rx="20" ry="25" fill="rgba(218,172,58,0.18)" filter="url(#blur4)" style="animation:lf-glow-a 9s ease-in-out 2s infinite"/>
+
+  <!-- Lantern group D — rose pink -->
+  <g style="animation:lf-rise-a 24.0s ease-in-out 12s infinite">
+    <ellipse cx="338" cy="52" rx="10" ry="15" fill="rgba(198,128,165,0.68)" filter="url(#wc)"/>
+    <ellipse cx="338" cy="52" rx="10" ry="15" fill="rgba(228,165,198,0.25)" filter="url(#blur2)"/>
+    <ellipse cx="338" cy="60" rx="7"  ry="3.8" fill="rgba(198,128,165,0.52)"/>
+    <line x1="338" y1="67" x2="336" y2="73" stroke="rgba(165,98,135,0.52)" stroke-width="0.8"/>
+    <line x1="338" y1="67" x2="340" y2="73" stroke="rgba(165,98,135,0.52)" stroke-width="0.8"/>
+    <ellipse cx="338" cy="52" rx="5" ry="6" fill="rgba(252,205,232,0.38)" filter="url(#blur2)" style="animation:lf-glow-b 10.1s ease-in-out 3s infinite"/>
+  </g>
+  <ellipse cx="338" cy="54" rx="16" ry="20" fill="rgba(198,128,165,0.15)" filter="url(#blur4)" style="animation:lf-glow-b 15.5s ease-in-out 3s infinite"/>
+
+  <!-- Smaller distant lanterns -->
+  <ellipse cx="28"  cy="38" rx="5" ry="7"  fill="rgba(228,148,55,0.42)" filter="url(#wc)"/>
+  <ellipse cx="28"  cy="38" rx="4" ry="5"  fill="rgba(252,195,105,0.25)" filter="url(#blur2)" style="animation:lf-glow-a 5s ease-in-out 1s infinite"/>
+  <ellipse cx="108" cy="32" rx="6" ry="9"  fill="rgba(195,78,78,0.40)" filter="url(#wc)"/>
+  <ellipse cx="108" cy="32" rx="5" ry="7"  fill="rgba(225,118,118,0.22)" filter="url(#blur2)" style="animation:lf-glow-b 7.0s ease-in-out 3s infinite"/>
+  <ellipse cx="192" cy="28" rx="7" ry="10" fill="rgba(218,172,58,0.42)" filter="url(#wc)"/>
+  <ellipse cx="192" cy="28" rx="5" ry="8"  fill="rgba(242,205,98,0.25)" filter="url(#blur2)" style="animation:lf-glow-a 6s ease-in-out 5s infinite"/>
+  <ellipse cx="288" cy="35" rx="5" ry="8"  fill="rgba(198,128,165,0.40)" filter="url(#wc)"/>
+  <ellipse cx="288" cy="35" rx="4" ry="6"  fill="rgba(228,165,198,0.22)" filter="url(#blur2)" style="animation:lf-glow-b 8.5s ease-in-out 2s infinite"/>
+  <ellipse cx="372" cy="30" rx="6" ry="8"  fill="rgba(228,148,55,0.38)" filter="url(#wc)"/>
+  <ellipse cx="372" cy="30" rx="4" ry="6"  fill="rgba(252,195,105,0.22)" filter="url(#blur2)" style="animation:lf-glow-a 7.4s ease-in-out 4s infinite"/>
+
+  <!-- Festival ground / crowd suggestion -->
+  <path d="M0 155 Q100 150 200 153 Q300 156 400 151 L400 172 L0 172Z" fill="rgba(42,32,22,0.85)" filter="url(#wc)"/>
+  <path d="M0 162 Q100 158 200 161 Q300 164 400 159 L400 185 L0 185Z" fill="rgba(35,25,15,0.88)" filter="url(#wcl)"/>
+  <rect x="0" y="178" width="400" height="22" fill="rgba(28,20,12,0.9)"/>
+
+  <!-- Ground glow from lanterns -->
+  <ellipse cx="68"  cy="165" rx="30" ry="8" fill="rgba(228,148,55,0.12)" filter="url(#blur4)"/>
+  <ellipse cx="248" cy="165" rx="38" ry="10" fill="rgba(218,172,58,0.14)" filter="url(#blur4)"/>
+  <ellipse cx="338" cy="163" rx="28" ry="7" fill="rgba(198,128,165,0.10)" filter="url(#blur4)"/>
+
+  <!-- slow rising embers from festival ground -->
+  <circle cx="68"  cy="155" r="1.5" fill="rgba(228,148,55,0.55)"
+    style="--lfe-x:6px;animation:lf-ember 22s ease-out 0s infinite;pointer-events:none"/>
+  <circle cx="148" cy="158" r="1.2" fill="rgba(218,95,75,0.50)"
+    style="--lfe-x:-8px;animation:lf-ember 26s ease-out 5s infinite;pointer-events:none"/>
+  <circle cx="248" cy="153" r="1.5" fill="rgba(218,172,58,0.52)"
+    style="--lfe-x:10px;animation:lf-ember 24s ease-out 11s infinite;pointer-events:none"/>
+  <circle cx="338" cy="157" r="1.2" fill="rgba(195,128,165,0.48)"
+    style="--lfe-x:-6px;animation:lf-ember 28s ease-out 8s infinite;pointer-events:none"/>
+  <circle cx="190" cy="160" r="1" fill="rgba(228,148,55,0.45)"
+    style="--lfe-x:4px;animation:lf-ember 20s ease-out 16s infinite;pointer-events:none"/>
+
+  <!-- Click area — sky -->
+  <rect id="lf-hit" x="0" y="0" width="400" height="155" fill="transparent" cursor="pointer"/>
+  <g id="lf-fly-lanterns"/>
+  <g id="lf-sparks"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:lf-breathe 8.5s ease-in-out infinite;
+           --lf-ba:0.10;--lf-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(232,185,108,0.42)"
+    style="--lf-mx:6px;--lf-my:-28px;--lf-mx2:-3px;--lf-my2:-55px;
+           --lf-mop:0.42;--lf-md:14s;--lf-mdel:0s;
+           animation:lf-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(232,185,108,0.38)"
+    style="--lf-mx:-5px;--lf-my:-32px;--lf-mx2:8px;--lf-my2:-60px;
+           --lf-mop:0.38;--lf-md:16s;--lf-mdel:2.2s;
+           animation:lf-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(232,185,108,0.35)"
+    style="--lf-mx:9px;--lf-my:-25px;--lf-mx2:-7px;--lf-my2:-48px;
+           --lf-mop:0.35;--lf-md:13s;--lf-mdel:4.8s;
+           animation:lf-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(232,185,108,0.4)"
+    style="--lf-mx:-8px;--lf-my:-30px;--lf-mx2:6px;--lf-my2:-58px;
+           --lf-mop:0.4;--lf-md:15s;--lf-mdel:1.5s;
+           animation:lf-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(232,185,108,0.36)"
+    style="--lf-mx:5px;--lf-my:-28px;--lf-mx2:-4px;--lf-my2:-52px;
+           --lf-mop:0.36;--lf-md:18s;--lf-mdel:3.6s;
+           animation:lf-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(232,185,108,0.32)"
+    style="--lf-mx:-6px;--lf-my:-22px;--lf-mx2:9px;--lf-my2:-45px;
+           --lf-mop:0.32;--lf-md:12s;--lf-mdel:6.1s;
+           animation:lf-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(232,185,108,0.38)"
+    style="--lf-mx:7px;--lf-my:-35px;--lf-mx2:-5px;--lf-my2:-65px;
+           --lf-mop:0.38;--lf-md:14s;--lf-mdel:7.4s;
+           animation:lf-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(232,185,108,0.33)"
+    style="--lf-mx:-9px;--lf-my:-26px;--lf-mx2:4px;--lf-my2:-50px;
+           --lf-mop:0.33;--lf-md:16s;--lf-mdel:5.2s;
+           animation:lf-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: smooth festival stone ── -->
+  <!-- bench zone is very dark — need a lighter warm platform -->
+  <path d="M82 153 Q140 148 200 150 Q260 152 318 148 L320 170 Q260 167 200 165 Q140 163 80 167Z"
+    fill="rgba(58,45,28,0.82)" filter="url(#wc)"/>
+  <path d="M90 157 Q145 153 200 155 Q255 157 312 153 L314 167 Q255 165 200 163 Q145 161 88 165Z"
+    fill="rgba(72,58,38,0.68)" filter="url(#wcl)"/>
+  <!-- lantern glow reflected on platform -->
+  <ellipse cx="200" cy="158" rx="110" ry="8"
+    fill="rgba(228,148,55,0.14)"
+    style="pointer-events:none"/>
+  <!-- warm stone highlight -->
+  <path d="M105 159 Q152 157 200 158 Q248 159 300 157" stroke="rgba(95,75,48,0.35)" stroke-width="1.5" fill="none"/>
+  <path d="M112 164 Q158 162 200 163 Q242 164 295 162" stroke="rgba(95,75,48,0.28)" stroke-width="1.2" fill="none"/>
+
+  <!-- warm festival glow in bench zone -->
+  <ellipse cx="200" cy="148" rx="100" ry="30"
+    fill="rgba(228,148,55,0.12)"
+    style="pointer-events:none"/>
+</g>
+</svg>
+</div>
+<script>
+const lfCols = ['rgba(228,148,55,0.88)','rgba(195,78,78,0.85)','rgba(218,172,58,0.82)','rgba(198,128,165,0.80)'];
+document.getElementById('lf-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-lf-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  // Mini lantern rises up
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  const col = lfCols[Math.floor(Math.random()*lfCols.length)];
+  const el = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  el.setAttribute('cx',cx); el.setAttribute('cy',cy);
+  el.setAttribute('rx','6'); el.setAttribute('ry','9');
+  el.setAttribute('fill',col);
+  g.appendChild(el);
+  const tx = (Math.random()-0.5)*60, ty = -(80+Math.random()*60);
+  g.style.setProperty('--lf-tx', tx+'px');
+  g.style.setProperty('--lf-ty', ty+'px');
+  g.style.animation = `lf-fly ${4+Math.random()*2}s ease-out forwards`;
+  g.addEventListener('animationend', () => g.remove());
+  document.getElementById('lf-fly-lanterns').appendChild(g);
+  // Sparks
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',cx+(Math.random()-0.5)*14);
+      c.setAttribute('cy',cy+(Math.random()-0.5)*10);
+      c.setAttribute('r','1.5'); c.setAttribute('fill','none');
+      c.setAttribute('stroke',col); c.setAttribute('stroke-width','1');
+      c.style.animation = `lf-spark ${1.4+Math.random()*0.8}s ease-out forwards`;
+      c.addEventListener('animationend',()=>c.remove());
+      document.getElementById('lf-sparks').appendChild(c);
+    }, i*60);
+  }
+});
+</script>
+</body>
+</html>

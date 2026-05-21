@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:rgb(232,228,218); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+.wrap { width:100%; max-width:440px; border-radius:20px; overflow:hidden; box-shadow:0 8px 48px rgba(38,52,18,.13); }
+.wrap svg { display:block; width:100%; height:auto; }
+
+    @keyframes lib-candle { 0%,100%{opacity:.38;transform:scaleY(1) skewX(0)} 
+      33%{opacity:.52;transform:scaleY(1.06) skewX(1deg)} 
+      66%{opacity:.42;transform:scaleY(.96) skewX(-0.5deg)} }
+
+@keyframes lib-lamp  { 0%,100%{opacity:.48;r:18} 50%{opacity:.68;r:22} }
+@keyframes lib-dust  { 0%{transform:translate(0,0) rotate(0deg);opacity:0} 8%{opacity:.7} 100%{transform:translate(var(--lib-dx,12px),var(--lib-dy,-40px)) rotate(var(--lib-dr,180deg));opacity:0} }
+@keyframes lib-mote  { 0%,100%{opacity:.12;transform:translateY(0)} 50%{opacity:.35;transform:translateY(-3px)} }
+
+    @keyframes lib-mote-drift {
+      0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+      12%  { opacity: var(--lib-mop, 0.45); }
+      50%  { transform: translate(var(--lib-mx, 8px), var(--lib-my, -35px)) scale(1.1); opacity: var(--lib-mop, 0.35); }
+      88%  { opacity: var(--lib-mop, 0.2); }
+      100% { transform: translate(var(--lib-mx2, -4px), var(--lib-my2, -70px)) scale(0.6); opacity: 0; }
+    }
+    @keyframes lib-breathe {
+      0%,100% { opacity: var(--lib-ba, 0.28); transform: scale(1); }
+      50%      { opacity: var(--lib-bb, 0.48); transform: scale(1.02); }
+    }
+    .lib-mote {
+      animation: lib-mote-drift var(--lib-md, 12s) ease-in-out var(--lib-mdel, 0s) infinite;
+      position: absolute;
+    }
+    
+</style>
+</head>
+<body><div class="wrap">
+<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" id="hz-lib-svg">
+<defs>
+  <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".040" numOctaves="3" seed="66"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wcl" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="2" seed="78"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+  </filter>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+  <linearGradient id="lib-bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="rgba(62,45,28,0.92)"/>
+    <stop offset="40%"  stop-color="rgba(78,58,35,0.88)"/>
+    <stop offset="100%" stop-color="rgba(95,72,48,0.85)"/>
+  </linearGradient>
+  <radialGradient id="lib-lamp-glow" cx="50%" cy="38%" r="38%">
+    <stop offset="0%"   stop-color="rgba(238,205,148,0.55)"/>
+    <stop offset="55%"  stop-color="rgba(225,185,118,0.22)"/>
+    <stop offset="100%" stop-color="rgba(215,165,95,0)"/>
+  </radialGradient>
+  <radialGradient id="lib-window" cx="50%" cy="0%" r="80%">
+    <stop offset="0%"   stop-color="rgba(175,210,238,0.35)"/>
+    <stop offset="100%" stop-color="rgba(145,185,215,0.08)"/>
+  </radialGradient>
+  <clipPath id="scene"><rect width="400" height="200"/></clipPath>
+</defs>
+<g clip-path="url(#scene)">
+
+  <!-- Dark warm library interior -->
+  <rect width="400" height="200" fill="rgba(55,38,22,0.95)"/>
+  <rect width="400" height="200" fill="url(#lib-bg)" filter="url(#wcl)"/>
+
+  <!-- Lamp glow — warm centre -->
+  <ellipse cx="200" cy="82" rx="145" ry="70" fill="url(#lib-lamp-glow)" filter="url(#blur8)" style="animation:lib-lamp 8s ease-in-out infinite"/>
+
+  <!-- Tall window — right, daylight beyond -->
+  <rect x="305" y="18" width="52" height="120" fill="rgba(175,210,238,0.22)" filter="url(#wcl)"/>
+  <rect x="305" y="18" width="52" height="120" fill="url(#lib-window)" filter="url(#blur3)"/>
+  <!-- Window pane dividers -->
+  <line x1="331" y1="18" x2="331" y2="138" stroke="rgba(85,65,42,0.75)" stroke-width="2"/>
+  <line x1="305" y1="78" x2="357" y2="78" stroke="rgba(85,65,42,0.75)" stroke-width="2"/>
+  <!-- Window glow edge -->
+  <rect x="303" y="16" width="56" height="124" fill="none" stroke="rgba(145,115,75,0.45)" stroke-width="2" rx="1"/>
+
+  <!-- Bookshelves — left wall -->
+  <!-- Shelf 1 -->
+  <rect x="0" y="22" width="8" height="135" fill="rgba(95,72,48,0.72)" filter="url(#wcl)"/>
+  <rect x="8" y="22" width="88" height="135" fill="rgba(72,52,32,0.68)" filter="url(#wcl)"/>
+  <!-- Book spines — shelf row 1 -->
+  <rect x="10" y="25" width="10" height="38" fill="rgba(145,75,55,0.72)"/>
+  <rect x="21" y="25" width="8"  height="38" fill="rgba(88,115,75,0.68)"/>
+  <rect x="30" y="25" width="12" height="38" fill="rgba(175,148,88,0.65)"/>
+  <rect x="43" y="25" width="9"  height="38" fill="rgba(108,85,138,0.62)"/>
+  <rect x="53" y="25" width="11" height="38" fill="rgba(148,92,62,0.68)"/>
+  <rect x="65" y="25" width="8"  height="38" fill="rgba(82,108,82,0.65)"/>
+  <rect x="74" y="27" width="10" height="36" fill="rgba(158,128,75,0.62)"/>
+  <rect x="85" y="25" width="9"  height="38" fill="rgba(128,88,55,0.68)"/>
+  <!-- Shelf divider -->
+  <rect x="8" y="63" width="88" height="4" fill="rgba(105,78,52,0.75)"/>
+  <!-- Book spines — shelf row 2 -->
+  <rect x="10" y="67" width="14" height="35" fill="rgba(165,118,68,0.68)"/>
+  <rect x="25" y="68" width="9"  height="34" fill="rgba(95,125,95,0.65)"/>
+  <rect x="35" y="67" width="11" height="35" fill="rgba(148,78,60,0.72)"/>
+  <rect x="47" y="68" width="8"  height="34" fill="rgba(118,95,148,0.62)"/>
+  <rect x="56" y="67" width="12" height="35" fill="rgba(172,142,82,0.65)"/>
+  <rect x="69" y="68" width="9"  height="34" fill="rgba(88,112,88,0.62)"/>
+  <rect x="79" y="67" width="10" height="35" fill="rgba(138,95,62,0.68)"/>
+  <!-- Shelf divider 2 -->
+  <rect x="8" y="102" width="88" height="4" fill="rgba(105,78,52,0.75)"/>
+  <!-- Book spines — shelf row 3 -->
+  <rect x="10" y="106" width="11" height="32" fill="rgba(145,82,62,0.65)"/>
+  <rect x="22" y="107" width="8"  height="31" fill="rgba(188,158,82,0.62)"/>
+  <rect x="31" y="106" width="13" height="32" fill="rgba(82,105,82,0.65)"/>
+  <rect x="45" y="107" width="10" height="31" fill="rgba(112,88,142,0.58)"/>
+  <rect x="56" y="106" width="9"  height="32" fill="rgba(155,108,65,0.65)"/>
+  <rect x="66" y="107" width="12" height="31" fill="rgba(95,118,88,0.62)"/>
+  <rect x="79" y="106" width="9"  height="32" fill="rgba(142,102,62,0.65)"/>
+  <!-- Shelf wood overlay -->
+  <rect x="0" y="22" width="8" height="135" fill="rgba(105,78,52,0.55)"/>
+
+  <!-- Bookshelves — right side partial -->
+  <rect x="358" y="28" width="42" height="112" fill="rgba(72,52,32,0.62)" filter="url(#wcl)"/>
+  <rect x="358" y="30" width="8"  height="38" fill="rgba(148,78,58,0.65)"/>
+  <rect x="367" y="30" width="10" height="38" fill="rgba(88,112,78,0.62)"/>
+  <rect x="378" y="30" width="8"  height="38" fill="rgba(162,132,72,0.62)"/>
+  <rect x="388" y="30" width="12" height="38" fill="rgba(108,82,138,0.58)"/>
+  <rect x="358" y="68" width="4"  height="4"  fill="rgba(105,78,52,0.8)"/>
+  <rect x="362" y="68" width="38" height="4"  fill="rgba(105,78,52,0.8)"/>
+  <rect x="358" y="72" width="8"  height="34" fill="rgba(155,112,65,0.62)"/>
+  <rect x="367" y="72" width="11" height="34" fill="rgba(82,108,82,0.58)"/>
+  <rect x="379" y="72" width="9"  height="34" fill="rgba(145,88,58,0.62)"/>
+  <rect x="389" y="72" width="11" height="34" fill="rgba(168,142,78,0.58)"/>
+
+  <!-- Reading table surface — pushed to foreground below bench zone -->
+  <rect x="95" y="178" width="210" height="8" fill="rgba(118,88,58,0.72)" filter="url(#wc)"/>
+  <rect x="95" y="178" width="210" height="6"  fill="rgba(128,98,65,0.55)" filter="url(#wcl)"/>
+
+  <!-- Open book on table -->
+  <path d="M155 138 Q200 134 245 138 L242 152 Q200 148 158 152Z" fill="rgba(232,222,205,0.72)" filter="url(#wcl)"/>
+  <line x1="200" y1="134" x2="200" y2="152" stroke="rgba(185,175,158,0.45)" stroke-width="1"/>
+  <!-- Book text lines -->
+  <line x1="162" y1="139" x2="196" y2="139" stroke="rgba(158,148,132,0.38)" stroke-width="0.8"/>
+  <line x1="162" y1="142" x2="196" y2="142" stroke="rgba(158,148,132,0.32)" stroke-width="0.8"/>
+  <line x1="162" y1="145" x2="196" y2="145" stroke="rgba(158,148,132,0.28)" stroke-width="0.8"/>
+  <line x1="162" y1="148" x2="192" y2="148" stroke="rgba(158,148,132,0.25)" stroke-width="0.8"/>
+  <line x1="204" y1="139" x2="238" y2="139" stroke="rgba(158,148,132,0.38)" stroke-width="0.8"/>
+  <line x1="204" y1="142" x2="238" y2="142" stroke="rgba(158,148,132,0.32)" stroke-width="0.8"/>
+  <line x1="204" y1="145" x2="236" y2="145" stroke="rgba(158,148,132,0.28)" stroke-width="0.8"/>
+
+  <!-- Lamp on table -->
+  <line x1="200" y1="140" x2="200" y2="108" stroke="rgba(118,92,62,0.65)" stroke-width="1.5"/>
+  <ellipse cx="200" cy="108" rx="16" ry="7" fill="rgba(195,168,108,0.62)" filter="url(#wcl)"/>
+  <circle cx="200" cy="106" r="4" fill="rgba(242,208,145,0.75)" filter="url(#blur1)"/>
+  <!-- Lamp glow -->
+  <circle cx="200" cy="108" r="22" fill="rgba(238,198,128,0)" filter="url(#blur8)" id="lib-glow-circle" style="animation:lib-lamp 6s ease-in-out infinite"/>
+  <ellipse cx="200" cy="108" rx="22" ry="18" fill="rgba(235,195,125,0.18)" filter="url(#blur8)" style="animation:lib-lamp 6s ease-in-out infinite"/>
+
+  <!-- Table legs -->
+  <rect x="108" y="152" width="5" height="48" fill="rgba(108,82,55,0.62)"/>
+  <rect x="292" y="152" width="5" height="48" fill="rgba(108,82,55,0.62)"/>
+
+  <!-- Dust motes in lamp light -->
+  <circle cx="188" cy="115" r="1" fill="rgba(238,208,148,0.45)" style="animation:lib-mote 7s ease-in-out infinite"/>
+  <circle cx="212" cy="112" r="0.8" fill="rgba(235,205,142,0.38)" style="animation:lib-mote 9s ease-in-out 2s infinite"/>
+  <circle cx="195" cy="120" r="0.9" fill="rgba(238,208,148,0.35)" style="animation:lib-mote 17.1s ease-in-out 4s infinite"/>
+  <circle cx="208" cy="118" r="1" fill="rgba(232,202,138,0.42)" style="animation:lib-mote 8s ease-in-out 1s infinite"/>
+
+  <!-- Floor -->
+  <rect x="0" y="175" width="400" height="25" fill="rgba(88,65,42,0.72)" filter="url(#wc)"/>
+
+  <!-- candle on table -->
+  <rect x="142" y="134" width="4" height="10" fill="rgba(228,208,172,0.62)"/>
+  <ellipse cx="144" cy="132" rx="3" ry="4" fill="rgba(252,225,148,0.72)"
+    style="animation:lib-candle 3.2s ease-in-out infinite;pointer-events:none"/>
+  <ellipse cx="144" cy="132" rx="8" ry="8" fill="rgba(238,195,115,0.22)"
+    style="animation:lib-candle 3.2s ease-in-out infinite;filter:url(#blur3);pointer-events:none"/>
+
+  <!-- Click for dust motes -->
+  <rect id="lib-hit" x="0" y="0" width="400" height="200" fill="transparent" cursor="pointer"/>
+  <g id="lib-dust-layer"/>
+
+
+  <!-- breathing glow — 5.5s = calm human breath -->
+  <ellipse cx="200" cy="160" rx="180" ry="22"
+    fill="rgba(218,195,158,0.12)" filter="url(#blur6)"
+    style="animation:lib-breathe 8.5s ease-in-out infinite;
+           --lib-ba:0.10;--lib-bb:0.22;pointer-events:none"/>
+
+  <!-- ── ambient dust motes ── -->
+  <circle cx="42" cy="145" r="1.8" fill="rgba(235,205,145,0.42)"
+    style="--lib-mx:6px;--lib-my:-28px;--lib-mx2:-3px;--lib-my2:-55px;
+           --lib-mop:0.42;--lib-md:14s;--lib-mdel:0s;
+           animation:lib-mote-drift 21.7s ease-in-out 0s infinite;
+           pointer-events:none"/>
+  <circle cx="118" cy="132" r="1.8" fill="rgba(235,205,145,0.38)"
+    style="--lib-mx:-5px;--lib-my:-32px;--lib-mx2:8px;--lib-my2:-60px;
+           --lib-mop:0.38;--lib-md:16s;--lib-mdel:2.2s;
+           animation:lib-mote-drift 24.8s ease-in-out 2.2s infinite;
+           pointer-events:none"/>
+  <circle cx="195" cy="148" r="1.8" fill="rgba(235,205,145,0.35)"
+    style="--lib-mx:9px;--lib-my:-25px;--lib-mx2:-7px;--lib-my2:-48px;
+           --lib-mop:0.35;--lib-md:13s;--lib-mdel:4.8s;
+           animation:lib-mote-drift 20.2s ease-in-out 4.8s infinite;
+           pointer-events:none"/>
+  <circle cx="268" cy="138" r="1.8" fill="rgba(235,205,145,0.4)"
+    style="--lib-mx:-8px;--lib-my:-30px;--lib-mx2:6px;--lib-my2:-58px;
+           --lib-mop:0.4;--lib-md:15s;--lib-mdel:1.5s;
+           animation:lib-mote-drift 23.2s ease-in-out 1.5s infinite;
+           pointer-events:none"/>
+  <circle cx="342" cy="150" r="1.8" fill="rgba(235,205,145,0.36)"
+    style="--lib-mx:5px;--lib-my:-28px;--lib-mx2:-4px;--lib-my2:-52px;
+           --lib-mop:0.36;--lib-md:18s;--lib-mdel:3.6s;
+           animation:lib-mote-drift 27.9s ease-in-out 3.6s infinite;
+           pointer-events:none"/>
+  <circle cx="82" cy="155" r="1.8" fill="rgba(235,205,145,0.32)"
+    style="--lib-mx:-6px;--lib-my:-22px;--lib-mx2:9px;--lib-my2:-45px;
+           --lib-mop:0.32;--lib-md:12s;--lib-mdel:6.1s;
+           animation:lib-mote-drift 18.6s ease-in-out 6.1s infinite;
+           pointer-events:none"/>
+  <circle cx="225" cy="142" r="1.8" fill="rgba(235,205,145,0.38)"
+    style="--lib-mx:7px;--lib-my:-35px;--lib-mx2:-5px;--lib-my2:-65px;
+           --lib-mop:0.38;--lib-md:14s;--lib-mdel:7.4s;
+           animation:lib-mote-drift 21.7s ease-in-out 7.4s infinite;
+           pointer-events:none"/>
+  <circle cx="310" cy="135" r="1.8" fill="rgba(235,205,145,0.33)"
+    style="--lib-mx:-9px;--lib-my:-26px;--lib-mx2:4px;--lib-my2:-50px;
+           --lib-mop:0.33;--lib-md:16s;--lib-mdel:5.2s;
+           animation:lib-mote-drift 24.8s ease-in-out 5.2s infinite;
+           pointer-events:none"/>
+
+  <!-- ── platform: warm oak floor — the table is BEHIND (remove clash) ── -->
+  <!-- Rug defines the bench area with warm contrast -->
+  <path d="M92 154 Q145 150 200 152 Q255 154 308 150 L310 172 Q255 169 200 167 Q145 165 90 169Z"
+    fill="rgba(145,108,72,0.55)" filter="url(#wc)"/>
+  <path d="M98 158 Q148 154 200 156 Q252 158 305 154 L307 168 Q252 166 200 164 Q148 162 96 166Z"
+    fill="rgba(158,122,85,0.42)" filter="url(#wcl)"/>
+  <!-- rug edge — warm rose border suggesting a Persian rug -->
+  <path d="M105 155 Q152 151 200 153 Q248 155 298 151 L300 158 Q248 156 200 154 Q152 152 103 156Z"
+    fill="rgba(165,88,72,0.35)" filter="url(#wcl)"/>
+  <path d="M105 169 Q152 167 200 168 Q248 169 298 167 L299 172 Q248 170 200 169 Q152 168 104 170Z"
+    fill="rgba(165,88,72,0.30)" filter="url(#wcl)"/>
+  <!-- floor planks below rug -->
+  <line x1="92" y1="162" x2="308" y2="162" stroke="rgba(118,88,58,0.22)" stroke-width="1.5"/>
+  <line x1="92" y1="168" x2="308" y2="168" stroke="rgba(118,88,58,0.18)" stroke-width="1.2"/>
+
+</g>
+</svg>
+</div>
+<script>
+const dustCols = ['rgba(238,208,148,0.85)','rgba(232,198,138,0.8)','rgba(245,218,158,0.75)'];
+document.getElementById('lib-hit').addEventListener('click', e => {
+  const svg = document.getElementById('hz-lib-svg');
+  const r = svg.getBoundingClientRect();
+  const cx = (e.clientX - r.left) * 400 / r.width;
+  const cy = (e.clientY - r.top) * 200 / r.height;
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      const dx = (Math.random()-0.5)*40, dy = -(15+Math.random()*35), dr = Math.random()*360;
+      c.setAttribute('cx', cx + (Math.random()-0.5)*15);
+      c.setAttribute('cy', cy + (Math.random()-0.5)*10);
+      c.setAttribute('r','1.5');
+      c.setAttribute('fill', dustCols[Math.floor(Math.random()*dustCols.length)]);
+      c.style.setProperty('--lib-dx', dx+'px');
+      c.style.setProperty('--lib-dy', dy+'px');
+      c.style.setProperty('--lib-dr', dr+'deg');
+      c.style.animation = `lib-dust ${3+Math.random()*3}s ease-out forwards`;
+      c.addEventListener('animationend', () => c.remove());
+      document.getElementById('lib-dust-layer').appendChild(c);
+    }, i * 80);
+  }
+});
+</script>
+</body>
+</html>
